@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme Customizer - Bult AI</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Supabase JS Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Shared Config -->
+  <script src="js/supabase-config.js"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-btn {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .gradient-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-zinc-800 bg-zinc-900/70 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <a href="dashboard.html" class="p-2 rounded-xl border border-zinc-800 hover:bg-zinc-800 transition text-zinc-400 hover:text-white">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </a>
+        <div>
+          <h1 id="header-ai-name" class="font-bold text-white text-base">Theme Customizer</h1>
+          <p class="text-xs text-zinc-400">Match the AI appearance and greeting to your brand</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <span id="save-status" class="text-xs text-zinc-500 font-medium hidden sm:inline-block">All changes saved</span>
+        <button onclick="saveThemeSettings()" id="save-btn" class="px-4 py-2 rounded-xl gradient-btn font-bold text-xs flex items-center space-x-1.5 shadow-lg shadow-indigo-500/20">
+          <i data-lucide="save" class="w-3.5 h-3.5"></i>
+          <span>Save Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <!-- Loading State -->
+    <div id="loading-state" class="flex flex-col items-center justify-center py-24 space-y-4">
+      <div class="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+      <p class="text-sm text-zinc-500 font-medium">Loading theme preferences...</p>
+    </div>
+
+    <!-- Content Grid -->
+    <div id="customizer-content" class="hidden grid lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Panel: Controls (7 cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Bot Identity -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <div class="p-2.5 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-white">Bot Identity</h2>
+              <p class="text-xs text-zinc-400">Define persona and greetings shown to visitors</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Bot Name</label>
+              <input id="theme-bot-name" type="text" placeholder="e.g. Alex (Store Assistant)" oninput="updateLivePreview()" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Welcome Greeting Message</label>
+              <textarea id="theme-greeting" rows="2" placeholder="Hi there! Welcome to our store. Ask me anything about our products or services!" oninput="updateLivePreview()" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Avatar / Logo URL (Optional)</label>
+              <input id="theme-avatar" type="url" placeholder="https://example.com/avatar.png" oninput="updateLivePreview()" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Colors -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+          <div class="flex items-center space-x-3">
+            <div class="p-2.5 rounded-xl bg-purple-600/20 text-purple-400 border border-purple-500/30">
+              <i data-lucide="palette" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-white">Color Palette</h2>
+              <p class="text-xs text-zinc-400">Choose your brand colors</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-2">Primary Brand Color</label>
+              <div class="flex items-center space-x-3">
+                <input id="theme-primary-color" type="color" value="#6366f1" oninput="updateLivePreview()" class="h-10 w-12 rounded-xl bg-zinc-950 border border-zinc-800 cursor-pointer p-1">
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="setPrimaryColor('#6366f1')" class="w-7 h-7 rounded-lg bg-[#6366f1] border border-white/20"></button>
+                  <button onclick="setPrimaryColor('#10b981')" class="w-7 h-7 rounded-lg bg-[#10b981] border border-white/20"></button>
+                  <button onclick="setPrimaryColor('#f43f5e')" class="w-7 h-7 rounded-lg bg-[#f43f5e] border border-white/20"></button>
+                  <button onclick="setPrimaryColor('#8b5cf6')" class="w-7 h-7 rounded-lg bg-[#8b5cf6] border border-white/20"></button>
+                  <button onclick="setPrimaryColor('#f59e0b')" class="w-7 h-7 rounded-lg bg-[#f59e0b] border border-white/20"></button>
+                  <button onclick="setPrimaryColor('#3b82f6')" class="w-7 h-7 rounded-lg bg-[#3b82f6] border border-white/20"></button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Theme Appearance</label>
+              <select id="theme-mode" onchange="updateLivePreview()" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <option value="dark">Dark Modern (Recommended)</option>
+                <option value="light">Clean Light</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Live Preview (5 cols) -->
+      <div class="lg:col-span-5 sticky top-24">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-zinc-800">
+            <span class="text-xs uppercase tracking-wider font-bold text-zinc-400">Live Preview</span>
+            <span class="text-[11px] text-zinc-500">Updated in real-time</span>
+          </div>
+
+          <!-- Phone / Mockup Container -->
+          <div id="preview-container" class="rounded-2xl border border-zinc-800 overflow-hidden bg-zinc-950 flex flex-col h-[460px] shadow-inner">
+            
+            <!-- Chat Header -->
+            <div id="preview-header" class="px-4 py-3 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <div id="preview-avatar" class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white text-xs overflow-hidden">
+                  B
+                </div>
+                <div>
+                  <h4 id="preview-bot-name" class="text-xs font-bold text-white">Bult Assistant</h4>
+                  <div class="flex items-center space-x-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span class="text-[10px] text-zinc-400">Online</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Message Bubbles -->
+            <div id="preview-messages" class="flex-1 p-4 overflow-y-auto space-y-3">
+              <div class="flex justify-start">
+                <div id="preview-bubble-bot" class="max-w-[85%] rounded-2xl p-3 text-xs leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none">
+                  Hi there! Welcome to our store. How can I help you today?
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <div id="preview-bubble-user" class="max-w-[85%] rounded-2xl p-3 text-xs leading-relaxed bg-indigo-600 text-white rounded-tr-none">
+                  What are your opening hours?
+                </div>
+              </div>
+              <div class="flex justify-start">
+                <div class="max-w-[85%] rounded-2xl p-3 text-xs leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none">
+                  We are open Monday to Friday from 8:00 AM to 7:00 PM, and Saturday to Sunday from 9:00 AM to 5:00 PM!
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Mock Input -->
+            <div id="preview-footer" class="p-3 bg-zinc-900 border-t border-zinc-800 flex space-x-2">
+              <input type="text" disabled placeholder="Type a message..." class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-500 cursor-not-allowed">
+              <button id="preview-send-btn" class="p-2 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const aiId = urlParams.get('aiId');
+
+    let currentAi = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      if (!aiId) {
+        alert('Missing AI ID parameter. Redirecting to dashboard.');
+        window.location.href = 'dashboard.html';
+        return;
+      }
+      await loadAiTheme();
+    });
+
+    async function loadAiTheme() {
+      if (!window.supabaseClient) {
+        setTimeout(loadAiTheme, 200);
+        return;
+      }
+
+      try {
+        const { data: ai, error } = await window.supabaseClient
+          .from('business_ais')
+          .select('*')
+          .eq('id', aiId)
+          .single();
+
+        if (error || !ai) throw new Error('AI Assistant not found');
+        currentAi = ai;
+
+        document.getElementById('header-ai-name').textContent = `${ai.name} - Theme`;
+        document.getElementById('theme-bot-name').value = ai.ai_name || `${ai.name} Assistant`;
+
+        let settings = {};
+        if (ai.theme_settings) {
+          settings = typeof ai.theme_settings === 'string' ? JSON.parse(ai.theme_settings) : ai.theme_settings;
+        }
+
+        if (settings.greeting) document.getElementById('theme-greeting').value = settings.greeting;
+        if (settings.avatarUrl || ai.logo_url) document.getElementById('theme-avatar').value = settings.avatarUrl || ai.logo_url || '';
+        if (settings.primaryColor) document.getElementById('theme-primary-color').value = settings.primaryColor;
+        if (settings.mode) document.getElementById('theme-mode').value = settings.mode;
+
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('customizer-content').classList.remove('hidden');
+
+        updateLivePreview();
+        lucide.createIcons();
+      } catch (err) {
+        alert('Failed to load theme: ' + err.message);
+      }
+    }
+
+    function setPrimaryColor(color) {
+      document.getElementById('theme-primary-color').value = color;
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const botName = document.getElementById('theme-bot-name').value || 'Bult Assistant';
+      const greeting = document.getElementById('theme-greeting').value || 'Hi there! Welcome to our store. How can I help you today?';
+      const avatarUrl = document.getElementById('theme-avatar').value;
+      const primaryColor = document.getElementById('theme-primary-color').value;
+      const mode = document.getElementById('theme-mode').value;
+
+      document.getElementById('preview-bot-name').textContent = botName;
+      document.getElementById('preview-bubble-bot').textContent = greeting;
+
+      // Update avatar
+      const avatarEl = document.getElementById('preview-avatar');
+      if (avatarUrl && avatarUrl.trim()) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" class="w-full h-full object-cover">`;
+      } else {
+        avatarEl.innerHTML = botName.charAt(0).toUpperCase();
+        avatarEl.style.backgroundColor = primaryColor;
+      }
+
+      // Update Primary Accent Color in Preview
+      document.getElementById('preview-bubble-user').style.backgroundColor = primaryColor;
+      document.getElementById('preview-send-btn').style.backgroundColor = primaryColor;
+
+      // Update Preview Mode (Dark vs Light)
+      const container = document.getElementById('preview-container');
+      const header = document.getElementById('preview-header');
+      const footer = document.getElementById('preview-footer');
+      const botBubbles = document.querySelectorAll('#preview-messages > div:not(.justify-end) > div');
+
+      if (mode === 'light') {
+        container.className = 'rounded-2xl border border-zinc-200 overflow-hidden bg-white flex flex-col h-[460px] shadow-sm';
+        header.className = 'px-4 py-3 bg-zinc-50 border-b border-zinc-200 flex items-center justify-between';
+        footer.className = 'p-3 bg-zinc-50 border-t border-zinc-200 flex space-x-2';
+        document.getElementById('preview-bot-name').className = 'text-xs font-bold text-zinc-900';
+        botBubbles.forEach(b => {
+          b.className = 'max-w-[85%] rounded-2xl p-3 text-xs leading-relaxed bg-zinc-100 text-zinc-800 border border-zinc-200 rounded-tl-none';
+        });
+      } else {
+        container.className = 'rounded-2xl border border-zinc-800 overflow-hidden bg-zinc-950 flex flex-col h-[460px] shadow-inner';
+        header.className = 'px-4 py-3 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between';
+        footer.className = 'p-3 bg-zinc-900 border-t border-zinc-800 flex space-x-2';
+        document.getElementById('preview-bot-name').className = 'text-xs font-bold text-white';
+        botBubbles.forEach(b => {
+          b.className = 'max-w-[85%] rounded-2xl p-3 text-xs leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none';
+        });
+      }
+    }
+
+    async function saveThemeSettings() {
+      const saveBtn = document.getElementById('save-btn');
+      const statusText = document.getElementById('save-status');
+      saveBtn.disabled = true;
+      statusText.textContent = 'Saving theme...';
+      statusText.classList.remove('hidden');
+
+      try {
+        const botName = document.getElementById('theme-bot-name').value;
+        const greeting = document.getElementById('theme-greeting').value;
+        const avatarUrl = document.getElementById('theme-avatar').value;
+        const primaryColor = document.getElementById('theme-primary-color').value;
+        const mode = document.getElementById('theme-mode').value;
+
+        const themeSettings = {
+          greeting,
+          avatarUrl,
+          primaryColor,
+          mode
+        };
+
+        const { error } = await window.supabaseClient
+          .from('business_ais')
+          .update({
+            ai_name: botName,
+            theme_settings: JSON.stringify(themeSettings)
+          })
+          .eq('id', aiId);
+
+        if (error) throw error;
+
+        statusText.textContent = '✓ Saved successfully!';
+        statusText.classList.add('text-emerald-400');
+        setTimeout(() => {
+          statusText.textContent = 'All changes saved';
+          statusText.classList.remove('text-emerald-400');
+        }, 3000);
+      } catch (err) {
+        alert('Failed to save: ' + err.message);
+        statusText.textContent = 'Save failed';
+        statusText.classList.add('text-rose-400');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.innerText = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

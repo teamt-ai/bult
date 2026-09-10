@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat - Bult AI</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Supabase JS Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Shared Config -->
+  <script src="js/supabase-config.js"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    .gradient-btn {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .gradient-btn:hover {
+      opacity: 0.95;
+    }
+    .chat-bubble img {
+      max-height: 200px;
+      border-radius: 12px;
+      margin-top: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body id="page-body" class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Loading Screen -->
+  <div id="loading-state" class="fixed inset-0 bg-zinc-950 flex flex-col items-center justify-center space-y-4 z-50">
+    <div class="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+    <p class="text-sm text-zinc-500 font-medium">Connecting to Store Assistant...</p>
+  </div>
+
+  <!-- Not Found Screen -->
+  <div id="not-found-state" class="hidden fixed inset-0 bg-zinc-950 flex flex-col items-center justify-center p-4 text-center z-40">
+    <div class="h-16 w-16 rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-500 flex items-center justify-center mx-auto mb-4">
+      <i data-lucide="alert-circle" class="w-8 h-8"></i>
+    </div>
+    <h2 class="text-xl font-bold text-white">Assistant Not Found</h2>
+    <p class="text-sm text-zinc-400 mt-1 max-w-sm">The store assistant you are looking for does not exist or has been removed.</p>
+    <a href="index.html" class="mt-6 px-4 py-2 rounded-xl gradient-btn text-xs font-bold">Return Home</a>
+  </div>
+
+  <!-- Chat Application Container -->
+  <div id="chat-app" class="hidden flex-1 flex flex-col h-screen max-w-3xl w-full mx-auto shadow-2xl bg-zinc-900/60 sm:border-x sm:border-zinc-800">
+    
+    <!-- Chat Header -->
+    <header id="chat-header" class="px-5 py-4 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md flex items-center justify-between sticky top-0 z-10">
+      <div class="flex items-center space-x-3.5">
+        <div id="header-avatar" class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-md overflow-hidden">
+          B
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 id="header-bot-name" class="font-bold text-white text-sm">Store Assistant</h1>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          <p id="header-business-name" class="text-xs text-zinc-400">Official Assistant</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <button onclick="resetSession()" title="Start New Conversation" class="p-2 rounded-xl border border-zinc-800 hover:bg-zinc-800 text-zinc-400 hover:text-white transition text-xs flex items-center space-x-1">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">New Chat</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Messages Container -->
+    <div id="chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4"></div>
+
+    <!-- Input Form Footer -->
+    <footer id="chat-footer" class="p-3 sm:p-4 bg-zinc-950/90 border-t border-zinc-800/80 backdrop-blur-md">
+      <form onsubmit="event.preventDefault(); handleSendMessage();" class="flex items-center space-x-2.5">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask a question or request a recommendation..."
+          autocomplete="off"
+          class="flex-1 bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        />
+        <button
+          id="send-btn"
+          type="submit"
+          class="p-3 rounded-2xl gradient-btn flex items-center justify-center text-white shadow-md shadow-indigo-500/20"
+        >
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+      <div class="text-center mt-2">
+        <span class="text-[10px] text-zinc-500">Powered by Bult AI Salesperson • Gemini 3.5 Flash</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const slug = urlParams.get('slug') || window.location.pathname.split('/').filter(Boolean).pop();
+
+    let currentAi = null;
+    let currentSessionId = null;
+    let conversationHistory = [];
+    let primaryBrandColor = '#6366f1';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      if (!slug || slug === 'chat.html') {
+        showNotFound();
+        return;
+      }
+      await initChat();
+    });
+
+    async function initChat() {
+      if (!window.supabaseClient) {
+        setTimeout(initChat, 200);
+        return;
+      }
+
+      try {
+        // Fetch AI by slug
+        const { data: ai, error } = await window.supabaseClient
+          .from('business_ais')
+          .select('*')
+          .eq('slug', slug)
+          .single();
+
+        if (error || !ai) {
+          showNotFound();
+          return;
+        }
+
+        currentAi = ai;
+        applyAiTheme(ai);
+        await setupChatSession(ai);
+
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('chat-app').classList.remove('hidden');
+        lucide.createIcons();
+      } catch (err) {
+        console.error('Init chat failed:', err);
+        showNotFound();
+      }
+    }
+
+    function showNotFound() {
+      document.getElementById('loading-state').classList.add('hidden');
+      document.getElementById('not-found-state').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function applyAiTheme(ai) {
+      document.title = `${ai.name} - Official AI Assistant`;
+      document.getElementById('header-business-name').textContent = ai.name;
+      
+      const botName = ai.ai_name || `${ai.name} Assistant`;
+      document.getElementById('header-bot-name').textContent = botName;
+
+      let settings = {};
+      if (ai.theme_settings) {
+        settings = typeof ai.theme_settings === 'string' ? JSON.parse(ai.theme_settings) : ai.theme_settings;
+      }
+
+      if (settings.primaryColor) {
+        primaryBrandColor = settings.primaryColor;
+        document.getElementById('header-avatar').style.backgroundColor = primaryBrandColor;
+        document.getElementById('send-btn').style.background = primaryBrandColor;
+      }
+
+      const avatarUrl = settings.avatarUrl || ai.logo_url;
+      const avatarEl = document.getElementById('header-avatar');
+      if (avatarUrl && avatarUrl.trim()) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" class="w-full h-full object-cover">`;
+      } else {
+        avatarEl.innerHTML = botName.charAt(0).toUpperCase();
+      }
+    }
+
+    async function setupChatSession(ai) {
+      const storageKey = `bult_session_${ai.id}`;
+      let sessionId = localStorage.getItem(storageKey);
+
+      if (!sessionId) {
+        sessionId = 'sess_' + Math.random().toString(36).substring(2) + Date.now().toString(36);
+        localStorage.setItem(storageKey, sessionId);
+      }
+
+      currentSessionId = sessionId;
+
+      // Ensure session exists in Supabase chat_sessions
+      const { data: existingSession } = await window.supabaseClient
+        .from('chat_sessions')
+        .select('id')
+        .eq('visitor_session_id', sessionId)
+        .single();
+
+      if (!existingSession) {
+        await window.supabaseClient
+          .from('chat_sessions')
+          .insert({
+            ai_id: ai.id,
+            visitor_session_id: sessionId
+          });
+      }
+
+      // Load past messages if any
+      await loadPastMessages(sessionId, ai);
+    }
+
+    async function loadPastMessages(sessionId, ai) {
+      const container = document.getElementById('chat-messages');
+      container.innerHTML = '';
+
+      const { data: sessionRow } = await window.supabaseClient
+        .from('chat_sessions')
+        .select('id')
+        .eq('visitor_session_id', sessionId)
+        .single();
+
+      if (sessionRow) {
+        const { data: msgs } = await window.supabaseClient
+          .from('chat_messages')
+          .select('*')
+          .eq('session_id', sessionRow.id)
+          .order('created_at', { ascending: true });
+
+        if (msgs && msgs.length > 0) {
+          msgs.forEach(m => {
+            appendMessage(m.role === 'user' ? 'user' : 'bot', m.content);
+            conversationHistory.push({ role: m.role, content: m.content });
+          });
+          return;
+        }
+      }
+
+      // Show initial greeting
+      let settings = {};
+      if (ai.theme_settings) {
+        settings = typeof ai.theme_settings === 'string' ? JSON.parse(ai.theme_settings) : ai.theme_settings;
+      }
+      const welcome = settings.greeting || `Welcome to ${ai.name}! Ask me anything about our products, pricing, or hours.`;
+      appendMessage('bot', welcome);
+      conversationHistory.push({ role: 'model', content: welcome });
+    }
+
+    function appendMessage(sender, text) {
+      const container = document.getElementById('chat-messages');
+      const row = document.createElement('div');
+      row.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+
+      const bubble = document.createElement('div');
+      bubble.className = `max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed chat-bubble ${
+        sender === 'user'
+          ? 'text-white rounded-tr-none shadow-md'
+          : 'bg-zinc-800 text-zinc-100 border border-zinc-700/60 rounded-tl-none shadow-sm'
+      }`;
+
+      if (sender === 'user') {
+        bubble.style.backgroundColor = primaryBrandColor;
+        bubble.textContent = text;
+      } else {
+        bubble.innerHTML = formatMarkdown(text);
+      }
+
+      row.appendChild(bubble);
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const container = document.getElementById('chat-messages');
+      const row = document.createElement('div');
+      row.id = 'typing-row';
+      row.className = 'flex justify-start';
+      row.innerHTML = `
+        <div class="bg-zinc-800 border border-zinc-700/60 rounded-2xl rounded-tl-none p-3 text-xs text-zinc-400 flex items-center space-x-1.5 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-bounce"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-bounce delay-100"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-400 animate-bounce delay-200"></span>
+        </div>
+      `;
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('typing-row');
+      if (el) el.remove();
+    }
+
+    async function handleSendMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text || !currentAi) return;
+
+      input.value = '';
+      appendMessage('user', text);
+      conversationHistory.push({ role: 'user', content: text });
+      showTypingIndicator();
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            aiId: currentAi.id,
+            message: text,
+            sessionId: currentSessionId,
+            history: conversationHistory
+          })
+        });
+
+        const data = await response.json();
+        removeTypingIndicator();
+
+        if (data.reply) {
+          appendMessage('bot', data.reply);
+          conversationHistory.push({ role: 'model', content: data.reply });
+        } else {
+          appendMessage('bot', data.error || 'Unable to generate response.');
+        }
+      } catch (err) {
+        removeTypingIndicator();
+        appendMessage('bot', 'Network error. Please try again.');
+      }
+    }
+
+    function resetSession() {
+      if (confirm('Start a fresh conversation? Past messages will be cleared from this screen.')) {
+        localStorage.removeItem(`bult_session_${currentAi.id}`);
+        location.reload();
+      }
+    }
+
+    function formatMarkdown(str) {
+      if (!str) return '';
+      // Escape HTML
+      let html = escapeHtml(str);
+
+      // Markdown Images: ![alt](url)
+      html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="rounded-xl mt-2 block shadow-md">');
+
+      // Bold **text**
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-white">$1</strong>');
+
+      // Italic *text*
+      html = html.replace(/\*([^*]+)\*/g, '<em class="italic">$1</em>');
+
+      // Line breaks
+      html = html.replace(/\n/g, '<br>');
+
+      return html;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.innerText = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
