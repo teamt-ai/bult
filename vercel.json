@@ -1,5 +1,6 @@
 {
-  "framework": null,
+  "outputDirectory": ".",
+  "buildCommand": null,
   "cleanUrls": true,
   "rewrites": [
     { "source": "/dashboard", "destination": "/dashboard.html" },
