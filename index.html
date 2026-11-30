@@ -132,44 +132,65 @@
   </section>
 
   <!-- Live Sandbox Interactive Section -->
-  <section id="sandbox" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20 box-border">
-    <div class="w-full bg-zinc-950 rounded-3xl border border-zinc-800 shadow-2xl p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch box-border overflow-hidden">
+  <section id="sandbox" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20 box-border">
+    <!-- Section Header -->
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-wider font-bold text-indigo-400">Creator Panel</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-1 text-white">Knowledge Source & Live Sandbox</h2>
+      </div>
+      <div class="inline-flex items-center space-x-2 text-xs text-amber-400 bg-amber-500/10 px-3.5 py-1.5 rounded-full border border-amber-500/20 w-fit">
+        <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-amber-400"></i>
+        <span>Zero-Hallucination Business Grounding</span>
+      </div>
+    </div>
+
+    <div class="w-full bg-zinc-950 rounded-3xl border border-zinc-800 shadow-2xl p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch box-border overflow-hidden">
       
-      <!-- Left panel: 3 structured cards (Creator Info, Business Details, AI Refusal Warning) -->
-      <div class="flex flex-col justify-between gap-4 h-full w-full min-w-0">
-        <!-- Box 1: Creator Panel Header & About Us -->
-        <div class="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-sm">
-          <div>
-            <span class="text-xs uppercase tracking-wider font-bold text-indigo-400">Creator Panel</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 text-white">Knowledge Source</h2>
+      <!-- Left panel: Exactly 3 stacked cards (About Us, Opening Hours, Menu Specialties) -->
+      <div class="lg:col-span-5 flex flex-col justify-between gap-4 h-full w-full min-w-0">
+        <!-- Box 1: About Us -->
+        <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-sm hover:border-zinc-700/60 transition flex-1 flex flex-col justify-center">
+          <div class="flex items-center space-x-2 text-indigo-400 mb-2">
+            <i data-lucide="store" class="w-4 h-4"></i>
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">About Us</span>
           </div>
-          <div class="mt-5 pt-4 border-t border-zinc-800/80">
-            <span class="text-xs font-bold text-zinc-500 uppercase tracking-wider">About Us</span>
-            <p class="text-sm font-medium mt-1.5 text-zinc-200 leading-relaxed">A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.</p>
+          <h3 class="text-lg font-bold text-white">Bult Brew Cafe</h3>
+          <p class="text-sm font-medium mt-1.5 text-zinc-300 leading-relaxed">
+            A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.
+          </p>
+        </div>
+
+        <!-- Box 2: Opening Hours -->
+        <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-sm hover:border-zinc-700/60 transition flex-1 flex flex-col justify-center">
+          <div class="flex items-center space-x-2 text-emerald-400 mb-2">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Opening Hours</span>
+          </div>
+          <div class="space-y-1">
+            <p class="text-sm font-medium text-zinc-300">
+              Monday – Friday: <span class="text-white font-semibold">7 AM – 6 PM</span>
+            </p>
+            <p class="text-sm font-medium text-zinc-300">
+              Saturday – Sunday: <span class="text-white font-semibold">8 AM – 4 PM</span>
+            </p>
           </div>
         </div>
 
-        <!-- Box 2: Opening Hours & Menu Specialties -->
-        <div class="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-sm flex-1 flex flex-col justify-center space-y-4">
-          <div>
-            <span class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Opening Hours</span>
-            <p class="text-sm font-medium mt-1 text-zinc-200">Monday - Friday: 7 AM - 6 PM. Saturday - Sunday: 8 AM - 4 PM.</p>
+        <!-- Box 3: Menu Specialties -->
+        <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-sm hover:border-zinc-700/60 transition flex-1 flex flex-col justify-center">
+          <div class="flex items-center space-x-2 text-purple-400 mb-2">
+            <i data-lucide="coffee" class="w-4 h-4"></i>
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Menu Specialties</span>
           </div>
-          <div class="pt-4 border-t border-zinc-800/80">
-            <span class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Menu Specialties</span>
-            <p class="text-sm font-medium mt-1 text-zinc-200">Signature Lavender Latte ($5.50), Pistachio Croissant ($4.70), and Cold Brew Float ($6.00).</p>
-          </div>
-        </div>
-
-        <!-- Box 3: Strict Grounding / Refusal Shield Alert -->
-        <div class="p-4 rounded-2xl text-xs text-amber-400 bg-amber-500/10 border border-amber-500/20 flex items-center space-x-3 shadow-sm">
-          <i data-lucide="shield-alert" class="w-5 h-5 shrink-0 text-amber-400"></i>
-          <span class="font-medium leading-relaxed">The AI will refuse to answer any query that isn't derived from this knowledge base.</span>
+          <p class="text-sm font-medium text-zinc-300 leading-relaxed">
+            <span class="text-white font-semibold">Signature Lavender Latte</span> ($5.50), <span class="text-white font-semibold">Pistachio Croissant</span> ($4.70), and <span class="text-white font-semibold">Cold Brew Float</span> ($6.00).
+          </p>
         </div>
       </div>
 
-      <!-- Right panel: Interactive Chatbox (Full height matching the left cards) -->
-      <div class="flex flex-col h-full min-h-[520px] bg-zinc-900/60 rounded-2xl border border-zinc-800 overflow-hidden shadow-inner w-full min-w-0 box-border">
+      <!-- Right panel: Interactive Chatbox (Full height matching the 3 cards) -->
+      <div class="lg:col-span-7 flex flex-col h-full min-h-[520px] bg-zinc-900/60 rounded-2xl border border-zinc-800 overflow-hidden shadow-inner w-full min-w-0 box-border">
         <!-- Header -->
         <div class="px-5 py-4 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between shrink-0">
           <div class="flex items-center space-x-2.5">
