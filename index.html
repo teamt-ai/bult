@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,10 +22,25 @@
     }
   </script>
   
+  <!-- Supabase JS Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Shared Config -->
+  <script src="js/supabase-config.js"></script>
+  
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   
   <style>
+    *, *:before, *:after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
     .grid-bg {
       background-size: 40px 40px;
       background-image: 
@@ -52,12 +67,12 @@
     }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen grid-bg font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body class="bg-zinc-950 text-zinc-100 min-h-screen grid-bg font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden w-full max-w-full">
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800 w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center space-x-2">
+      <a href="index.html" class="flex items-center space-x-2 shrink-0">
         <div class="h-9 w-9 rounded-xl bg-indigo-600 flex items-center justify-center font-black text-white shadow-lg shadow-indigo-500/30">
           B
         </div>
@@ -70,20 +85,28 @@
         <a href="#roi" class="hover:text-white transition">Profit & Economics</a>
       </nav>
 
-      <div class="flex items-center space-x-3">
-        <a href="dashboard.html" class="px-4 py-2 text-sm font-semibold rounded-xl border border-zinc-700 hover:bg-zinc-900 transition">
+      <div id="auth-actions" class="flex items-center space-x-3 shrink-0">
+        <a id="nav-signin" href="dashboard.html" class="px-4 py-2 text-sm font-semibold rounded-xl border border-zinc-700 hover:bg-zinc-900 transition">
           Sign In
         </a>
-        <a href="dashboard.html" class="px-4 py-2 text-sm font-semibold rounded-xl gradient-btn flex items-center space-x-1.5">
+        <a id="nav-launch" href="dashboard.html" class="px-4 py-2 text-sm font-semibold rounded-xl gradient-btn flex items-center space-x-1.5">
           <span>Launch AI</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
+        <div id="nav-user" class="hidden flex items-center space-x-3">
+          <a href="dashboard.html" class="text-sm font-medium hover:text-white transition">Dashboard</a>
+          <span id="nav-email" class="hidden md:inline text-xs text-zinc-400 font-medium"></span>
+          <button onclick="handleNavSignOut()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl border border-zinc-800 text-sm font-medium hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Sign Out</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center">
+  <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center box-border">
     <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-zinc-800 bg-zinc-900 text-xs font-semibold mb-6 animate-pulse text-indigo-400">
       <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
       <span>Powered by Gemini 3.5 Flash API</span>
@@ -102,11 +125,96 @@
         <span>Create Your AI Now</span>
         <i data-lucide="arrow-right" class="w-5 h-5"></i>
       </a>
+      <a href="#sandbox" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold border border-zinc-800 hover:bg-zinc-900 transition flex items-center justify-center space-x-2 text-lg text-zinc-300">
+        <span>Try Sandbox</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Live Sandbox Interactive Section -->
+  <section id="sandbox" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20 box-border">
+    <div class="w-full bg-zinc-950 rounded-3xl border border-zinc-800 shadow-2xl p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center box-border overflow-hidden">
+      
+      <!-- Left panel: Creator Info -->
+      <div class="lg:col-span-5 space-y-6 w-full min-w-0">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-indigo-400">Creator Panel</span>
+          <h2 class="text-3xl font-extrabold mt-1 text-white">Knowledge Source</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+            <span class="text-xs font-bold text-zinc-500">ABOUT US</span>
+            <p class="text-sm font-medium mt-1 text-zinc-200">A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+            <span class="text-xs font-bold text-zinc-500">OPENING HOURS</span>
+            <p class="text-sm font-medium mt-1 text-zinc-200">Monday - Friday: 7 AM - 6 PM. Saturday - Sunday: 8 AM - 4 PM.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+            <span class="text-xs font-bold text-zinc-500">MENU SPECIALTIES</span>
+            <p class="text-sm font-medium mt-1 text-zinc-200">Signature Lavender Latte ($5.50), Pistachio Croissant ($4.70), and Cold Brew Float ($6.00).</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2 text-xs text-amber-400 bg-amber-500/10 p-3 rounded-xl border border-amber-500/20">
+          <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+          <span>The AI will refuse to answer any query that isn't derived from this knowledge base.</span>
+        </div>
+      </div>
+
+      <!-- Right panel: Interactive Chatbox (Guaranteed fully inside viewport) -->
+      <div class="lg:col-span-7 flex flex-col h-[500px] bg-zinc-900/50 rounded-2xl border border-zinc-800 overflow-hidden shadow-inner w-full min-w-0 box-border">
+        <!-- Header -->
+        <div class="px-4 py-3 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between shrink-0">
+          <div class="flex items-center space-x-2">
+            <div class="h-3 w-3 rounded-full bg-emerald-500 animate-pulse"></div>
+            <span class="text-sm font-bold text-white">Bult Brew Cafe Bot</span>
+          </div>
+          <span class="text-xs text-zinc-400">Public Link Preview</span>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="sandbox-messages" class="flex-1 p-4 overflow-y-auto space-y-3 min-w-0">
+          <div class="flex justify-start">
+            <div class="max-w-[85%] rounded-2xl p-3 text-sm leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none break-words">
+              Welcome to Bult Brew Cafe! Ask me anything about our menu, hours, or services.
+            </div>
+          </div>
+        </div>
+
+        <!-- Preset prompts -->
+        <div class="p-2.5 border-t border-zinc-800 bg-zinc-900/90 flex flex-wrap gap-2 w-full min-w-0 shrink-0">
+          <button onclick="sendSandboxMessage('What is your signature coffee?')" class="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 transition font-medium text-zinc-300">
+            What is your signature coffee?
+          </button>
+          <button onclick="sendSandboxMessage('Are you open on Sundays?')" class="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 transition font-medium text-zinc-300">
+            Are you open on Sundays?
+          </button>
+          <button onclick="sendSandboxMessage('What is the capital of France?')" class="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 transition font-medium text-zinc-300">
+            What is the capital of France?
+          </button>
+        </div>
+
+        <!-- Input field -->
+        <form id="sandbox-form" onsubmit="event.preventDefault(); handleSandboxSubmit();" class="p-3 bg-zinc-900 border-t border-zinc-800 flex space-x-2 w-full min-w-0 shrink-0 box-border">
+          <input
+            id="sandbox-input"
+            type="text"
+            placeholder="Ask about our cafe..."
+            class="flex-1 min-w-0 bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          />
+          <button type="submit" class="p-2 rounded-xl gradient-btn flex items-center justify-center shrink-0">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+
     </div>
   </section>
 
   <!-- Features Section -->
-  <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-20">
+  <section id="features" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-20 box-border">
     <div class="text-center max-w-3xl mx-auto mb-16">
       <span class="text-xs uppercase tracking-wider font-extrabold text-indigo-400">Engineered Excellence</span>
       <h2 class="text-4xl font-extrabold mt-2">Engineered for <span class="gradient-text">world class</span> businesses</h2>
@@ -155,7 +263,7 @@
   </section>
 
   <!-- ROI / Profit Section -->
-  <section id="roi" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20">
+  <section id="roi" class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20 box-border">
     <div class="rounded-3xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950 p-8 md:p-12 text-center relative overflow-hidden">
       <div class="absolute -right-20 -top-20 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold mb-4">
@@ -195,7 +303,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-800 py-12 bg-zinc-950/80">
+  <footer class="border-t border-zinc-800 py-12 bg-zinc-950/80 w-full">
     <div class="max-w-7xl mx-auto px-4 text-center text-xs text-zinc-500 space-y-4">
       <div class="flex justify-center items-center font-bold text-sm text-zinc-300">
         <span>Bul<span class="gradient-text">t</span></span>
@@ -208,6 +316,114 @@
     // Initialize Lucide Icons
     lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Check Auth State on Landing Page Navbar
+    async function checkNavAuth() {
+      try {
+        let user = null;
+        if (window.supabaseClient) {
+          const { data: { session } } = await window.supabaseClient.auth.getSession();
+          if (session?.user) user = session.user;
+        }
+        if (!user) {
+          const stored = localStorage.getItem('bult_user');
+          if (stored) user = JSON.parse(stored);
+        }
+        if (user) {
+          const navSignIn = document.getElementById('nav-signin');
+          const navLaunch = document.getElementById('nav-launch');
+          if (navSignIn) navSignIn.classList.add('hidden');
+          if (navLaunch) navLaunch.classList.add('hidden');
+          const navUser = document.getElementById('nav-user');
+          if (navUser) {
+            navUser.classList.remove('hidden');
+            navUser.classList.add('flex');
+          }
+          const navEmail = document.getElementById('nav-email');
+          if (navEmail) navEmail.textContent = user.email || '';
+          lucide.createIcons();
+        }
+      } catch (e) {
+        console.error('Nav auth check error:', e);
+      }
+    }
+
+    async function handleNavSignOut() {
+      localStorage.removeItem('bult_user');
+      if (window.supabaseClient) {
+        try { await window.supabaseClient.auth.signOut(); } catch (e) {}
+      }
+      window.location.reload();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkNavAuth();
+    });
+
+    // Sandbox Chatbot Logic
+    const sandboxMessages = document.getElementById('sandbox-messages');
+    const sandboxInput = document.getElementById('sandbox-input');
+
+    const MOCK_INFO = {
+      name: "Bult Brew Cafe",
+      about: "A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.",
+      hours: "Monday - Friday: 7 AM - 6 PM. Saturday - Sunday: 8 AM - 4 PM.",
+      specialties: "Signature Lavender Latte ($5.50), Pistachio Croissant ($4.70), and Cold Brew Float ($6.00)."
+    };
+
+    function sendSandboxMessage(text) {
+      if (!text || !text.trim()) return;
+
+      // Add User Message
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex justify-end';
+      userBubble.innerHTML = `<div class="max-w-[85%] rounded-2xl p-3 text-sm leading-relaxed gradient-btn rounded-tr-none break-words">${escapeHtml(text)}</div>`;
+      sandboxMessages.appendChild(userBubble);
+      sandboxMessages.scrollTop = sandboxMessages.scrollHeight;
+
+      // Add Typing Indicator
+      const typingBubble = document.createElement('div');
+      typingBubble.className = 'flex justify-start';
+      typingBubble.id = 'typing-indicator';
+      typingBubble.innerHTML = `<div class="bg-zinc-800 border border-zinc-700 rounded-2xl rounded-tl-none p-3 text-xs text-zinc-400 flex items-center space-x-1">
+        <span class="animate-bounce">.</span>
+        <span class="animate-bounce delay-100">.</span>
+        <span class="animate-bounce delay-200">.</span>
+      </div>`;
+      sandboxMessages.appendChild(typingBubble);
+      sandboxMessages.scrollTop = sandboxMessages.scrollHeight;
+
+      setTimeout(() => {
+        const ind = document.getElementById('typing-indicator');
+        if (ind) ind.remove();
+
+        let reply = "";
+        const q = text.toLowerCase();
+        if (q.includes('signature') || q.includes('coffee') || q.includes('specialties') || q.includes('menu') || q.includes('drink') || q.includes('food')) {
+          reply = `Our specialty items are: ${MOCK_INFO.specialties}`;
+        } else if (q.includes('open') || q.includes('sunday') || q.includes('hours') || q.includes('time') || q.includes('saturday')) {
+          reply = `Here are our opening hours: ${MOCK_INFO.hours}`;
+        } else if (q.includes('about') || q.includes('what is') || q.includes('bult brew')) {
+          reply = `${MOCK_INFO.name}: ${MOCK_INFO.about}`;
+        } else {
+          reply = `I'm sorry, I don't have that information. I am only programmed to answer questions about ${MOCK_INFO.name} based on its official business profile. If you have questions about our coffee, menu, or hours, feel free to ask!`;
+        }
+
+        const botBubble = document.createElement('div');
+        botBubble.className = 'flex justify-start';
+        botBubble.innerHTML = `<div class="max-w-[85%] rounded-2xl p-3 text-sm leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none break-words">${escapeHtml(reply)}</div>`;
+        sandboxMessages.appendChild(botBubble);
+        sandboxMessages.scrollTop = sandboxMessages.scrollHeight;
+      }, 700);
+    }
+
+    function handleSandboxSubmit() {
+      const val = sandboxInput.value;
+      if (val && val.trim()) {
+        sendSandboxMessage(val);
+        sandboxInput.value = '';
+      }
+    }
 
     function escapeHtml(str) {
       const div = document.createElement('div');
