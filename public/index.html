@@ -133,78 +133,83 @@
 
   <!-- Live Sandbox Interactive Section -->
   <section id="sandbox" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20 box-border">
-    <div class="w-full bg-zinc-950 rounded-3xl border border-zinc-800 shadow-2xl p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center box-border overflow-hidden">
+    <div class="w-full bg-zinc-950 rounded-3xl border border-zinc-800 shadow-2xl p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch box-border overflow-hidden">
       
-      <!-- Left panel: Creator Info -->
-      <div class="lg:col-span-5 space-y-6 w-full min-w-0">
-        <div>
-          <span class="text-xs uppercase tracking-wider font-bold text-indigo-400">Creator Panel</span>
-          <h2 class="text-3xl font-extrabold mt-1 text-white">Knowledge Source</h2>
+      <!-- Left panel: 3 structured cards (Creator Info, Business Details, AI Refusal Warning) -->
+      <div class="flex flex-col justify-between gap-4 h-full w-full min-w-0">
+        <!-- Box 1: Creator Panel Header & About Us -->
+        <div class="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-sm">
+          <div>
+            <span class="text-xs uppercase tracking-wider font-bold text-indigo-400">Creator Panel</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 text-white">Knowledge Source</h2>
+          </div>
+          <div class="mt-5 pt-4 border-t border-zinc-800/80">
+            <span class="text-xs font-bold text-zinc-500 uppercase tracking-wider">About Us</span>
+            <p class="text-sm font-medium mt-1.5 text-zinc-200 leading-relaxed">A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.</p>
+          </div>
         </div>
 
-        <div class="space-y-4">
-          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
-            <span class="text-xs font-bold text-zinc-500">ABOUT US</span>
-            <p class="text-sm font-medium mt-1 text-zinc-200">A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
-            <span class="text-xs font-bold text-zinc-500">OPENING HOURS</span>
+        <!-- Box 2: Opening Hours & Menu Specialties -->
+        <div class="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-sm flex-1 flex flex-col justify-center space-y-4">
+          <div>
+            <span class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Opening Hours</span>
             <p class="text-sm font-medium mt-1 text-zinc-200">Monday - Friday: 7 AM - 6 PM. Saturday - Sunday: 8 AM - 4 PM.</p>
           </div>
-          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
-            <span class="text-xs font-bold text-zinc-500">MENU SPECIALTIES</span>
+          <div class="pt-4 border-t border-zinc-800/80">
+            <span class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Menu Specialties</span>
             <p class="text-sm font-medium mt-1 text-zinc-200">Signature Lavender Latte ($5.50), Pistachio Croissant ($4.70), and Cold Brew Float ($6.00).</p>
           </div>
         </div>
 
-        <div class="flex items-center space-x-2 text-xs text-amber-400 bg-amber-500/10 p-3 rounded-xl border border-amber-500/20">
-          <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
-          <span>The AI will refuse to answer any query that isn't derived from this knowledge base.</span>
+        <!-- Box 3: Strict Grounding / Refusal Shield Alert -->
+        <div class="p-4 rounded-2xl text-xs text-amber-400 bg-amber-500/10 border border-amber-500/20 flex items-center space-x-3 shadow-sm">
+          <i data-lucide="shield-alert" class="w-5 h-5 shrink-0 text-amber-400"></i>
+          <span class="font-medium leading-relaxed">The AI will refuse to answer any query that isn't derived from this knowledge base.</span>
         </div>
       </div>
 
-      <!-- Right panel: Interactive Chatbox (Guaranteed fully inside viewport) -->
-      <div class="lg:col-span-7 flex flex-col h-[500px] bg-zinc-900/50 rounded-2xl border border-zinc-800 overflow-hidden shadow-inner w-full min-w-0 box-border">
+      <!-- Right panel: Interactive Chatbox (Full height matching the left cards) -->
+      <div class="flex flex-col h-full min-h-[520px] bg-zinc-900/60 rounded-2xl border border-zinc-800 overflow-hidden shadow-inner w-full min-w-0 box-border">
         <!-- Header -->
-        <div class="px-4 py-3 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between shrink-0">
-          <div class="flex items-center space-x-2">
+        <div class="px-5 py-4 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between shrink-0">
+          <div class="flex items-center space-x-2.5">
             <div class="h-3 w-3 rounded-full bg-emerald-500 animate-pulse"></div>
-            <span class="text-sm font-bold text-white">Bult Brew Cafe Bot</span>
+            <span class="text-sm font-bold text-white tracking-wide">Bult Brew Cafe Bot</span>
           </div>
-          <span class="text-xs text-zinc-400">Public Link Preview</span>
+          <span class="text-xs text-zinc-400 font-medium">Public Link Preview</span>
         </div>
 
         <!-- Messages Area -->
-        <div id="sandbox-messages" class="flex-1 p-4 overflow-y-auto space-y-3 min-w-0">
+        <div id="sandbox-messages" class="flex-1 p-5 overflow-y-auto space-y-3 min-w-0">
           <div class="flex justify-start">
-            <div class="max-w-[85%] rounded-2xl p-3 text-sm leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none break-words">
+            <div class="max-w-[85%] rounded-2xl p-3.5 text-sm leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none break-words shadow-sm">
               Welcome to Bult Brew Cafe! Ask me anything about our menu, hours, or services.
             </div>
           </div>
         </div>
 
         <!-- Preset prompts -->
-        <div class="p-2.5 border-t border-zinc-800 bg-zinc-900/90 flex flex-wrap gap-2 w-full min-w-0 shrink-0">
-          <button onclick="sendSandboxMessage('What is your signature coffee?')" class="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 transition font-medium text-zinc-300">
+        <div class="p-3 border-t border-zinc-800 bg-zinc-900/90 flex flex-wrap gap-2 w-full min-w-0 shrink-0">
+          <button onclick="sendSandboxMessage('What is your signature coffee?')" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 transition font-medium text-zinc-300">
             What is your signature coffee?
           </button>
-          <button onclick="sendSandboxMessage('Are you open on Sundays?')" class="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 transition font-medium text-zinc-300">
+          <button onclick="sendSandboxMessage('Are you open on Sundays?')" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 transition font-medium text-zinc-300">
             Are you open on Sundays?
           </button>
-          <button onclick="sendSandboxMessage('What is the capital of France?')" class="text-xs px-2.5 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 transition font-medium text-zinc-300">
+          <button onclick="sendSandboxMessage('What is the capital of France?')" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 transition font-medium text-zinc-300">
             What is the capital of France?
           </button>
         </div>
 
         <!-- Input field -->
-        <form id="sandbox-form" onsubmit="event.preventDefault(); handleSandboxSubmit();" class="p-3 bg-zinc-900 border-t border-zinc-800 flex space-x-2 w-full min-w-0 shrink-0 box-border">
+        <form id="sandbox-form" onsubmit="event.preventDefault(); handleSandboxSubmit();" class="p-3.5 bg-zinc-900 border-t border-zinc-800 flex space-x-2 w-full min-w-0 shrink-0 box-border">
           <input
             id="sandbox-input"
             type="text"
             placeholder="Ask about our cafe..."
-            class="flex-1 min-w-0 bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            class="flex-1 min-w-0 bg-zinc-800 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 transition"
           />
-          <button type="submit" class="p-2 rounded-xl gradient-btn flex items-center justify-center shrink-0">
+          <button type="submit" class="p-2.5 rounded-xl gradient-btn flex items-center justify-center shrink-0">
             <i data-lucide="send" class="w-4 h-4"></i>
           </button>
         </form>
