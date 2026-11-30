@@ -1,13 +1,8 @@
 {
-  "name": "apa",
+  "name": "bult",
   "version": "1.0.0",
-  "description": "APA - Artificial Personal Assistant Builder for Businesses",
+  "description": "Bult - Custom AI Salesperson Builder for Businesses",
   "private": true,
-  "scripts": {
-    "build": "echo 'Build ready'",
-    "start": "node server.js",
-    "dev": "node server.js"
-  },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
     "@supabase/supabase-js": "^2.39.8",
