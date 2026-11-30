@@ -4,6 +4,7 @@
   "description": "APA - Artificial Personal Assistant Builder for Businesses",
   "private": true,
   "scripts": {
+    "build": "echo 'Build ready'",
     "start": "node server.js",
     "dev": "node server.js"
   },
