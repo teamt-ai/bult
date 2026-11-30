@@ -4,6 +4,8 @@
     { "source": "/dashboard", "destination": "/dashboard.html" },
     { "source": "/build", "destination": "/build.html" },
     { "source": "/customize", "destination": "/customize.html" },
+    { "source": "/demo", "destination": "/demo.html" },
+    { "source": "/sandbox", "destination": "/demo.html" },
     { "source": "/chat/:slug", "destination": "/chat.html" },
     { "source": "/api/chat", "destination": "/api/chat.js" }
   ]

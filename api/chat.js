@@ -4,7 +4,12 @@ const { createClient } = require('@supabase/supabase-js');
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pseyowecodortdepdcgu.supabase.co';
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzZXlvd2Vjb2RvcnRkZXBkY2d1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ1NTU4OTEsImV4cCI6MjEwMDEzMTg5MX0.vs4butCHtdH2-TVveUCBeI1GoXYdPlmYyeQkua4NZqk';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const ws = require('ws');
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  realtime: { transport: ws },
+  auth: { persistSession: false }
+});
 
 const CURRENCY_SYMBOLS = {
   USD: '$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'C$', AUD: 'A$',
@@ -215,10 +220,8 @@ module.exports = async function handler(req, res) {
     }
 
     const botName = ai.ai_name || `${ai.name} Assistant`;
-    const aiClient = new GoogleGenerativeAI(apiKey);
-    const model = aiClient.getGenerativeModel({
-      model: 'gemini-3.5-flash',
-      systemInstruction: `You are ${botName}, the official AI Assistant and world-class sales marketer for ${ai.name}.
+
+    const systemInstruction = `You are ${botName}, the official AI Assistant and world-class sales marketer for ${ai.name}.
 Your job is to answer customer questions using ONLY the provided business sources and catalog, maximize conversion, and cross-sell related products.
 
 CRITICAL RULES:
@@ -229,17 +232,52 @@ CRITICAL RULES:
 5. Product Images: If the user asks to see a product or photo, output markdown: ![Product Name](Image URL) using the exact URL in the catalog.
 
 OFFICIAL BUSINESS SOURCES:
-${finalContext || 'No business information uploaded yet.'}`
-    });
+${finalContext || 'No business information uploaded yet.'}`;
 
-    const chatHistory = (history || []).map(h => ({
-      role: h.role === 'user' ? 'user' : 'model',
-      parts: [{ text: h.content }]
-    }));
+    const formattedContents = [
+      ...(history || []).map(h => ({
+        role: h.role === 'user' ? 'user' : 'model',
+        parts: [{ text: h.content }]
+      })),
+      { role: 'user', parts: [{ text: message }] }
+    ];
 
-    const chatSession = model.startChat({ history: chatHistory });
-    const result = await chatSession.sendMessage(message);
-    const replyText = result.response.text();
+    const candidateModels = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
+    let replyText = null;
+    let lastError = null;
+
+    for (const modelName of candidateModels) {
+      try {
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+        const geminiRes = await fetch(geminiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: formattedContents,
+            systemInstruction: {
+              parts: [{ text: systemInstruction }]
+            }
+          })
+        });
+
+        if (geminiRes.ok) {
+          const resJson = await geminiRes.json();
+          replyText = resJson?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (replyText) break;
+        } else {
+          const errBody = await geminiRes.text();
+          console.warn(`Model ${modelName} returned status ${geminiRes.status}:`, errBody);
+          lastError = new Error(`Gemini API returned ${geminiRes.status}`);
+        }
+      } catch (err) {
+        console.warn(`Model ${modelName} notice:`, err.message);
+        lastError = err;
+      }
+    }
+
+    if (!replyText) {
+      throw lastError || new Error('All candidate models failed to respond.');
+    }
 
     // 7. Save Bot Message
     const { data: botMsgData } = await supabase.from('chat_messages').insert({

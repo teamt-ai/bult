@@ -1,604 +1,12430 @@
 <!DOCTYPE html>
+
+
+
 <html lang="en" class="dark">
+
+
+
 <head>
+
+
+
   <meta charset="UTF-8">
+
+
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Knowledge Base Builder - Bult AI</title>
+
+
+
+  <title>Knowledge Base — APA AI</title>
+
+
+
   
+
+
+
   <!-- Tailwind CSS CDN -->
+
+
+
   <script src="https://cdn.tailwindcss.com"></script>
+
+
+
   <script>
+
+
+
     tailwind.config = {
+
+
+
       darkMode: 'class',
+
+
+
       theme: {
+
+
+
         extend: {
-          colors: {
-            primary: '#6366f1',
-            primaryHover: '#4f46e5',
+
+
+
+          fontFamily: {
+
+
+
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'system-ui', 'sans-serif'],
+
+
+
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+
+
+
           }
+
+
+
         }
+
+
+
       }
+
+
+
     }
+
+
+
   </script>
+
+
+
   
+
+
+
   <!-- Supabase JS Client CDN -->
+
+
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+
   <!-- Shared Config -->
+
+
+
   <script src="js/supabase-config.js"></script>
+
+
+
   
+
+
+
   <!-- Lucide Icons CDN -->
+
+
+
   <script src="https://unpkg.com/lucide@latest"></script>
+
+
+
   
+
+
+
   <style>
-    .gradient-text {
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+
+
+    * {
+
+
+
+      -webkit-font-smoothing: antialiased;
+
+
+
+      -moz-osx-font-smoothing: grayscale;
+
+
+
+      letter-spacing: -0.015em;
+
+
+
     }
-    .gradient-btn {
-      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-      color: white;
-      transition: all 0.2s ease;
+
+
+
+
+
+
+
+    body {
+
+
+
+      background-color: #000000;
+
+
+
+      color: #f4f4f5;
+
+
+
     }
-    .gradient-btn:hover {
-      opacity: 0.95;
+
+
+
+
+
+
+
+    /* Homepage Static Glow */
+
+
+
+    .apple-glow {
+
+
+
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.16) 0%, rgba(139, 92, 246, 0.05) 40%, transparent 70%);
+
+
+
+      background-repeat: no-repeat;
+
+
+
+    }
+
+
+
+
+
+
+
+    /* Apple Luxury Button Pill */
+
+
+
+    .apple-btn-primary {
+
+
+
+      background: #ffffff;
+
+
+
+      color: #000000;
+
+
+
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+
+
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 8px 30px rgba(255, 255, 255, 0.18);
+
+
+
+    }
+
+
+
+    .apple-btn-primary:hover {
+
+
+
+      background: #f4f4f5;
+
+
+
       transform: translateY(-1px);
-      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+
+
+
+      box-shadow: 0 12px 40px rgba(255, 255, 255, 0.28);
+
+
+
     }
+
+
+
+    .apple-btn-primary:active {
+
+
+
+      transform: scale(0.98);
+
+
+
+    }
+
+
+
+
+
+
+
+    /* Borderless Action Pills */
+
+
+
+    .social-pill {
+
+
+
+      background: rgba(255, 255, 255, 0.05);
+
+
+
+      color: #e4e4e7;
+
+
+
+      transition: all 0.2s ease;
+
+
+
+    }
+
+
+
+    .social-pill:hover {
+
+
+
+      background: rgba(255, 255, 255, 0.1);
+
+
+
+      color: #ffffff;
+
+
+
+      transform: translateY(-1px);
+
+
+
+    }
+
+
+
+
+
+
+
+    /* Boxless Hairline Underline Inputs */
+
+
+
+    .hairline-input {
+
+
+
+      background: transparent;
+
+
+
+      border: none;
+
+
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+
+
+      border-radius: 0;
+
+
+
+      color: #ffffff;
+
+
+
+      transition: all 0.3s ease;
+
+
+
+    }
+
+
+
+    .hairline-input:focus {
+
+
+
+      outline: none;
+
+
+
+      border-bottom-color: #ffffff;
+
+
+
+      box-shadow: 0 1px 0 0 #ffffff;
+
+
+
+    }
+
+
+
+    .hairline-input::placeholder {
+
+
+
+      color: rgba(255, 255, 255, 0.22);
+
+
+
+    }
+
+
+
+
+
+
+
+    /* 3-Pillar Hover Scale */
+
+
+
+    .svg-pillar-card {
+
+
+
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+
+
+    }
+
+
+
+    .svg-pillar-card:hover {
+
+
+
+      transform: translateY(-6px) scale(1.02);
+
+
+
+    }
+
+
+
+    .svg-pillar-card:active {
+
+
+
+      transform: scale(0.98);
+
+
+
+    }
+
+
+
+
+
+
+
+    .pillar-transition {
+
+
+
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+
+
+    }
+
+
+
+
+
+
+
+    /* Pop Out Animation: Form pops out of the SVG to the right side */
+
+
+
+    .form-pop-in {
+
+
+
+      animation: popOutOfSvg 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+
+
+    }
+
+
+
+
+
+
+
+    @keyframes popOutOfSvg {
+
+
+
+      0% {
+
+
+
+        opacity: 0;
+
+
+
+        transform: translateX(-35px) scale(0.95);
+
+
+
+        filter: blur(8px);
+
+
+
+      }
+
+
+
+      100% {
+
+
+
+        opacity: 1;
+
+
+
+        transform: translateX(0) scale(1);
+
+
+
+        filter: blur(0px);
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    /* Autofill Dark Override */
+
+
+
+    input:-webkit-autofill,
+
+
+
+    input:-webkit-autofill:hover, 
+
+
+
+    input:-webkit-autofill:focus, 
+
+
+
+    input:-webkit-autofill:active {
+
+
+
+      -webkit-text-fill-color: #ffffff !important;
+
+
+
+      -webkit-box-shadow: 0 0 0px 1000px #000000 inset !important;
+
+
+
+      box-shadow: 0 0 0px 1000px #000000 inset !important;
+
+
+
+      transition: background-color 5000s ease-in-out 0s !important;
+
+
+
+    }
+
+
+
+    /* APA Catalog Studio - Website Unified Apple Aesthetics */
+
+
+
+    .catalog-studio-container {
+
+
+
+      background-color: #000000;
+
+
+
+      position: fixed !important;
+
+
+
+      inset: 0 !important;
+
+
+
+      width: 100vw !important;
+
+
+
+      height: 100vh !important;
+
+
+
+      z-index: 9999 !important;
+
+
+
+      display: flex;
+
+
+
+      flex-direction: column;
+
+
+
+      overflow: hidden;
+
+
+
+    }
+
+
+
+    .studio-sidebar {
+
+
+
+      background: rgba(0, 0, 0, 0.7);
+
+
+
+      backdrop-filter: blur(24px) saturate(180%);
+
+
+
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+
+
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+
+
+
+    }
+
+
+
+    .studio-item-active {
+
+
+
+      background: rgba(255, 255, 255, 0.1) !important;
+
+
+
+      color: #ffffff !important;
+
+
+
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+
+
+
+      border-radius: 12px;
+
+
+
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+
+
+    }
+
+
+
+    .studio-item-inactive {
+
+
+
+      color: #a1a1aa;
+
+
+
+      border: 1px solid transparent;
+
+
+
+      border-radius: 12px;
+
+
+
+    }
+
+
+
+    .studio-item-inactive:hover {
+
+
+
+      background: rgba(255, 255, 255, 0.05);
+
+
+
+      color: #ffffff;
+
+
+
+    }
+
+
+
+    .studio-ai-box {
+
+
+
+      background: rgba(12, 12, 14, 0.85);
+
+
+
+      backdrop-filter: blur(30px) saturate(180%);
+
+
+
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+
+
+
+      border: 1px solid rgba(255, 255, 255, 0.1);
+
+
+
+      border-radius: 20px;
+
+
+
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+
+
+
+    }
+
+
+
+    .segment-pill-active {
+
+
+
+      background: #ffffff !important;
+
+
+
+      color: #000000 !important;
+
+
+
+      font-weight: 600 !important;
+
+
+
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.25);
+
+
+
+    }
+
+
+
+    .segment-pill-inactive {
+
+
+
+      background: rgba(255, 255, 255, 0.04);
+
+
+
+      color: #a1a1aa;
+
+
+
+      border: 1px solid rgba(255, 255, 255, 0.08);
+
+
+
+    }
+
+
+
+    .segment-pill-inactive:hover {
+
+
+
+      background: rgba(255, 255, 255, 0.08);
+
+
+
+      color: #ffffff;
+
+
+
+    }
+
+
+
+    .tree-node {
+
+
+
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+
+
+    }
+
+
+
+    .custom-scrollbar::-webkit-scrollbar {
+
+
+
+      width: 5px;
+
+
+
+      height: 5px;
+
+
+
+    }
+
+
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+
+
+
+      background: transparent;
+
+
+
+    }
+
+
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+
+
+
+      background: rgba(255, 255, 255, 0.12);
+
+
+
+      border-radius: 4px;
+
+
+
+    }
+
+
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+
+
+
+      background: rgba(255, 255, 255, 0.25);
+
+
+
+    }
+
+
+
   </style>
+
+
+
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
 
-  <!-- Header -->
-  <header class="border-b border-zinc-800 bg-zinc-900/70 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-4">
-        <a href="dashboard.html" class="p-2 rounded-xl border border-zinc-800 hover:bg-zinc-800 transition text-zinc-400 hover:text-white">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-        </a>
-        <div>
-          <h1 id="header-ai-name" class="font-bold text-white text-base">Knowledge Base</h1>
-          <p class="text-xs text-zinc-400">Feed knowledge & catalog to train your AI salesperson</p>
-        </div>
+
+
+<body class="bg-black text-zinc-100 min-h-screen font-sans selection:bg-indigo-500 selection:text-white apple-glow flex flex-col justify-between">
+
+
+
+
+
+
+
+  <!-- Minimal Transparent Header -->
+
+
+
+  <header id="site-header" class="w-full max-w-7xl mx-auto px-6 sm:px-10 py-8 flex items-center justify-between">
+
+
+
+    <a href="dashboard.html" class="flex items-center space-x-2.5 text-zinc-400 hover:text-white transition group cursor-pointer">
+
+
+
+      <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+
+
+
+      <span class="text-xs font-mono tracking-widest uppercase">Back to Dashboard</span>
+
+
+
+    </a>
+
+
+
+
+
+
+
+    <div class="flex items-center space-x-3 sm:space-x-4">
+      <div class="social-pill px-3 py-1.5 rounded-full text-xs font-mono flex items-center space-x-2 text-zinc-300 border border-emerald-500/30 bg-emerald-500/5">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Gemini Free API</span>
+        <span class="text-emerald-400 text-[10px] font-semibold uppercase tracking-wider">Active</span>
       </div>
 
-      <div class="flex items-center space-x-3">
-        <span id="save-status" class="text-xs text-zinc-500 font-medium hidden sm:inline-block">All changes saved</span>
-        <button onclick="saveAllKnowledge()" id="save-btn" class="px-4 py-2 rounded-xl gradient-btn font-bold text-xs flex items-center space-x-1.5 shadow-lg shadow-indigo-500/20">
-          <i data-lucide="save" class="w-3.5 h-3.5"></i>
-          <span>Save Changes</span>
+      <div class="flex items-center space-x-2 text-xs font-mono text-zinc-500">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+        <span id="header-ai-name" class="tracking-widest uppercase text-zinc-400">KNOWLEDGE BASE</span>
+      </div>
+
+
+
+
+
+
+
+      <div id="ai-quick-links" class="hidden flex items-center space-x-2">
+
+
+
+        <button 
+
+
+
+          id="copy-link-btn" 
+
+
+
+          onclick="copyCurrentAiLink()" 
+
+
+
+          class="social-pill px-3 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 cursor-pointer"
+
+
+
+          title="Copy customer chat link"
+
+
+
+        >
+
+
+
+          <i data-lucide="link" class="w-3.5 h-3.5 text-zinc-400"></i>
+
+
+
+          <span id="copy-link-label">Copy Link</span>
+
+
+
         </button>
+
+
+
+        <a 
+
+
+
+          id="open-chat-link" 
+
+
+
+          href="#" 
+
+
+
+          target="_blank" 
+
+
+
+          class="apple-btn-primary px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center space-x-1.5 cursor-pointer"
+
+
+
+          title="Open live customer chat"
+
+
+
+        >
+
+
+
+          <span>Chat</span>
+
+
+
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+
+
+
+        </a>
+
+
+
       </div>
+
+
+
     </div>
+
+
+
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-    <!-- Loading State -->
-    <div id="loading-state" class="flex flex-col items-center justify-center py-24 space-y-4">
-      <div class="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-      <p class="text-sm text-zinc-500 font-medium">Loading AI knowledge sources...</p>
-    </div>
 
-    <!-- Content Tabs -->
-    <div id="builder-content" class="hidden space-y-8">
+
+
+
+
+  <!-- MAIN VIEW: THE THREE BIG SVGS & POP-OUT INTERACTIVE STAGE -->
+
+
+
+  <main class="w-full max-w-7xl mx-auto px-6 sm:px-10 my-auto flex-1 flex flex-col justify-center items-center py-6 sm:py-12">
+
+
+
+    
+
+
+
+    <div id="knowledge-stage" class="w-full flex flex-col md:flex-row items-center md:items-start justify-center transition-all duration-500 gap-10 md:gap-0">
+
+
+
       
-      <!-- Tab Navigation -->
-      <div class="flex border-b border-zinc-800 space-x-8 text-sm font-semibold">
-        <button id="tab-profile-btn" onclick="switchTab('profile')" class="pb-3 border-b-2 border-indigo-500 text-white flex items-center space-x-2">
-          <i data-lucide="building" class="w-4 h-4 text-indigo-400"></i>
-          <span>Company Information</span>
-        </button>
-        <button id="tab-catalog-btn" onclick="switchTab('catalog')" class="pb-3 border-b-2 border-transparent text-zinc-400 hover:text-white flex items-center space-x-2 transition">
-          <i data-lucide="shopping-bag" class="w-4 h-4 text-indigo-400"></i>
-          <span>Goods & Services Catalog</span>
-        </button>
-        <button id="tab-faqs-btn" onclick="switchTab('faqs')" class="pb-3 border-b-2 border-transparent text-zinc-400 hover:text-white flex items-center space-x-2 transition">
-          <i data-lucide="help-circle" class="w-4 h-4 text-indigo-400"></i>
-          <span>FAQs & Custom Sources</span>
-        </button>
-      </div>
 
-      <!-- Tab 1: Company Profile -->
-      <div id="tab-profile" class="space-y-6">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-          <div>
-            <h2 class="text-lg font-bold text-white">Essential Business Facts</h2>
-            <p class="text-xs text-zinc-400 mt-1">The AI uses these core facts to answer customer questions with 100% accuracy.</p>
-          </div>
 
-          <div class="grid gap-5">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">About the Business</label>
-              <textarea id="info-about" rows="3" placeholder="Tell customers what your business does, your story, and core values..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+
+      <!-- =========================================================
+
+
+
+           LEFT / SVG PILLARS CONTAINER
+
+
+
+           - In overview mode: displays all 3 big SVGs centered horizontally
+
+
+
+           - When one is clicked: the selected SVG takes the left 50% spot!
+
+
+
+           ========================================================= -->
+
+
+
+      <div id="svg-pillars-container" class="w-full flex flex-col md:flex-row items-center justify-center gap-12 sm:gap-14 lg:gap-20 transition-all duration-500">
+
+
+
+        
+
+
+
+        <!-- 1. COMPANY INFORMATION SVG PILLAR -->
+
+
+
+        <div id="pillar-profile" class="pillar-transition flex flex-col items-center text-center cursor-pointer select-none">
+
+
+
+          <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="activateSection('profile')" 
+
+
+
+            class="svg-pillar-card group flex flex-col items-center text-center focus:outline-none cursor-pointer"
+
+
+
+          >
+
+
+
+            <div class="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 relative flex items-center justify-center">
+
+
+
+              <svg class="w-full h-full drop-shadow-[0_0_80px_rgba(129,140,248,0.28)]" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+
+
+                <defs>
+
+
+
+                  <radialGradient id="compGlow" cx="50%" cy="50%" r="50%">
+
+
+
+                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.25" />
+
+
+
+                    <stop offset="50%" stop-color="#6366f1" stop-opacity="0.08" />
+
+
+
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+
+
+
+                  </radialGradient>
+
+
+
+                  <linearGradient id="compGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+
+
+
+                    <stop offset="0%" stop-color="#ffffff" />
+
+
+
+                    <stop offset="40%" stop-color="#c7d2fe" />
+
+
+
+                    <stop offset="100%" stop-color="#818cf8" />
+
+
+
+                  </linearGradient>
+
+
+
+                </defs>
+
+
+
+
+
+
+
+                <!-- Ambient Glow Circle -->
+
+
+
+                <circle cx="120" cy="120" r="110" fill="url(#compGlow)" />
+
+
+
+
+
+
+
+                <!-- Pediment Roof Gable -->
+
+
+
+                <path d="M120 42 L52 84 H188 Z" stroke="url(#compGrad)" stroke-width="5" stroke-linejoin="round" fill="none" />
+
+
+
+
+
+
+
+                <!-- Entablature Horizon Bar -->
+
+
+
+                <rect x="56" y="88" width="128" height="8" rx="2" stroke="url(#compGrad)" stroke-width="4" fill="none" />
+
+
+
+
+
+
+
+                <!-- 4 Classical Architectural Pillars -->
+
+
+
+                <rect x="68" y="104" width="14" height="74" rx="3" stroke="url(#compGrad)" stroke-width="5" fill="none" />
+
+
+
+                <rect x="98" y="104" width="14" height="74" rx="3" stroke="url(#compGrad)" stroke-width="5" fill="none" />
+
+
+
+                <rect x="128" y="104" width="14" height="74" rx="3" stroke="url(#compGrad)" stroke-width="5" fill="none" />
+
+
+
+                <rect x="158" y="104" width="14" height="74" rx="3" stroke="url(#compGrad)" stroke-width="5" fill="none" />
+
+
+
+
+
+
+
+                <!-- Foundation Plinth -->
+
+
+
+                <rect x="46" y="184" width="148" height="12" rx="3" stroke="url(#compGrad)" stroke-width="5" fill="none" />
+
+
+
+              </svg>
+
+
+
             </div>
 
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Opening Hours</label>
-                <textarea id="info-hours" rows="3" placeholder="Mon-Fri: 8:00 AM - 7:00 PM&#10;Sat-Sun: 9:00 AM - 5:00 PM" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+
+
+
+
+
+
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mt-6 group-hover:text-indigo-300 transition-colors">
+
+
+
+              Company Information
+
+
+
+            </h2>
+
+
+
+          </button>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- 2. GOODS & SERVICES CATALOG SVG PILLAR -->
+
+
+
+        <div id="pillar-catalog" class="pillar-transition flex flex-col items-center text-center cursor-pointer select-none">
+
+
+
+          <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="activateSection('catalog')" 
+
+
+
+            class="svg-pillar-card group flex flex-col items-center text-center focus:outline-none cursor-pointer"
+
+
+
+          >
+
+
+
+            <div class="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 relative flex items-center justify-center">
+
+
+
+              <svg class="w-full h-full drop-shadow-[0_0_80px_rgba(192,132,252,0.28)]" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+
+
+                <defs>
+
+
+
+                  <radialGradient id="catGlow" cx="50%" cy="50%" r="50%">
+
+
+
+                    <stop offset="0%" stop-color="#c084fc" stop-opacity="0.25" />
+
+
+
+                    <stop offset="50%" stop-color="#9333ea" stop-opacity="0.08" />
+
+
+
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+
+
+
+                  </radialGradient>
+
+
+
+                  <linearGradient id="catGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+
+
+
+                    <stop offset="0%" stop-color="#ffffff" />
+
+
+
+                    <stop offset="40%" stop-color="#e9d5ff" />
+
+
+
+                    <stop offset="100%" stop-color="#c084fc" />
+
+
+
+                  </linearGradient>
+
+
+
+                </defs>
+
+
+
+
+
+
+
+                <!-- Ambient Glow Circle -->
+
+
+
+                <circle cx="120" cy="120" r="110" fill="url(#catGlow)" />
+
+
+
+
+
+
+
+                <!-- Luxury Bag Arch Handle -->
+
+
+
+                <path d="M92 86 V58 C92 42 104 32 120 32 C136 32 148 42 148 58 V86" 
+
+
+
+                      stroke="url(#catGrad)" stroke-width="6" stroke-linecap="round" fill="none" />
+
+
+
+
+
+
+
+                <!-- Bag Body Contour -->
+
+
+
+                <path d="M58 86 H182 L172 198 H68 L58 86 Z" 
+
+
+
+                      stroke="url(#catGrad)" stroke-width="6" stroke-linejoin="round" fill="none" />
+
+
+
+
+
+
+
+                <!-- Center Catalog Diamond Spark / Crest -->
+
+
+
+                <path d="M120 118 L132 136 L120 154 L108 136 Z" 
+
+
+
+                      stroke="url(#catGrad)" stroke-width="4" fill="none" />
+
+
+
+                <circle cx="120" cy="136" r="3" fill="#ffffff" />
+
+
+
+              </svg>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mt-6 group-hover:text-purple-300 transition-colors">
+
+
+
+              Goods & Services Catalog
+
+
+
+            </h2>
+
+
+
+          </button>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- 3. FAQS SVG PILLAR -->
+
+
+
+        <div id="pillar-faqs" class="pillar-transition flex flex-col items-center text-center cursor-pointer select-none">
+
+
+
+          <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="activateSection('faqs')" 
+
+
+
+            class="svg-pillar-card group flex flex-col items-center text-center focus:outline-none cursor-pointer"
+
+
+
+          >
+
+
+
+            <div class="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 relative flex items-center justify-center">
+
+
+
+              <svg class="w-full h-full drop-shadow-[0_0_80px_rgba(52,211,153,0.28)]" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+
+
+                <defs>
+
+
+
+                  <radialGradient id="faqGlow" cx="50%" cy="50%" r="50%">
+
+
+
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.25" />
+
+
+
+                    <stop offset="50%" stop-color="#059669" stop-opacity="0.08" />
+
+
+
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+
+
+
+                  </radialGradient>
+
+
+
+                  <linearGradient id="faqGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+
+
+
+                    <stop offset="0%" stop-color="#ffffff" />
+
+
+
+                    <stop offset="40%" stop-color="#a7f3d0" />
+
+
+
+                    <stop offset="100%" stop-color="#34d399" />
+
+
+
+                  </linearGradient>
+
+
+
+                </defs>
+
+
+
+
+
+
+
+                <!-- Ambient Glow Circle -->
+
+
+
+                <circle cx="120" cy="120" r="110" fill="url(#faqGlow)" />
+
+
+
+
+
+
+
+                <!-- Speech Bubble Outer Contour with Tail -->
+
+
+
+                <path d="M52 64 C52 46 68 34 90 34 H150 C172 34 188 46 188 64 V132 C188 150 172 162 150 162 H102 L68 194 V162 H90 C68 162 52 150 52 132 Z" 
+
+
+
+                      stroke="url(#faqGrad)" stroke-width="6" stroke-linejoin="round" fill="none" />
+
+
+
+
+
+
+
+                <!-- Center Question Mark Interrogation Symbol -->
+
+
+
+                <path d="M106 82 C106 70 114 62 120 62 C127 62 134 68 134 76 C134 88 120 94 120 110" 
+
+
+
+                      stroke="url(#faqGrad)" stroke-width="6" stroke-linecap="round" fill="none" />
+
+
+
+                <circle cx="120" cy="132" r="4.5" fill="#ffffff" />
+
+
+
+              </svg>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mt-6 group-hover:text-emerald-300 transition-colors">
+
+
+
+              FAQs
+
+
+
+            </h2>
+
+
+
+          </button>
+
+
+
+        </div>
+
+
+
+
+
+
+
+      </div>
+
+
+
+
+
+
+
+      <!-- =========================================================
+
+
+
+           RIGHT / FORM PANEL (POPS OUT OF THE SVG ON THE RIGHT SIDE)
+
+
+
+           ========================================================= -->
+
+
+
+      <div id="form-panel" class="hidden w-full md:w-1/2 pl-0 md:pl-10 lg:pl-16 pr-0 md:pr-4">
+
+
+
+        
+
+
+
+        <div class="w-full max-w-xl mr-auto">
+
+
+
+          
+
+
+
+          <!-- Back Switch Button (Returns SVG to 3-pillar state) -->
+
+
+
+          <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="deactivateSection()" 
+
+
+
+            class="inline-flex items-center space-x-2 text-xs font-mono tracking-wider uppercase text-zinc-400 hover:text-white transition cursor-pointer mb-6 group"
+
+
+
+          >
+
+
+
+            <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+
+
+
+            <span>← Return to All Sources</span>
+
+
+
+          </button>
+
+
+
+
+
+
+
+          <!-- 1. SUB-FORM: COMPANY INFORMATION -->
+
+
+
+          <div id="subform-profile" class="hidden space-y-7">
+
+
+
+            <div class="border-b border-white/[0.08] pb-4">
+
+
+
+              <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
+
+
+
+                Company Information.
+
+
+
+              </h3>
+
+
+
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 font-normal leading-relaxed">
+
+
+
+                Core facts your AI salesperson uses to answer customer inquiries with 100% fidelity.
+
+
+
+              </p>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <div class="space-y-6">
+
+
+
+              <div class="space-y-1.5">
+
+
+
+                <label class="block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">
+
+
+
+                  00 // ABOUT THE BUSINESS
+
+
+
+                </label>
+
+
+
+                <textarea 
+
+
+
+                  id="info-about" 
+
+
+
+                  rows="3" 
+
+
+
+                  placeholder="Tell customers what your business does, your story, specialties, and core values..." 
+
+
+
+                  class="hairline-input w-full text-base font-light pb-2 pt-1 resize-none"
+
+
+
+                ></textarea>
+
+
+
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Contact & Socials</label>
-                <textarea id="info-contact" rows="3" placeholder="Phone: +1 555-0199&#10;Email: support@bult.com&#10;Instagram: @bultcoffee" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+
+
+
+
+
+
+
+              <div class="grid sm:grid-cols-2 gap-6">
+
+
+
+                <div class="space-y-1.5">
+
+
+
+                  <label class="block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">
+
+
+
+                    01 // OPENING HOURS
+
+
+
+                  </label>
+
+
+
+                  <textarea 
+
+
+
+                    id="info-hours" 
+
+
+
+                    rows="3" 
+
+
+
+                    placeholder="Mon-Fri: 8:00 AM - 7:00 PM&#10;Sat-Sun: 9:00 AM - 5:00 PM" 
+
+
+
+                    class="hairline-input w-full text-sm font-light pb-2 pt-1 resize-none"
+
+
+
+                  ></textarea>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="space-y-1.5">
+
+
+
+                  <label class="block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">
+
+
+
+                    02 // CONTACT & SOCIALS
+
+
+
+                  </label>
+
+
+
+                  <textarea 
+
+
+
+                    id="info-contact" 
+
+
+
+                    rows="3" 
+
+
+
+                    placeholder="Phone: +1 555-0199&#10;Email: support@business.com&#10;Instagram: @business" 
+
+
+
+                    class="hairline-input w-full text-sm font-light pb-2 pt-1 resize-none"
+
+
+
+                  ></textarea>
+
+
+
+                </div>
+
+
+
               </div>
+
+
+
+
+
+
+
+              <div class="space-y-1.5">
+
+
+
+                <label class="block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">
+
+
+
+                  03 // RETURN & REFUND POLICY
+
+
+
+                </label>
+
+
+
+                <textarea 
+
+
+
+                  id="info-policy" 
+
+
+
+                  rows="2" 
+
+
+
+                  placeholder="Full refund within 14 days with original receipt..." 
+
+
+
+                  class="hairline-input w-full text-sm font-light pb-2 pt-1 resize-none"
+
+
+
+                ></textarea>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <div class="space-y-1.5">
+
+
+
+                <label class="block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">
+
+
+
+                  04 // DEFAULT CURRENCY
+
+
+
+                </label>
+
+
+
+                <select id="info-currency" class="hairline-input bg-black text-white text-sm pb-2 pt-1">
+
+
+
+                  <option value="USD">USD ($)</option>
+
+
+
+                  <option value="EUR">EUR (€)</option>
+
+
+
+                  <option value="GBP">GBP (£)</option>
+
+
+
+                  <option value="CAD">CAD (C$)</option>
+
+
+
+                  <option value="AUD">AUD (A$)</option>
+
+
+
+                  <option value="NGN">NGN (₦)</option>
+
+
+
+                  <option value="INR">INR (₹)</option>
+
+
+
+                </select>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <div class="pt-4 flex items-center justify-between">
+
+
+
+                <span id="save-status-profile" class="text-xs font-mono text-zinc-500"></span>
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="saveAllKnowledge('profile')" 
+
+
+
+                  class="apple-btn-primary px-6 py-3 rounded-full font-bold text-xs tracking-wide cursor-pointer"
+
+
+
+                >
+
+
+
+                  Save Information →
+
+
+
+                </button>
+
+
+
+              </div>
+
+
+
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Return & Refund Policy</label>
-              <textarea id="info-policy" rows="2" placeholder="Full refund within 14 days with original receipt..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
-            </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Default Currency</label>
-              <select id="info-currency" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
-                <option value="USD">USD ($)</option>
-                <option value="EUR">EUR (€)</option>
-                <option value="GBP">GBP (£)</option>
-                <option value="CAD">CAD (C$)</option>
-                <option value="AUD">AUD (A$)</option>
-                <option value="NGN">NGN (₦)</option>
-                <option value="INR">INR (₹)</option>
-              </select>
-            </div>
+
           </div>
+
+
+
+
+
+
+
+          <!-- 2. SUB-FORM: GOODS & SERVICES CATALOG -->
+
+
+
+          <div id="subform-catalog" class="hidden space-y-7">
+
+
+
+            
+
+
+
+            <!-- CATALOG LIST VIEW -->
+
+
+
+            <div id="catalog-list-view" class="space-y-7">
+
+
+
+              <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
+
+
+
+                <div>
+
+
+
+                  <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
+
+
+
+                    Goods & Services Catalog.
+
+
+
+                  </h3>
+
+
+
+                  <p class="text-xs sm:text-sm text-zinc-400 mt-2 font-normal leading-relaxed">
+
+
+
+                    Products, prices, and menus your salesperson cross-sells and recommends.
+
+
+
+                  </p>
+
+
+
+                </div>
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="showInlineCategoryCreator()" 
+
+
+
+                  class="apple-btn-primary px-4 py-2 rounded-full text-xs font-bold flex items-center space-x-1.5 shrink-0 cursor-pointer shadow-sm"
+
+
+
+                >
+
+
+
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+
+
+                  <span>Add Category</span>
+
+
+
+                </button>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <!-- Inline Category Creator (Zero Popups) -->
+
+
+
+              <div id="inline-category-creator" class="hidden p-4 rounded-2xl bg-white/[0.03] border border-purple-400/30 backdrop-blur-md space-y-3">
+
+
+
+                <div class="flex items-center justify-between">
+
+
+
+                  <span class="text-xs font-mono uppercase tracking-wider text-purple-300">New Category</span>
+
+
+
+                  <span class="text-[11px] text-zinc-500">Press Enter to create</span>
+
+
+
+                </div>
+
+
+
+                <div class="flex items-center space-x-3">
+
+
+
+                  <input 
+
+
+
+                    id="new-cat-name-input" 
+
+
+
+                    type="text" 
+
+
+
+                    placeholder="e.g. Skincare, Fragrances, Daily Treatments..." 
+
+
+
+                    class="hairline-input flex-1 text-sm pb-2 pt-1 text-white"
+
+
+
+                    onkeydown="if(event.key === 'Enter'){ event.preventDefault(); confirmAddCategory(); }"
+
+
+
+                  >
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="confirmAddCategory()" 
+
+
+
+                    class="apple-btn-primary px-4 py-2 rounded-full text-xs font-bold cursor-pointer shrink-0"
+
+
+
+                  >
+
+
+
+                    Create
+
+
+
+                  </button>
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="hideInlineCategoryCreator()" 
+
+
+
+                    class="text-xs text-zinc-400 hover:text-white px-2 py-2 cursor-pointer transition shrink-0"
+
+
+
+                  >
+
+
+
+                    Cancel
+
+
+
+                  </button>
+
+
+
+                </div>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <!-- Categories Container (Clicking any card enters the APA Studio workspace!) -->
+
+
+
+              <div id="categories-container" class="space-y-3"></div>
+
+
+
+
+
+
+
+              <!-- Empty Catalog Notice -->
+
+
+
+              <div id="empty-catalog" class="text-center py-16 text-zinc-500 text-xs hidden space-y-3">
+
+
+
+                <p>No categories added yet. Click "+ Add Category" to start building your catalog.</p>
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="loadSampleBoutiqueCatalog()" 
+
+
+
+                  class="social-pill px-4 py-2 rounded-full text-xs font-medium inline-flex items-center space-x-1.5 cursor-pointer"
+
+
+
+                >
+
+
+
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-400"></i>
+
+
+
+                  <span>Load Sample Boutique Catalog</span>
+
+
+
+                </button>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <div class="pt-4 flex items-center justify-between border-t border-white/[0.08]">
+
+
+
+                <span id="save-status-catalog" class="text-xs font-mono text-zinc-500"></span>
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="saveAllKnowledge('catalog')" 
+
+
+
+                  class="apple-btn-primary px-6 py-3 rounded-full font-bold text-xs tracking-wide cursor-pointer"
+
+
+
+                >
+
+
+
+                  Save Catalog →
+
+
+
+                </button>
+
+
+
+              </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+          </div>
+
+
+
+
+
+
+
+          <!-- 3. SUB-FORM: FAQS -->
+
+
+
+          <div id="subform-faqs" class="hidden space-y-7">
+
+
+
+            
+
+
+
+            <!-- FAQS LIST VIEW -->
+
+
+
+            <div id="faq-list-view" class="space-y-7">
+
+
+
+              <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
+
+
+
+                <div>
+
+
+
+                  <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
+
+
+
+                    FAQs.
+
+
+
+                  </h3>
+
+
+
+                  <p class="text-xs sm:text-sm text-zinc-400 mt-2 font-normal leading-relaxed">
+
+
+
+                    Specific questions and bespoke answers for your AI sales representative.
+
+
+
+                  </p>
+
+
+
+                </div>
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="openFaqForm()" 
+
+
+
+                  class="apple-btn-primary px-4 py-2 rounded-full text-xs font-bold flex items-center space-x-1.5 shrink-0 cursor-pointer shadow-sm"
+
+
+
+                >
+
+
+
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+
+
+                  <span>Add Question</span>
+
+
+
+                </button>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <div id="empty-faqs" class="text-center py-16 text-zinc-500 text-xs hidden">
+
+
+
+                <p>No FAQs added yet. Click "Add Question" above to begin.</p>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <div id="faqs-list" class="divide-y divide-white/[0.08]"></div>
+
+
+
+
+
+
+
+              <div class="pt-4 flex items-center justify-between border-t border-white/[0.08]">
+
+
+
+                <span id="save-status-faqs" class="text-xs font-mono text-zinc-500"></span>
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="saveAllKnowledge('faqs')" 
+
+
+
+                  class="apple-btn-primary px-6 py-3 rounded-full font-bold text-xs tracking-wide cursor-pointer"
+
+
+
+                >
+
+
+
+                  Save FAQs →
+
+
+
+                </button>
+
+
+
+              </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- FAQS INLINE CREATION/EDIT VIEW (ZERO BLUR OVERLAY) -->
+
+
+
+            <div id="faq-form-view" class="hidden space-y-6">
+
+
+
+              <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
+
+
+
+                <div class="flex items-center space-x-3">
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="closeFaqForm()" 
+
+
+
+                    class="p-2 rounded-full social-pill text-zinc-400 hover:text-white transition cursor-pointer flex items-center justify-center"
+
+
+
+                    title="Back to FAQs list"
+
+
+
+                  >
+
+
+
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+
+
+
+                  </button>
+
+
+
+                  <div>
+
+
+
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
+
+
+
+                      Add FAQ.
+
+
+
+                    </h3>
+
+
+
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-1 font-normal leading-relaxed">
+
+
+
+                      Enter the inquiry and authoritative answer for your APA.
+
+
+
+                    </p>
+
+
+
+                  </div>
+
+
+
+                </div>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <div class="space-y-6 pt-2">
+
+
+
+                <div class="space-y-2">
+
+
+
+                  <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400">Question *</label>
+
+
+
+                  <input 
+
+
+
+                    id="faq-title" 
+
+
+
+                    type="text" 
+
+
+
+                    placeholder="e.g. Do you offer corporate catering?" 
+
+
+
+                    class="hairline-input w-full text-base pb-2.5 pt-1 font-medium text-white"
+
+
+
+                  >
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="space-y-2">
+
+
+
+                  <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400">Answer *</label>
+
+
+
+                  <textarea 
+
+
+
+                    id="faq-content" 
+
+
+
+                    rows="6" 
+
+
+
+                    placeholder="Yes, for groups of 10 or more. Orders must be placed 24 hours in advance..." 
+
+
+
+                    class="hairline-input w-full text-sm pb-2.5 pt-1 resize-none leading-relaxed text-zinc-200"
+
+
+
+                  ></textarea>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="flex items-center justify-end space-x-4 pt-4 border-t border-white/[0.08]">
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="closeFaqForm()" 
+
+
+
+                    class="text-xs font-medium text-zinc-400 hover:text-white px-4 py-2.5 cursor-pointer transition"
+
+
+
+                  >
+
+
+
+                    Cancel
+
+
+
+                  </button>
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="submitFaqForm()" 
+
+
+
+                    class="apple-btn-primary px-6 py-2.5 rounded-full text-xs font-bold cursor-pointer"
+
+
+
+                  >
+
+
+
+                    Save FAQ
+
+
+
+                  </button>
+
+
+
+                </div>
+
+
+
+              </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+          </div>
+
+
+
+
+
+
+
         </div>
+
+
+
+
+
+
+
       </div>
 
-      <!-- Tab 2: Goods & Services Catalog -->
-      <div id="tab-catalog" class="hidden space-y-6">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 class="text-lg font-bold text-white">Product & Services Catalog</h2>
-              <p class="text-xs text-zinc-400 mt-1">Organize items into categories so the AI can cross-sell and recommend products.</p>
-            </div>
-            <button onclick="promptAddCategory()" class="px-3.5 py-2 rounded-xl gradient-btn text-xs font-bold flex items-center space-x-1.5 self-start sm:self-auto">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>Add Category</span>
-            </button>
-          </div>
 
-          <!-- Empty Catalog -->
-          <div id="empty-catalog" class="text-center py-12 border border-dashed border-zinc-800 rounded-2xl">
-            <i data-lucide="shopping-bag" class="w-8 h-8 text-zinc-600 mx-auto mb-2"></i>
-            <p class="text-xs text-zinc-400">No categories added yet. Click "Add Category" to begin building your catalog.</p>
-          </div>
 
-          <!-- Categories Container -->
-          <div id="categories-container" class="space-y-6"></div>
-        </div>
-      </div>
 
-      <!-- Tab 3: FAQs & Custom Sources -->
-      <div id="tab-faqs" class="hidden space-y-6">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 class="text-lg font-bold text-white">Custom Knowledge & FAQs</h2>
-              <p class="text-xs text-zinc-400 mt-1">Add specific customer questions and custom knowledge documents.</p>
-            </div>
-            <button onclick="openFaqModal()" class="px-3.5 py-2 rounded-xl gradient-btn text-xs font-bold flex items-center space-x-1.5 self-start sm:self-auto">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>Add FAQ / Document</span>
-            </button>
-          </div>
 
-          <div id="faqs-list" class="space-y-3">
-            <p id="empty-faqs" class="text-xs text-zinc-500 text-center py-8">No custom FAQs added yet.</p>
-          </div>
-        </div>
-      </div>
+
 
     </div>
+
+
+
+
+
+
+
+    <!-- =========================================================
+
+
+
+         APA AUTONOMOUS CATALOG STUDIO WORKSPACE
+
+
+
+         - Desktop Canvas: Titlebar, Studio Controls, Full-Height Panes
+
+
+
+         - Sidebar: Categories & Collections, Subsections, Product Threads
+
+
+
+         - Large Work Area: High-Res Picture Stage, Specs, Badges, Live Chat Card
+
+
+
+         - Floating Prompt: APA Autonomous AI Engine Prompt Bar
+
+
+
+         ========================================================= -->
+
+
+
+    <div id="catalog-workspace-view" class="hidden catalog-studio-container apple-glow select-none">
+
+
+
+      
+
+
+
+      <!-- 1. TOP APPLE GLASS NAVIGATION BAR -->
+
+
+
+      <header class="apple-glass-nav h-16 w-full flex items-center justify-between px-6 sm:px-8 shrink-0 z-30">
+
+
+
+        <div class="flex items-center space-x-4 min-w-0">
+
+
+
+          <div class="flex items-center space-x-2.5 text-xs truncate">
+
+
+
+            <div class="h-6 w-6 rounded-lg bg-white text-black flex items-center justify-center font-black text-[9px] tracking-tight shrink-0 shadow-sm">
+
+
+
+              APA
+
+
+
+            </div>
+
+
+
+            <span class="font-bold text-white tracking-tight" id="ws-breadcrumb-root">Pure Beauty</span>
+
+
+
+            <span class="text-zinc-600">/</span>
+
+
+
+            <span class="text-zinc-300 font-medium truncate max-w-[200px] sm:max-w-sm md:max-w-md" id="ws-breadcrumb">Skincare / Botanical Night Elixir</span>
+
+
+
+          </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <div class="flex items-center space-x-3 shrink-0">
+
+
+
+          <div class="hidden sm:flex social-pill px-3 py-1.5 rounded-full text-[11px] font-mono items-center space-x-2 text-zinc-300 border border-emerald-500/30 bg-emerald-500/5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Gemini Free API</span>
+            <span class="text-emerald-400 text-[9px] font-semibold uppercase tracking-wider">Active</span>
+          </div>
+
+
+
+                    <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="saveActiveProduct()" 
+
+
+
+            class="apple-btn-primary px-5 py-2 rounded-full text-xs font-bold flex items-center space-x-1.5 shadow-md cursor-pointer"
+
+
+
+          >
+
+
+
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+
+
+
+            <span>Save Changes</span>
+
+
+
+          </button>
+
+
+
+
+
+
+
+          <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="exitCatalogWorkspace()" 
+
+
+
+            class="p-2 rounded-full social-pill text-zinc-400 hover:text-white transition cursor-pointer" 
+
+
+
+            title="Exit Studio"
+
+
+
+          >
+
+
+
+            <i data-lucide="x" class="w-4 h-4"></i>
+
+
+
+          </button>
+
+
+
+        </div>
+
+
+
+      </header>
+
+
+
+
+
+
+
+      <!-- 2. MAIN SPLIT BODY (FILLS FULL VIEWPORT REMAINING HEIGHT) -->
+
+
+
+      <div class="w-full flex-1 min-h-0 flex flex-row overflow-hidden relative">
+
+
+
+        
+
+
+
+        <!-- LEFT SIDEBAR -->
+
+
+
+        <!-- LEFT SIDEBAR -->
+
+
+
+        <aside id="ag-left-sidebar" class="w-60 shrink-0 h-full studio-sidebar flex flex-col p-3 space-y-3 select-none">
+
+
+
+          
+
+
+
+          <!-- + New Category Button (Sidebar is strictly for category & subsection structure) -->
+
+
+
+          <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="startInlineCreateCategory()" 
+
+
+
+            class="w-full py-2 px-3 rounded-full bg-white text-black font-bold text-xs flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-md hover:bg-zinc-200 active:scale-98 shrink-0"
+
+
+
+          >
+
+
+
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+
+
+            <span>Add New Category</span>
+
+
+
+          </button>
+
+
+
+
+
+
+
+          <!-- Categories Header with + -->
+
+
+
+          <div class="pt-1 flex items-center justify-between px-1.5 text-[11px] font-semibold text-zinc-400 uppercase tracking-wider shrink-0">
+
+
+
+            <span>Categories & Branches</span>
+
+
+
+            <button type="button" onclick="startInlineCreateCategory()" class="p-1 rounded-full social-pill text-zinc-400 hover:text-white transition cursor-pointer" title="Add New Category">
+
+
+
+              <i data-lucide="plus" class="w-3 h-3"></i>
+
+
+
+            </button>
+
+
+
+          </div>
+
+
+
+
+
+
+
+          <!-- Catalog Tree Container (Strictly Categories & Subsections) -->
+
+
+
+          <div id="catalog-tree-container" class="flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-1 pr-0.5 text-xs">
+
+
+
+            <!-- Dynamic Tree Nodes -->
+
+
+
+          </div>
+
+
+
+
+
+
+
+          <!-- Bottom Pinned Exit / Return to Knowledge Base -->
+
+
+
+          </aside>
+
+
+
+        <!-- RIGHT LARGE WORK AREA (FILLS REST OF SCREEN WITH ZERO NOISE) -->
+
+
+
+        <main id="large-work-area" class="flex-1 min-w-0 h-full bg-black/40 p-6 sm:p-10 relative overflow-y-auto custom-scrollbar flex flex-col justify-between">
+
+
+
+          <!-- Rendered dynamically via renderLargeWorkArea() -->
+
+
+
+        </main>
+
+
+
+
+
+
+
+      </div>
+
+
+
+
+
+
+
+    </div>
+
+
+
+          <!-- Rendered dynamically via renderLargeWorkArea() -->
+
+
+
+        </section>
+
+
+
+
+
+
+
+      </div>
+
+
+
+
+
+
+
+    </div>
+
+
+
+
+
+
 
   </main>
 
-  <!-- Add Item Modal -->
-  <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Add Catalog Item</h3>
-        <button onclick="closeItemModal()" class="text-zinc-500 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
 
-      <form onsubmit="event.preventDefault(); submitItemForm();" class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Item Name *</label>
-          <input id="item-name" type="text" required placeholder="Signature Lavender Latte" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Price ($) *</label>
-            <input id="item-price" type="number" step="0.01" required placeholder="5.50" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1">Discount Type</label>
-            <select id="item-discount-type" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
-              <option value="none">None</option>
-              <option value="percent">Percentage (%)</option>
-              <option value="value">Fixed Off ($)</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Image URL (Optional)</label>
-          <input id="item-image" type="url" placeholder="https://example.com/item.jpg" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Description / Selling Points</label>
-          <textarea id="item-desc" rows="2" placeholder="Freshly infused with French lavender extract..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
-        </div>
 
-        <div class="flex items-center justify-end space-x-2 pt-3 border-t border-zinc-800">
-          <button type="button" onclick="closeItemModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-zinc-700 hover:bg-zinc-800 transition">Cancel</button>
-          <button type="submit" class="px-4 py-1.5 rounded-xl gradient-btn text-xs font-bold">Add Item</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- Add FAQ Modal -->
-  <div id="faq-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Add Knowledge / FAQ</h3>
-        <button onclick="closeFaqModal()" class="text-zinc-500 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
-      </div>
 
-      <form onsubmit="event.preventDefault(); submitFaqForm();" class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Title / Question *</label>
-          <input id="faq-title" type="text" required placeholder="Do you cater private events?" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1">Content / Answer *</label>
-          <textarea id="faq-content" rows="4" required placeholder="Yes! We provide full espresso bar catering for weddings and corporate events..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
-        </div>
 
-        <div class="flex items-center justify-end space-x-2 pt-3 border-t border-zinc-800">
-          <button type="button" onclick="closeFaqModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-zinc-700 hover:bg-zinc-800 transition">Cancel</button>
-          <button type="submit" class="px-4 py-1.5 rounded-xl gradient-btn text-xs font-bold">Save FAQ</button>
-        </div>
-      </form>
-    </div>
-  </div>
+
+  <!-- Minimalist Quiet Footer -->
+
+
+
+  <footer id="site-footer" class="w-full max-w-7xl mx-auto px-6 sm:px-10 py-8 flex items-center justify-between text-xs text-zinc-600">
+
+
+
+    <span>© APA AI</span>
+
+
+
+    <span class="text-[11px] font-mono">AUTONOMOUS KNOWLEDGE CORE</span>
+
+
+
+  </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   <script>
+
+
+
+    lucide.createIcons();
+
+
+
+
+
+
+
     const urlParams = new URLSearchParams(window.location.search);
-    const aiId = urlParams.get('aiId');
+
+
+
+    let aiId = urlParams.get('aiId');
+    if (!aiId) {
+      try {
+        const localAis = JSON.parse(localStorage.getItem('bult_local_ais') || '[]');
+        if (localAis && localAis.length > 0) {
+          aiId = localAis[0].id;
+        } else {
+          aiId = '1053d40a-6aa3-44e7-adc0-e5876ccbfc71';
+        }
+      } catch(e) {
+        aiId = '1053d40a-6aa3-44e7-adc0-e5876ccbfc71';
+      }
+    }
+
+
+
+
+
+
 
     let currentAi = null;
+
+
+
     let catalogCategories = [];
+
+
+
     let customFaqs = [];
+
+
+
     let activeTargetCatId = null;
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      lucide.createIcons();
-      if (!aiId) {
-        alert('Missing AI ID parameter. Redirecting to dashboard.');
-        window.location.href = 'dashboard.html';
-        return;
-      }
-      await loadAiKnowledge();
-    });
+
+
+    let activeSection = null;
+
+
+
+
+
+
+
+    // Load AI Knowledge
+
+
 
     async function loadAiKnowledge() {
-      if (!window.supabaseClient) {
-        setTimeout(loadAiKnowledge, 200);
+
+
+
+      if (!aiId) {
+
+
+
+        document.getElementById('header-ai-name').textContent = 'KNOWLEDGE BASE';
+
+
+
         return;
+
+
+
       }
 
-      try {
-        // Load AI Info
-        const { data: ai, error: aiErr } = await window.supabaseClient
-          .from('business_ais')
-          .select('*')
-          .eq('id', aiId)
-          .single();
 
-        if (aiErr || !ai) throw new Error('AI Assistant not found');
-        currentAi = ai;
-        document.getElementById('header-ai-name').textContent = `${ai.name} - Knowledge Base`;
 
-        // Load Sources
-        const { data: sources, error: srcErr } = await window.supabaseClient
-          .from('business_sources')
-          .select('*')
-          .eq('ai_id', aiId);
 
-        if (srcErr) throw srcErr;
 
-        const profileRow = sources?.find(s => s.category === 'business_profile');
-        customFaqs = sources?.filter(s => s.category !== 'business_profile') || [];
 
-        if (profileRow) {
-          try {
-            const parsed = JSON.parse(profileRow.content);
-            const infoList = parsed.company_info || [];
-            
-            const aboutObj = infoList.find(i => i.title.toLowerCase().includes('about'));
-            if (aboutObj) document.getElementById('info-about').value = aboutObj.content;
 
-            const hoursObj = infoList.find(i => i.title.toLowerCase().includes('hour'));
-            if (hoursObj) document.getElementById('info-hours').value = hoursObj.content;
+      // 1. Try Supabase
 
-            const contactObj = infoList.find(i => i.title.toLowerCase().includes('contact'));
-            if (contactObj) document.getElementById('info-contact').value = contactObj.content;
 
-            const policyObj = infoList.find(i => i.title.toLowerCase().includes('policy') || i.title.toLowerCase().includes('return'));
-            if (policyObj) document.getElementById('info-policy').value = policyObj.content;
 
-            if (parsed.currency) document.getElementById('info-currency').value = parsed.currency;
-            catalogCategories = parsed.goods_services || [];
-          } catch (e) {
-            console.error('Profile parse error', e);
+      if (window.supabaseClient) {
+
+
+
+        try {
+
+
+
+          const { data: ai } = await window.supabaseClient
+
+
+
+            .from('business_ais')
+
+
+
+            .select('*')
+
+
+
+            .eq('id', aiId)
+
+
+
+            .single();
+
+
+
+
+
+
+
+          if (ai) {
+
+
+
+            currentAi = ai;
+
+
+
+            document.getElementById('header-ai-name').textContent = `${ai.name} // KNOWLEDGE`;
+
+
+
           }
+
+
+
+
+
+
+
+          const { data: sources } = await window.supabaseClient
+
+
+
+            .from('business_sources')
+
+
+
+            .select('*')
+
+
+
+            .eq('ai_id', aiId);
+
+
+
+
+
+
+
+          if (sources) {
+
+
+
+            const profileRow = sources.find(s => s.category === 'business_profile');
+
+
+
+            customFaqs = sources.filter(s => s.category !== 'business_profile') || [];
+
+
+
+
+
+
+
+            if (profileRow) {
+
+
+
+              try {
+
+
+
+                const parsed = JSON.parse(profileRow.content);
+
+
+
+                populateProfile(parsed);
+
+
+
+              } catch(e) {}
+
+
+
+            }
+
+
+
+          }
+
+
+
+        } catch (err) {
+
+
+
+          console.warn('Supabase knowledge load notice:', err);
+
+
+
         }
 
+
+
+      }
+
+
+
+
+
+
+
+      // 2. Fallback to LocalStorage
+
+
+
+      if (!currentAi) {
+
+
+
+        try {
+
+
+
+          const localAis = JSON.parse(localStorage.getItem('bult_local_ais') || '[]');
+
+
+
+          const match = localAis.find(a => a.id === aiId);
+
+
+
+          if (match) {
+
+
+
+            currentAi = match;
+
+
+
+            document.getElementById('header-ai-name').textContent = `${match.name} // KNOWLEDGE`;
+
+
+
+          } else {
+
+
+
+            currentAi = {
+
+
+
+              id: aiId,
+
+
+
+              name: 'Pure Beauty',
+
+
+
+              slug: 'purery',
+
+
+
+              description: 'Luxury Skincare & Botanical Fragrances',
+
+
+
+              ai_name: 'Purery (pure beauty APA)'
+
+
+
+            };
+
+
+
+            document.getElementById('header-ai-name').textContent = 'Pure Beauty // KNOWLEDGE';
+
+
+
+          }
+
+
+
+        } catch(e) {}
+
+
+
+      }
+
+
+
+
+
+
+
+      const cached = localStorage.getItem('bult_knowledge_' + aiId);
+
+
+
+      if (cached) {
+
+
+
+        try {
+
+
+
+          const parsed = JSON.parse(cached);
+
+
+
+          if (parsed.profile) populateProfile(parsed.profile);
+
+
+
+          if (parsed.faqs) customFaqs = parsed.faqs;
+
+
+
+        } catch(e) {}
+
+
+
+      }
+
+
+
+
+
+
+
+      if (currentAi && currentAi.slug) {
+
+
+
+        const quickLinks = document.getElementById('ai-quick-links');
+
+
+
+        if (quickLinks) {
+
+
+
+          quickLinks.classList.remove('hidden');
+
+
+
+          const chatBtn = document.getElementById('open-chat-link');
+
+
+
+          if (chatBtn) chatBtn.href = `/chat/${currentAi.slug}`;
+
+
+
+        }
+
+
+
+      }
+
+
+
+
+
+
+
+      if (!catalogCategories || catalogCategories.length === 0) {
+
+
+
+        initSampleCatalogData(false);
+
+
+
+      }
+
+
+
+
+
+
+
+      renderCatalog();
+
+
+
+      renderFaqs();
+
+
+
+      lucide.createIcons();
+
+
+
+    }
+
+
+
+
+
+
+
+    function copyCurrentAiLink() {
+
+
+
+      if (!currentAi || !currentAi.slug) return;
+
+
+
+      const url = `${window.location.origin}/chat/${currentAi.slug}`;
+
+
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+
+
+
+        navigator.clipboard.writeText(url).then(() => {
+
+
+
+          const label = document.getElementById('copy-link-label');
+
+
+
+          if (label) {
+
+
+
+            const original = label.textContent;
+
+
+
+            label.textContent = 'Copied!';
+
+
+
+            setTimeout(() => { label.textContent = original; }, 2000);
+
+
+
+          }
+
+
+
+        }).catch(() => fallbackPromptLink(url));
+
+
+
+      } else {
+
+
+
+        fallbackPromptLink(url);
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function fallbackPromptLink(url) {
+
+
+
+      window.prompt('Copy your AI customer chat link:', url);
+
+
+
+    }
+
+
+
+
+
+
+
+    function populateProfile(parsed) {
+
+
+
+      const infoList = parsed.company_info || [];
+
+
+
+      const aboutObj = infoList.find(i => i.title.toLowerCase().includes('about'));
+
+
+
+      if (aboutObj) document.getElementById('info-about').value = aboutObj.content;
+
+
+
+
+
+
+
+      const hoursObj = infoList.find(i => i.title.toLowerCase().includes('hour'));
+
+
+
+      if (hoursObj) document.getElementById('info-hours').value = hoursObj.content;
+
+
+
+
+
+
+
+      const contactObj = infoList.find(i => i.title.toLowerCase().includes('contact'));
+
+
+
+      if (contactObj) document.getElementById('info-contact').value = contactObj.content;
+
+
+
+
+
+
+
+      const policyObj = infoList.find(i => i.title.toLowerCase().includes('policy') || i.title.toLowerCase().includes('return'));
+
+
+
+      if (policyObj) document.getElementById('info-policy').value = policyObj.content;
+
+
+
+
+
+
+
+      if (parsed.currency) document.getElementById('info-currency').value = parsed.currency;
+
+
+
+      catalogCategories = parsed.goods_services || [];
+
+
+
+    }
+
+
+
+
+
+
+
+    // =========================================================
+
+
+
+    // POP-OUT TRANSITION: SVG MOVES LEFT, FORM POPS OUT ON RIGHT
+
+
+
+    // =========================================================
+
+
+
+    function activateSection(section) {
+
+
+
+      activeSection = section;
+
+
+
+
+
+
+
+      const pillarsContainer = document.getElementById('svg-pillars-container');
+
+
+
+      const formPanel = document.getElementById('form-panel');
+
+
+
+
+
+
+
+      const pProfile = document.getElementById('pillar-profile');
+
+
+
+      const pCatalog = document.getElementById('pillar-catalog');
+
+
+
+      const pFaqs = document.getElementById('pillar-faqs');
+
+
+
+
+
+
+
+      const fProfile = document.getElementById('subform-profile');
+
+
+
+      const fCatalog = document.getElementById('subform-catalog');
+
+
+
+      const fFaqs = document.getElementById('subform-faqs');
+
+
+
+
+
+
+
+      // Hide the unselected pillars gracefully
+
+
+
+      if (section === 'profile') {
+
+
+
+        pProfile.classList.remove('hidden');
+
+
+
+        pCatalog.classList.add('hidden');
+
+
+
+        pFaqs.classList.add('hidden');
+
+
+
+
+
+
+
+        fProfile.classList.remove('hidden');
+
+
+
+        fCatalog.classList.add('hidden');
+
+
+
+        fFaqs.classList.add('hidden');
+
+
+
+      } else if (section === 'catalog') {
+
+
+
+        pCatalog.classList.remove('hidden');
+
+
+
+        pProfile.classList.add('hidden');
+
+
+
+        pFaqs.classList.add('hidden');
+
+
+
+
+
+
+
+        fCatalog.classList.remove('hidden');
+
+
+
+        fProfile.classList.add('hidden');
+
+
+
+        fFaqs.classList.add('hidden');
+
+
+
+        hideInlineCategoryCreator();
+
+
+
         renderCatalog();
+
+
+
+      } else if (section === 'faqs') {
+
+
+
+        pFaqs.classList.remove('hidden');
+
+
+
+        pProfile.classList.add('hidden');
+
+
+
+        pCatalog.classList.add('hidden');
+
+
+
+
+
+
+
+        fFaqs.classList.remove('hidden');
+
+
+
+        fProfile.classList.add('hidden');
+
+
+
+        fCatalog.classList.add('hidden');
+
+
+
+        closeFaqForm();
+
+
+
         renderFaqs();
 
-        document.getElementById('loading-state').classList.add('hidden');
-        document.getElementById('builder-content').classList.remove('hidden');
-        lucide.createIcons();
-      } catch (err) {
-        alert('Failed to load knowledge: ' + err.message);
+
+
       }
+
+
+
+
+
+
+
+      // Move selected pillar to take the LEFT 50% spot
+
+
+
+      pillarsContainer.className = 'w-full md:w-1/2 flex items-center md:items-start justify-center px-4 sm:px-8 md:pt-4 lg:pt-6 transition-all duration-500';
+
+
+
+
+
+
+
+      // Open the form on the RIGHT side with pop-out animation
+
+
+
+      formPanel.classList.remove('hidden');
+
+
+
+      formPanel.classList.remove('form-pop-in');
+
+
+
+      void formPanel.offsetWidth; // Trigger reflow for animation restart
+
+
+
+      formPanel.classList.add('form-pop-in');
+
+
+
+
+
+
+
+      lucide.createIcons();
+
+
+
     }
 
-    function switchTab(tab) {
-      const tabs = ['profile', 'catalog', 'faqs'];
-      tabs.forEach(t => {
-        document.getElementById(`tab-${t}`).classList.add('hidden');
-        const btn = document.getElementById(`tab-${t}-btn`);
-        btn.className = 'pb-3 border-b-2 border-transparent text-zinc-400 hover:text-white flex items-center space-x-2 transition';
+
+
+
+
+
+
+    function deactivateSection() {
+
+
+
+      activeSection = null;
+
+
+
+
+
+
+
+      const pillarsContainer = document.getElementById('svg-pillars-container');
+
+
+
+      const formPanel = document.getElementById('form-panel');
+
+
+
+
+
+
+
+      const pProfile = document.getElementById('pillar-profile');
+
+
+
+      const pCatalog = document.getElementById('pillar-catalog');
+
+
+
+      const pFaqs = document.getElementById('pillar-faqs');
+
+
+
+
+
+
+
+      // Hide right form
+
+
+
+      formPanel.classList.add('hidden');
+
+
+
+      formPanel.classList.remove('form-pop-in');
+
+
+
+
+
+
+
+      // Restore 3 big SVGs centered horizontally
+
+
+
+      pProfile.classList.remove('hidden');
+
+
+
+      pCatalog.classList.remove('hidden');
+
+
+
+      pFaqs.classList.remove('hidden');
+
+
+
+
+
+
+
+      pillarsContainer.className = 'w-full flex flex-col md:flex-row items-center justify-center gap-12 sm:gap-14 lg:gap-20 transition-all duration-500';
+
+
+
+
+
+
+
+      lucide.createIcons();
+
+
+
+    }
+
+
+
+
+
+
+
+    // =========================================================
+
+
+
+    // APA CATALOG STUDIO STATE & RECURSIVE DATA ARCHITECTURE
+
+
+
+    // =========================================================
+
+
+
+    let activeCatIdx = 0;
+
+
+
+    let activeSubId = null;   // Active subsection ID at any nesting depth
+
+
+
+    let activeItemId = null;  // Active product ID (or null for gallery view)
+
+
+
+
+
+
+
+    let collapsedCategories = new Set();
+
+
+
+    let collapsedSubsections = new Set();
+
+
+
+
+
+
+
+    // Normalizes subsection to guarantee id, name, items[], and recursive subsections[]
+
+
+
+    function normalizeSubsection(sub) {
+
+
+
+      if (!sub) return null;
+
+
+
+      if (!sub.id) sub.id = 'sub_' + Math.random().toString(36).substring(2, 9);
+
+
+
+      if (!sub.name) sub.name = 'Untitled Subsection';
+
+
+
+      if (!Array.isArray(sub.items)) sub.items = [];
+
+
+
+      if (!Array.isArray(sub.subsections)) sub.subsections = [];
+
+
+
+
+
+
+
+      sub.items.forEach(it => {
+
+
+
+        if (!it.id) it.id = 'prod_' + Math.random().toString(36).substring(2, 9);
+
+
+
       });
 
-      document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`tab-${tab}-btn`);
-      activeBtn.className = 'pb-3 border-b-2 border-indigo-500 text-white flex items-center space-x-2';
-      lucide.createIcons();
+
+
+
+
+
+
+      sub.subsections.forEach(child => normalizeSubsection(child));
+
+
+
+      return sub;
+
+
+
     }
 
-    // Catalog Rendering & Manipulation
-    function renderCatalog() {
-      const container = document.getElementById('categories-container');
-      const emptyState = document.getElementById('empty-catalog');
-      container.innerHTML = '';
 
-      if (catalogCategories.length === 0) {
-        emptyState.classList.remove('hidden');
-        return;
-      }
-      emptyState.classList.add('hidden');
 
-      catalogCategories.forEach((cat, cIdx) => {
-        const catBox = document.createElement('div');
-        catBox.className = 'p-5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-4';
-        
-        let itemsHtml = '';
-        if (!cat.items || cat.items.length === 0) {
-          itemsHtml = '<p class="text-xs text-zinc-500 italic">No items in this category yet.</p>';
-        } else {
-          itemsHtml = cat.items.map((item, iIdx) => `
-            <div class="flex items-center justify-between p-3 rounded-xl bg-zinc-900 border border-zinc-800/80 text-xs">
-              <div>
-                <span class="font-bold text-white">${escapeHtml(item.name)}</span>
-                <span class="text-indigo-400 font-semibold ml-2">$${Number(item.price).toFixed(2)}</span>
-                ${item.description ? `<p class="text-zinc-400 text-[11px] mt-0.5 line-clamp-1">${escapeHtml(item.description)}</p>` : ''}
-              </div>
-              <button onclick="deleteItem(${cIdx}, ${iIdx})" class="text-zinc-500 hover:text-rose-400 p-1">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          `).join('');
+
+
+
+
+    // Normalizes category to guarantee id, name, and subsections tree
+
+
+
+    function normalizeCategory(cat) {
+
+
+
+      if (!cat) return null;
+
+
+
+      if (!cat.id) cat.id = 'cat_' + Math.random().toString(36).substring(2, 9);
+
+
+
+      if (!Array.isArray(cat.subsections)) cat.subsections = [];
+
+
+
+      if (!Array.isArray(cat.items)) cat.items = [];
+
+
+
+
+
+
+
+      // Clean up / remove any legacy auto-generated "Core Collection" or "General Offerings" placeholder
+
+
+
+      const placeholderIdx = cat.subsections.findIndex(s => s.name === 'Core Collection' || s.name === 'General Offerings');
+
+
+
+      if (placeholderIdx !== -1) {
+
+
+
+        const placeholderSub = cat.subsections[placeholderIdx];
+
+
+
+        // If it was the only subsection and had items, dissolve items into category
+
+
+
+        if (placeholderSub.items && placeholderSub.items.length > 0 && cat.subsections.length === 1 && (!placeholderSub.subsections || placeholderSub.subsections.length === 0)) {
+
+
+
+          cat.items = [...(cat.items || []), ...placeholderSub.items];
+
+
+
+          cat.subsections.splice(placeholderIdx, 1);
+
+
+
+        } else if ((!placeholderSub.items || placeholderSub.items.length === 0) || cat.subsections.length > 1) {
+
+
+
+          // If category has other branches or placeholder has no items, remove the unwanted placeholder
+
+
+
+          cat.subsections.splice(placeholderIdx, 1);
+
+
+
         }
 
-        catBox.innerHTML = `
-          <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
-            <div class="flex items-center space-x-2">
-              <span class="font-bold text-sm text-white">${escapeHtml(cat.name)}</span>
-              <span class="text-[11px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-medium">${cat.items?.length || 0} items</span>
-            </div>
-            <div class="flex items-center space-x-2">
-              <button onclick="openItemModal(${cIdx})" class="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 text-xs font-semibold hover:bg-indigo-600/30 flex items-center space-x-1">
-                <i data-lucide="plus" class="w-3 h-3"></i>
-                <span>Add Item</span>
-              </button>
-              <button onclick="deleteCategory(${cIdx})" class="text-zinc-500 hover:text-rose-400 p-1">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-          <div class="space-y-2">${itemsHtml}</div>
-        `;
-        container.appendChild(catBox);
-      });
-      lucide.createIcons();
+
+
+      }
+
+
+
+
+
+
+
+      cat.subsections.forEach(sub => normalizeSubsection(sub));
+
+
+
+      return cat;
+
+
+
     }
 
-    function promptAddCategory() {
-      const name = prompt('Enter Category Name (e.g. Beverages, Pastries, Apparel):');
-      if (name && name.trim()) {
-        catalogCategories.push({ name: name.trim(), items: [] });
-        renderCatalog();
+
+
+
+
+
+
+    // Recursively finds a subsection by ID anywhere in the category tree
+
+
+
+    function findSubsection(node, subId) {
+
+
+
+      if (!node || !subId) return null;
+
+
+
+      if (node.id === subId) return node;
+
+
+
+      if (node.subsections && Array.isArray(node.subsections)) {
+
+
+
+        for (const child of node.subsections) {
+
+
+
+          const found = findSubsection(child, subId);
+
+
+
+          if (found) return found;
+
+
+
+        }
+
+
+
       }
+
+
+
+      return null;
+
+
+
     }
+
+
+
+
+
+
+
+    // Finds the parent node (category or parent subsection) that contains subId
+
+
+
+    function findParentOfSubsection(node, subId) {
+
+
+
+      if (!node || !subId || !node.subsections) return null;
+
+
+
+      for (const child of node.subsections) {
+
+
+
+        if (child.id === subId) return node;
+
+
+
+        const parent = findParentOfSubsection(child, subId);
+
+
+
+        if (parent) return parent;
+
+
+
+      }
+
+
+
+      return null;
+
+
+
+    }
+
+
+
+
+
+
+
+    // Recursively computes the breadcrumb path of ancestor subsections down to target
+
+
+
+    function getSubsectionPath(cat, targetSubId) {
+
+
+
+      if (!cat || !targetSubId) return [];
+
+
+
+      const path = [];
+
+
+
+      function search(node, currentAncestors) {
+
+
+
+        if (node.id === targetSubId) {
+
+
+
+          path.push(...currentAncestors, node);
+
+
+
+          return true;
+
+
+
+        }
+
+
+
+        if (node.subsections && Array.isArray(node.subsections)) {
+
+
+
+          for (const child of node.subsections) {
+
+
+
+            if (search(child, [...currentAncestors, node])) return true;
+
+
+
+          }
+
+
+
+        }
+
+
+
+        return false;
+
+
+
+      }
+
+
+
+      if (cat.subsections) {
+
+
+
+        for (const topSub of cat.subsections) {
+
+
+
+          if (search(topSub, [])) break;
+
+
+
+        }
+
+
+
+      }
+
+
+
+      return path;
+
+
+
+    }
+
+
+
+
+
+
+
+    // Recursively gathers all products under a subsection and all its nested children
+
+
+
+    function getAllSubsectionItems(sub) {
+
+
+
+      if (!sub) return [];
+
+
+
+      let items = [...(sub.items || [])];
+
+
+
+      if (sub.subsections && Array.isArray(sub.subsections)) {
+
+
+
+        sub.subsections.forEach(child => {
+
+
+
+          items = items.concat(getAllSubsectionItems(child));
+
+
+
+        });
+
+
+
+      }
+
+
+
+      return items;
+
+
+
+    }
+
+
+
+
+
+
+
+    // Recursively gathers all products in an entire category
+
+
+
+    function getAllCategoryItems(cat) {
+
+
+
+      if (!cat) return [];
+
+
+
+      let items = [];
+
+
+
+      if (cat.subsections && Array.isArray(cat.subsections)) {
+
+
+
+        cat.subsections.forEach(sub => {
+
+
+
+          items = items.concat(getAllSubsectionItems(sub));
+
+
+
+        });
+
+
+
+      }
+
+
+
+      return items;
+
+
+
+    }
+
+
+
+
+
+
+
+    function getActiveCategory() {
+
+
+
+      if (!catalogCategories || catalogCategories.length === 0) return null;
+
+
+
+      activeCatIdx = Math.max(0, Math.min(activeCatIdx, catalogCategories.length - 1));
+
+
+
+      const cat = catalogCategories[activeCatIdx];
+
+
+
+      return normalizeCategory(cat);
+
+
+
+    }
+
+
+
+
+
+
+
+    function getActiveSubsection() {
+
+
+
+      const cat = getActiveCategory();
+
+
+
+      if (!cat) return null;
+
+
+
+      if (activeSubId) {
+
+
+
+        const found = findSubsection(cat, activeSubId);
+
+
+
+        if (found) return found;
+
+
+
+      }
+
+
+
+      return null;
+
+
+
+    }
+
+
+
+
+
+
+
+    function getActiveProduct() {
+
+
+
+      const sub = getActiveSubsection();
+
+
+
+      if (!sub || !activeItemId) return null;
+
+
+
+      return sub.items?.find(it => it.id === activeItemId) || null;
+
+
+
+    }
+
+
+
+
+
+
+
+    // =========================================================
+
+
+
+    // GOODS & SERVICES PILLAR OVERVIEW (SPLIT VIEW RIGHT PANEL)
+
+
+
+    // =========================================================
+
+
+
+    function renderCatalog() {
+
+
+
+      const container = document.getElementById('categories-container');
+
+
+
+      const emptyState = document.getElementById('empty-catalog');
+
+
+
+      if (!container) return;
+
+
+
+      container.innerHTML = '';
+
+
+
+
+
+
+
+      if (catalogCategories.length === 0) {
+
+
+
+        if (emptyState) emptyState.classList.remove('hidden');
+
+
+
+        return;
+
+
+
+      }
+
+
+
+      if (emptyState) emptyState.classList.add('hidden');
+
+
+
+
+
+
+
+      catalogCategories.forEach((cat, cIdx) => {
+
+
+
+        normalizeCategory(cat);
+
+
+
+        const allItems = getAllCategoryItems(cat);
+
+
+
+        const topSubCount = cat.subsections?.length || 0;
+
+
+
+
+
+
+
+        const card = document.createElement('div');
+
+
+
+        card.onclick = () => openCatalogWorkspace(cIdx, null, null);
+
+
+
+        card.className = 'group cursor-pointer p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] hover:border-purple-400/40 transition-all duration-300 flex items-center justify-between shadow-sm';
+
+
+
+        card.innerHTML = `
+
+
+
+          <div class="flex items-center space-x-3.5 min-w-0">
+
+
+
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-300 flex items-center justify-center font-bold shrink-0">
+
+
+
+              <i data-lucide="tag" class="w-5 h-5"></i>
+
+
+
+            </div>
+
+
+
+            <div class="truncate">
+
+
+
+              <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-purple-300 transition-colors truncate">
+
+
+
+                ${escapeHtml(cat.name)}
+
+
+
+              </h4>
+
+
+
+              <p class="text-xs text-zinc-400 font-mono mt-0.5">
+
+
+
+                ${topSubCount} ${topSubCount === 1 ? 'branch' : 'branches'} / ${allItems.length} ${allItems.length === 1 ? 'product' : 'products'}
+
+
+
+              </p>
+
+
+
+            </div>
+
+
+
+          </div>
+
+
+
+          <div class="flex items-center space-x-2 shrink-0">
+
+
+
+            <span class="text-xs font-mono text-zinc-400 group-hover:text-white transition flex items-center space-x-1">
+
+
+
+              <span>Open Studio</span>
+
+
+
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+
+
+
+            </span>
+
+
+
+            <button 
+
+
+
+              type="button" 
+
+
+
+              onclick="event.stopPropagation(); deleteCategory(${cIdx})" 
+
+
+
+              class="p-2 rounded-lg text-zinc-600 hover:text-rose-400 hover:bg-white/[0.05] transition cursor-pointer" 
+
+
+
+              title="Delete category"
+
+
+
+            >
+
+
+
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+
+
+
+            </button>
+
+
+
+          </div>
+
+
+
+        `;
+
+
+
+        container.appendChild(card);
+
+
+
+      });
+
+
+
+      lucide.createIcons();
+
+
+
+    }
+
+
+
+
+
+
+
+    function showInlineCategoryCreator() {
+
+
+
+      const creator = document.getElementById('inline-category-creator');
+
+
+
+      if (creator) {
+
+
+
+        creator.classList.remove('hidden');
+
+
+
+        const input = document.getElementById('new-cat-name-input');
+
+
+
+        if (input) {
+
+
+
+          input.value = '';
+
+
+
+          input.focus();
+
+
+
+        }
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function hideInlineCategoryCreator() {
+
+
+
+      const creator = document.getElementById('inline-category-creator');
+
+
+
+      if (creator) creator.classList.add('hidden');
+
+
+
+    }
+
+
+
+
+
+
+
+    function confirmAddCategory() {
+
+
+
+      const input = document.getElementById('new-cat-name-input');
+
+
+
+      const name = input ? input.value.trim() : '';
+
+
+
+      if (!name) return;
+
+
+
+
+
+
+
+      const newCat = {
+
+
+
+        id: 'cat_' + Math.random().toString(36).substring(2, 9),
+
+
+
+        name: name,
+
+
+
+        subsections: [],
+
+
+
+        items: []
+
+
+
+      };
+
+
+
+
+
+
+
+      catalogCategories.push(newCat);
+
+
+
+      hideInlineCategoryCreator();
+
+
+
+      renderCatalog();
+
+
+
+      saveAllKnowledge('catalog');
+
+
+
+      openCatalogWorkspace(catalogCategories.length - 1, newCat.subsections[0].id, null);
+
+
+
+    }
+
+
+
+
+
+
 
     function deleteCategory(cIdx) {
-      if (confirm('Delete this category and all its items?')) {
+
+
+
+      if (confirm(`Delete category "${catalogCategories[cIdx]?.name}" and all its contents?`)) {
+
+
+
         catalogCategories.splice(cIdx, 1);
+
+
+
         renderCatalog();
+
+
+
+        saveAllKnowledge('catalog');
+
+
+
       }
+
+
+
     }
 
-    function openItemModal(cIdx) {
-      activeTargetCatId = cIdx;
-      document.getElementById('item-modal').classList.remove('hidden');
+
+
+
+
+
+
+    // =========================================================
+
+
+
+    // APA CATALOG WORKSPACE (STUDIO CONTROLLER)
+
+
+
+    // =========================================================
+
+
+
+    function openCatalogWorkspace(catIdx = 0, subIdentifier = null, itemIdentifier = null) {
+
+
+
+      if (catalogCategories.length === 0) {
+
+
+
+        initSampleCatalogData(true);
+
+
+
+        return;
+
+
+
+      }
+
+
+
+      activeCatIdx = Math.max(0, Math.min(catIdx, catalogCategories.length - 1));
+
+
+
+      const currentCat = normalizeCategory(catalogCategories[activeCatIdx]);
+
+
+
+
+
+
+
+      // Resolve subIdentifier (either an ID or an index)
+
+
+
+      if (typeof subIdentifier === 'string') {
+
+
+
+        const found = findSubsection(currentCat, subIdentifier);
+
+
+
+        activeSubId = found ? found.id : null;
+
+
+
+      } else if (typeof subIdentifier === 'number') {
+
+
+
+        activeSubId = currentCat.subsections?.[subIdentifier]?.id || null;
+
+
+
+      } else {
+
+
+
+        activeSubId = null;
+
+
+
+      }
+
+
+
+
+
+
+
+      // Resolve itemIdentifier
+
+
+
+      const activeSub = getActiveSubsection();
+
+
+
+      if (activeSub && activeSub.items && activeSub.items.length > 0) {
+
+
+
+        if (typeof itemIdentifier === 'string') {
+
+
+
+          const itemExists = activeSub.items.some(it => it.id === itemIdentifier);
+
+
+
+          activeItemId = itemExists ? itemIdentifier : activeSub.items[0].id;
+
+
+
+        } else if (typeof itemIdentifier === 'number') {
+
+
+
+          activeItemId = activeSub.items[itemIdentifier]?.id || activeSub.items[0].id;
+
+
+
+        } else {
+
+
+
+          activeItemId = null; // Open subsection gallery overview by default
+
+
+
+        }
+
+
+
+      } else {
+
+
+
+        activeItemId = null;
+
+
+
+      }
+
+
+
+
+
+
+
+      // Switch views: hide the 3-pillars stage and site header/footer for distraction-free studio
+
+
+
+      const stage = document.getElementById('knowledge-stage');
+
+
+
+      const ws = document.getElementById('catalog-workspace-view');
+
+
+
+      const header = document.getElementById('site-header');
+
+
+
+      const footer = document.getElementById('site-footer');
+
+
+
+
+
+
+
+      if (stage) stage.classList.add('hidden');
+
+
+
+      if (header) header.classList.add('hidden');
+
+
+
+      if (footer) footer.classList.add('hidden');
+
+
+
+      document.body.classList.add('overflow-hidden');
+
+
+
+
+
+
+
+      if (ws) {
+
+
+
+        ws.classList.remove('hidden');
+
+
+
+        ws.classList.remove('form-pop-in');
+
+
+
+        void ws.offsetWidth;
+
+
+
+        ws.classList.add('form-pop-in');
+
+
+
+      }
+
+
+
+
+
+
+
+      renderCatalogTree();
+
+
+
+      renderLargeWorkArea();
+
+
+
       lucide.createIcons();
+
+
+
     }
 
-    function closeItemModal() {
-      document.getElementById('item-modal').classList.add('hidden');
-      document.getElementById('item-name').value = '';
-      document.getElementById('item-price').value = '';
-      document.getElementById('item-image').value = '';
-      document.getElementById('item-desc').value = '';
+
+
+
+
+
+
+    function exitCatalogWorkspace() {
+
+
+
+      const stage = document.getElementById('knowledge-stage');
+
+
+
+      const ws = document.getElementById('catalog-workspace-view');
+
+
+
+      const header = document.getElementById('site-header');
+
+
+
+      const footer = document.getElementById('site-footer');
+
+
+
+
+
+
+
+      if (ws) ws.classList.add('hidden');
+
+
+
+      if (stage) stage.classList.remove('hidden');
+
+
+
+      if (header) header.classList.remove('hidden');
+
+
+
+      if (footer) footer.classList.remove('hidden');
+
+
+
+      document.body.classList.remove('overflow-hidden');
+
+
+
+
+
+
+
+      renderCatalog();
+
+
+
+      lucide.createIcons();
+
+
+
     }
 
-    function submitItemForm() {
-      if (activeTargetCatId === null) return;
-      const name = document.getElementById('item-name').value;
-      const price = parseFloat(document.getElementById('item-price').value) || 0;
-      const discountType = document.getElementById('item-discount-type').value;
-      const image = document.getElementById('item-image').value;
-      const description = document.getElementById('item-desc').value;
 
-      if (!catalogCategories[activeTargetCatId].items) {
-        catalogCategories[activeTargetCatId].items = [];
+
+
+
+
+
+    // Sidebar Category Adder
+
+
+
+    function showSidebarAddCategory() {
+
+
+
+      const el = document.getElementById('sidebar-category-adder');
+
+
+
+      if (el) {
+
+
+
+        el.classList.remove('hidden');
+
+
+
+        const inp = document.getElementById('sidebar-cat-input');
+
+
+
+        if (inp) { inp.value = ''; inp.focus(); }
+
+
+
       }
 
-      catalogCategories[activeTargetCatId].items.push({
-        name,
-        price,
-        discountType,
-        image,
-        description
+
+
+    }
+
+
+
+
+
+
+
+    function hideSidebarAddCategory() {
+
+
+
+      const el = document.getElementById('sidebar-category-adder');
+
+
+
+      if (el) el.classList.add('hidden');
+
+
+
+    }
+
+
+
+
+
+
+
+    function confirmSidebarAddCategory() {
+
+
+
+      const inp = document.getElementById('sidebar-cat-input');
+
+
+
+      const val = inp ? inp.value.trim() : '';
+
+
+
+      if (!val) return;
+
+
+
+
+
+
+
+      const newCat = {
+
+
+
+        id: 'cat_' + Math.random().toString(36).substring(2, 9),
+
+
+
+        name: val,
+
+
+
+        subsections: [],
+
+
+
+        items: []
+
+
+
+      };
+
+
+
+
+
+
+
+      catalogCategories.push(newCat);
+
+
+
+      hideSidebarAddCategory();
+
+
+
+      saveAllKnowledge('catalog');
+
+
+
+      openCatalogWorkspace(catalogCategories.length - 1, newCat.subsections[0].id, null);
+
+
+
+    }
+
+
+
+
+
+
+
+    function toggleCategoryCollapse(cIdx) {
+
+
+
+      if (collapsedCategories.has(cIdx)) {
+
+
+
+        collapsedCategories.delete(cIdx);
+
+
+
+      } else {
+
+
+
+        collapsedCategories.add(cIdx);
+
+
+
+      }
+
+
+
+      renderCatalogTree();
+
+
+
+    }
+
+
+
+
+
+
+
+    function toggleSubCollapse(subId) {
+
+
+
+      if (collapsedSubsections.has(subId)) {
+
+
+
+        collapsedSubsections.delete(subId);
+
+
+
+      } else {
+
+
+
+        collapsedSubsections.add(subId);
+
+
+
+      }
+
+
+
+      renderCatalogTree();
+
+
+
+    }
+
+
+
+
+
+
+
+    // =========================================================
+
+
+
+    // RECURSIVE SIDEBAR TREE RENDERER (HTML-STYLE CODE INDENTATION)
+
+
+
+    // =========================================================
+
+
+
+    // =========================================================
+
+
+
+    // SIDEBAR TREE RENDERER (CATEGORIES & SUBSECTIONS ONLY)
+
+
+
+    // Products are leaf offspring added exclusively on right page
+
+
+
+    // =========================================================
+
+
+
+    // =========================================================
+
+
+
+    // VS CODE-STYLE INLINE TREE CREATION CONTROLLER
+
+
+
+    // Creates categories & subsections inline in sidebar like VS Code files
+
+
+
+    // =========================================================
+
+
+
+    let inlineCreating = null; // { type: 'category' | 'subsection' | 'child_subsection', categoryIdx, parentSubId }
+
+
+
+
+
+
+
+    function startInlineCreateCategory() {
+
+
+
+      inlineCreating = { type: 'category' };
+
+
+
+      renderCatalogTree();
+
+
+
+      setTimeout(() => {
+
+
+
+        const inp = document.getElementById('inline-tree-input');
+
+
+
+        if (inp) { inp.focus(); inp.select(); }
+
+
+
+      }, 40);
+
+
+
+    }
+
+
+
+
+
+
+
+    function startInlineCreateTopSubsection(cIdx) {
+
+
+
+      collapsedCategories.delete(cIdx);
+
+
+
+      inlineCreating = { type: 'subsection', categoryIdx: cIdx };
+
+
+
+      renderCatalogTree();
+
+
+
+      setTimeout(() => {
+
+
+
+        const inp = document.getElementById('inline-tree-input');
+
+
+
+        if (inp) { inp.focus(); inp.select(); }
+
+
+
+      }, 40);
+
+
+
+    }
+
+
+
+
+
+
+
+    function startInlineCreateChildSubsection(parentSubId) {
+
+
+
+      const cat = getActiveCategory();
+
+
+
+      if (!cat) return;
+
+
+
+      const parentSub = findSubsection(cat, parentSubId);
+
+
+
+      if (!parentSub) return;
+
+
+
+
+
+
+
+      // RULE: You cannot add subsections to a section that already contains products!
+
+
+
+      if (parentSub.items && parentSub.items.length > 0) {
+
+
+
+        alert(`Cannot add a subsection to "${parentSub.name}" because it already contains products.\n\nProducts are the final leaf offspring of the tree. To create subsections, do so before adding products.`);
+
+
+
+        return;
+
+
+
+      }
+
+
+
+
+
+
+
+      collapsedSubsections.delete(parentSubId);
+
+
+
+      inlineCreating = { type: 'child_subsection', categoryIdx: activeCatIdx, parentSubId: parentSubId };
+
+
+
+      renderCatalogTree();
+
+
+
+      setTimeout(() => {
+
+
+
+        const inp = document.getElementById('inline-tree-input');
+
+
+
+        if (inp) { inp.focus(); inp.select(); }
+
+
+
+      }, 40);
+
+
+
+    }
+
+
+
+
+
+
+
+    function cancelInlineTree() {
+
+
+
+      if (!inlineCreating) return;
+
+
+
+      inlineCreating = null;
+
+
+
+      renderCatalogTree();
+
+
+
+    }
+
+
+
+
+
+
+
+    function handleInlineTreeKey(event) {
+
+
+
+      if (event.key === 'Enter') {
+
+
+
+        event.preventDefault();
+
+
+
+        commitInlineTree(event.target.value);
+
+
+
+      } else if (event.key === 'Escape') {
+
+
+
+        event.preventDefault();
+
+
+
+        cancelInlineTree();
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function commitInlineTree(val) {
+
+
+
+      if (!inlineCreating) return;
+
+
+
+      const current = inlineCreating;
+
+
+
+      inlineCreating = null;
+
+
+
+      const name = val ? val.trim() : '';
+
+
+
+
+
+
+
+      if (!name) {
+
+
+
+        renderCatalogTree();
+
+
+
+        return;
+
+
+
+      }
+
+
+
+
+
+
+
+      if (current.type === 'category') {
+
+
+
+        const newCat = {
+
+
+
+          id: 'cat_' + Math.random().toString(36).substring(2, 9),
+
+
+
+          name: name,
+
+
+
+          subsections: [],
+
+
+
+          items: []
+
+
+
+        };
+
+
+
+        catalogCategories.push(newCat);
+
+
+
+        activeCatIdx = catalogCategories.length - 1;
+
+
+
+        activeSubId = newCat.subsections[0].id;
+
+
+
+        activeItemId = null;
+
+
+
+        saveAllKnowledge('catalog');
+
+
+
+        renderCatalog();
+
+
+
+        renderCatalogTree();
+
+
+
+        renderLargeWorkArea();
+
+
+
+      } else if (current.type === 'subsection') {
+
+
+
+        const cat = catalogCategories[current.categoryIdx];
+
+
+
+        if (cat) {
+
+
+
+          normalizeCategory(cat);
+
+
+
+          const newSub = {
+
+
+
+            id: 'sub_' + Math.random().toString(36).substring(2, 9),
+
+
+
+            name: name,
+
+
+
+            items: [],
+
+
+
+            subsections: []
+
+
+
+          };
+
+
+
+          cat.subsections.push(newSub);
+
+
+
+          activeCatIdx = current.categoryIdx;
+
+
+
+          activeSubId = newSub.id;
+
+
+
+          activeItemId = null;
+
+
+
+          saveAllKnowledge('catalog');
+
+
+
+          renderCatalogTree();
+
+
+
+          renderLargeWorkArea();
+
+
+
+        }
+
+
+
+      } else if (current.type === 'child_subsection') {
+
+
+
+        const cat = getActiveCategory();
+
+
+
+        if (cat) {
+
+
+
+          const parentSub = findSubsection(cat, current.parentSubId);
+
+
+
+          if (parentSub) {
+
+
+
+            if (!Array.isArray(parentSub.subsections)) parentSub.subsections = [];
+
+
+
+            const newChildSub = {
+
+
+
+              id: 'sub_' + Math.random().toString(36).substring(2, 9),
+
+
+
+              name: name,
+
+
+
+              items: [],
+
+
+
+              subsections: []
+
+
+
+            };
+
+
+
+            parentSub.subsections.push(newChildSub);
+
+
+
+            collapsedSubsections.delete(parentSub.id);
+
+
+
+            activeSubId = newChildSub.id;
+
+
+
+            activeItemId = null;
+
+
+
+            saveAllKnowledge('catalog');
+
+
+
+            renderCatalogTree();
+
+
+
+            renderLargeWorkArea();
+
+
+
+          }
+
+
+
+        }
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    // =========================================================
+
+
+
+    // SIDEBAR TREE RENDERER (CATEGORIES & SUBSECTIONS ONLY)
+
+
+
+    // VS Code-style inline input slots when creating
+
+
+
+    // =========================================================
+
+
+
+    function renderCatalogTree() {
+
+
+
+      const treeContainer = document.getElementById('catalog-tree-container');
+
+
+
+      if (!treeContainer) return;
+
+
+
+      treeContainer.innerHTML = '';
+
+
+
+
+
+
+
+      catalogCategories.forEach((cat, cIdx) => {
+
+
+
+        normalizeCategory(cat);
+
+
+
+        const isCatActive = (cIdx === activeCatIdx);
+
+
+
+        const isCatCollapsed = collapsedCategories.has(cIdx);
+
+
+
+        const totalCatItems = getAllCategoryItems(cat).length;
+
+
+
+
+
+
+
+        const catBox = document.createElement('div');
+
+
+
+        catBox.className = 'space-y-0.5';
+
+
+
+
+
+
+
+        // Level 0: Category Root Item
+
+
+
+        const catHeader = document.createElement('div');
+
+
+
+        catHeader.className = `group flex items-center justify-between py-1.5 px-2 rounded-xl cursor-pointer ${
+
+
+
+          isCatActive && activeItemId === null && (!activeSubId || cat.subsections?.length === 0)
+
+
+
+            ? 'bg-white/[0.08] text-white font-semibold'
+
+
+
+            : 'text-zinc-300 hover:bg-white/[0.04] hover:text-white'
+
+
+
+        } transition select-none`;
+
+
+
+
+
+
+
+        catHeader.onclick = () => {
+
+
+
+          activeCatIdx = cIdx;
+
+
+
+          activeSubId = null;
+
+
+
+          activeItemId = null;
+
+
+
+          renderCatalogTree();
+
+
+
+          renderLargeWorkArea();
+
+
+
+        };
+
+
+
+
+
+
+
+        const hasSubsections = cat.subsections && cat.subsections.length > 0;
+
+
+
+
+
+
+
+        catHeader.innerHTML = `
+
+
+
+          <div class="flex items-center space-x-1.5 truncate min-w-0">
+
+
+
+            <button 
+
+
+
+              type="button" 
+
+
+
+              onclick="event.stopPropagation(); toggleCategoryCollapse(${cIdx})" 
+
+
+
+              class="p-0.5 text-zinc-500 hover:text-white transition cursor-pointer shrink-0 ${hasSubsections ? '' : 'invisible'}"
+
+
+
+              title="${isCatCollapsed ? 'Expand category' : 'Collapse category'}"
+
+
+
+            >
+
+
+
+              <i data-lucide="${isCatCollapsed ? 'chevron-right' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+
+
+
+            </button>
+
+
+
+            <i data-lucide="${isCatActive ? 'folder-open' : 'folder'}" class="w-4 h-4 ${isCatActive ? 'text-indigo-400' : 'text-zinc-400'} shrink-0"></i>
+
+
+
+            <span class="text-xs truncate font-semibold ${isCatActive ? 'text-white' : 'text-zinc-200'}">${escapeHtml(cat.name)}</span>
+
+
+
+            <span class="text-[10px] text-zinc-500 font-mono">(${totalCatItems})</span>
+
+
+
+          </div>
+
+
+
+          <div class="flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+
+
+
+            <button 
+
+
+
+              type="button" 
+
+
+
+              onclick="event.stopPropagation(); startInlineCreateTopSubsection(${cIdx})" 
+
+
+
+              class="p-1 rounded-full hover:bg-white/[0.1] text-zinc-400 hover:text-white" 
+
+
+
+              title="Add subsection to ${escapeHtml(cat.name)}"
+
+
+
+            >
+
+
+
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+
+
+            </button>
+
+
+
+            <button 
+
+
+
+              type="button" 
+
+
+
+              onclick="event.stopPropagation(); deleteCategoryFromWorkspace(${cIdx})" 
+
+
+
+              class="p-1 rounded-full hover:bg-rose-500/20 text-zinc-500 hover:text-rose-400" 
+
+
+
+              title="Delete category"
+
+
+
+            >
+
+
+
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+
+
+
+            </button>
+
+
+
+          </div>
+
+
+
+        `;
+
+
+
+        catBox.appendChild(catHeader);
+
+
+
+
+
+
+
+        // Subsections Indented Container
+
+
+
+        const subContainer = document.createElement('div');
+
+
+
+        subContainer.className = `ml-2 pl-2 border-l border-white/10 space-y-0.5 mt-1 ${isCatCollapsed ? 'hidden' : ''}`;
+
+
+
+
+
+
+
+        // Recursively render subsections (Strictly folders/branches, NO products)
+
+
+
+        if (cat.subsections) {
+
+
+
+          cat.subsections.forEach(sub => {
+
+
+
+            const subNode = renderSubsectionNode(sub, cIdx, 1);
+
+
+
+            subContainer.appendChild(subNode);
+
+
+
+          });
+
+
+
+        }
+
+
+
+
+
+
+
+        // VS CODE-STYLE INLINE INPUT FOR TOP SUBSECTION
+
+
+
+        if (inlineCreating && inlineCreating.type === 'subsection' && inlineCreating.categoryIdx === cIdx) {
+
+
+
+          const inlineBox = document.createElement('div');
+
+
+
+          inlineBox.className = 'flex items-center space-x-1.5 py-1 px-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/40 shadow-sm my-1';
+
+
+
+          inlineBox.innerHTML = `
+
+
+
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
+
+
+
+            <input 
+
+
+
+              id="inline-tree-input" 
+
+
+
+              type="text" 
+
+
+
+              placeholder="Subsection name..." 
+
+
+
+              class="bg-transparent text-xs text-white placeholder-zinc-500 focus:outline-none w-full"
+
+
+
+              onkeydown="handleInlineTreeKey(event)"
+
+
+
+              onblur="commitInlineTree(this.value)"
+
+
+
+            >
+
+
+
+          `;
+
+
+
+          subContainer.appendChild(inlineBox);
+
+
+
+        }
+
+
+
+
+
+
+
+        // Add subsection button inside category container
+
+
+
+        const addSubBtn = document.createElement('button');
+
+
+
+        addSubBtn.type = 'button';
+
+
+
+        addSubBtn.onclick = () => startInlineCreateTopSubsection(cIdx);
+
+
+
+        addSubBtn.className = `w-full text-left py-1 px-2 text-[11px] text-zinc-500 hover:text-indigo-300 transition flex items-center space-x-1.5 cursor-pointer rounded-lg hover:bg-white/[0.04] mt-0.5`;
+
+
+
+        addSubBtn.innerHTML = `
+
+
+
+          <i data-lucide="plus" class="w-3 h-3"></i>
+
+
+
+          <span>Add subsection...</span>
+
+
+
+        `;
+
+
+
+        subContainer.appendChild(addSubBtn);
+
+
+
+
+
+
+
+        catBox.appendChild(subContainer);
+
+
+
+        treeContainer.appendChild(catBox);
+
+
+
       });
 
-      closeItemModal();
-      renderCatalog();
+
+
+
+
+
+
+      // VS CODE-STYLE INLINE INPUT FOR ROOT CATEGORY
+
+
+
+      if (inlineCreating && inlineCreating.type === 'category') {
+
+
+
+        const inlineCatBox = document.createElement('div');
+
+
+
+        inlineCatBox.className = 'flex items-center space-x-1.5 py-1 px-2 rounded-xl bg-indigo-500/10 border border-indigo-500/40 shadow-sm mt-1';
+
+
+
+        inlineCatBox.innerHTML = `
+
+
+
+          <i data-lucide="folder" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+
+
+
+          <input 
+
+
+
+            id="inline-tree-input" 
+
+
+
+            type="text" 
+
+
+
+            placeholder="New Category name..." 
+
+
+
+            class="bg-transparent text-xs text-white placeholder-zinc-500 focus:outline-none w-full"
+
+
+
+            onkeydown="handleInlineTreeKey(event)"
+
+
+
+            onblur="commitInlineTree(this.value)"
+
+
+
+          >
+
+
+
+        `;
+
+
+
+        treeContainer.appendChild(inlineCatBox);
+
+
+
+      }
+
+
+
+
+
+
+
+      lucide.createIcons();
+
+
+
     }
 
-    function deleteItem(cIdx, iIdx) {
-      catalogCategories[cIdx].items.splice(iIdx, 1);
-      renderCatalog();
+
+
+
+
+
+
+    // Recursive Subsection Node Builder (Strictly Categories & Subsections)
+
+
+
+    function renderSubsectionNode(sub, cIdx, depth = 1) {
+
+
+
+      normalizeSubsection(sub);
+
+
+
+      const isSubActive = (cIdx === activeCatIdx && sub.id === activeSubId);
+
+
+
+      const isSubCollapsed = collapsedSubsections.has(sub.id);
+
+
+
+      const totalSubItems = getAllSubsectionItems(sub).length;
+
+
+
+      const directProducts = sub.items || [];
+
+
+
+      const childSubsections = sub.subsections || [];
+
+
+
+      const hasSubsections = childSubsections.length > 0;
+
+
+
+      const hasProducts = directProducts.length > 0;
+
+
+
+
+
+
+
+      const isInlineChildTarget = (inlineCreating && inlineCreating.type === 'child_subsection' && inlineCreating.parentSubId === sub.id);
+
+
+
+
+
+
+
+      const node = document.createElement('div');
+
+
+
+      node.className = 'space-y-0.5';
+
+
+
+
+
+
+
+      // Subsection Row Header
+
+
+
+      const headerRow = document.createElement('div');
+
+
+
+      headerRow.className = `group/sub flex items-center justify-between py-1 px-1.5 rounded-lg cursor-pointer ${
+
+
+
+        isSubActive && activeItemId === null ? 'bg-white/[0.08] text-white font-medium' : 'text-zinc-400 hover:bg-white/[0.04] hover:text-white'
+
+
+
+      } transition select-none`;
+
+
+
+
+
+
+
+      headerRow.onclick = () => {
+
+
+
+        activeCatIdx = cIdx;
+
+
+
+        activeSubId = sub.id;
+
+
+
+        activeItemId = null;
+
+
+
+        renderCatalogTree();
+
+
+
+        renderLargeWorkArea();
+
+
+
+      };
+
+
+
+
+
+
+
+      const iconName = hasSubsections ? 'folder-tree' : (hasProducts ? 'package' : 'layers');
+
+
+
+
+
+
+
+      headerRow.innerHTML = `
+
+
+
+        <div class="flex items-center space-x-1.5 truncate min-w-0">
+
+
+
+          <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="event.stopPropagation(); toggleSubCollapse('${sub.id}')" 
+
+
+
+            class="p-0.5 text-zinc-500 hover:text-white transition cursor-pointer shrink-0 ${hasSubsections ? '' : 'invisible'}"
+
+
+
+            title="${isSubCollapsed ? 'Expand' : 'Collapse'}"
+
+
+
+          >
+
+
+
+            <i data-lucide="${isSubCollapsed ? 'chevron-right' : 'chevron-down'}" class="w-3 h-3"></i>
+
+
+
+          </button>
+
+
+
+          <i data-lucide="${iconName}" class="w-3.5 h-3.5 ${isSubActive ? 'text-indigo-400' : 'text-zinc-500'} shrink-0"></i>
+
+
+
+          <span class="text-xs truncate font-medium ${isSubActive ? 'text-white' : 'text-zinc-300'}">${escapeHtml(sub.name)}</span>
+
+
+
+          <span class="text-[10px] text-zinc-500 font-mono">(${totalSubItems})</span>
+
+
+
+        </div>
+
+
+
+        <div class="flex items-center space-x-0.5 opacity-0 group-hover/sub:opacity-100 transition-opacity">
+
+
+
+          ${!hasProducts ? `
+
+
+
+            <button 
+
+
+
+              type="button" 
+
+
+
+              onclick="event.stopPropagation(); startInlineCreateChildSubsection('${sub.id}')" 
+
+
+
+              class="p-1 rounded hover:bg-white/[0.1] text-zinc-400 hover:text-purple-300" 
+
+
+
+              title="Add child subsection under ${escapeHtml(sub.name)}"
+
+
+
+            >
+
+
+
+              <i data-lucide="folder-plus" class="w-3 h-3"></i>
+
+
+
+            </button>
+
+
+
+          ` : ''}
+
+
+
+          <button 
+
+
+
+            type="button" 
+
+
+
+            onclick="event.stopPropagation(); deleteSubsectionById('${sub.id}')" 
+
+
+
+            class="p-1 rounded hover:bg-rose-500/20 text-zinc-500 hover:text-rose-400" 
+
+
+
+            title="Delete subsection"
+
+
+
+          >
+
+
+
+            <i data-lucide="trash-2" class="w-3 h-3"></i>
+
+
+
+          </button>
+
+
+
+        </div>
+
+
+
+      `;
+
+
+
+      node.appendChild(headerRow);
+
+
+
+
+
+
+
+      // Indented Scope for Child Subsections (or when creating a child subsection inline)
+
+
+
+      if (hasSubsections || isInlineChildTarget) {
+
+
+
+        const childrenContainer = document.createElement('div');
+
+
+
+        childrenContainer.className = `ml-2 pl-2 border-l border-white/10 space-y-0.5 my-0.5 ${isSubCollapsed ? 'hidden' : ''}`;
+
+
+
+
+
+
+
+        childSubsections.forEach(childSub => {
+
+
+
+          const childNode = renderSubsectionNode(childSub, cIdx, depth + 1);
+
+
+
+          childrenContainer.appendChild(childNode);
+
+
+
+        });
+
+
+
+
+
+
+
+        // VS CODE-STYLE INLINE INPUT FOR CHILD SUBSECTION
+
+
+
+        if (isInlineChildTarget) {
+
+
+
+          const inlineChildBox = document.createElement('div');
+
+
+
+          inlineChildBox.className = 'flex items-center space-x-1.5 py-1 px-1.5 rounded-lg bg-purple-500/10 border border-purple-500/40 shadow-sm my-1';
+
+
+
+          inlineChildBox.innerHTML = `
+
+
+
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-purple-400 shrink-0"></i>
+
+
+
+            <input 
+
+
+
+              id="inline-tree-input" 
+
+
+
+              type="text" 
+
+
+
+              placeholder="Child subsection name..." 
+
+
+
+              class="bg-transparent text-xs text-white placeholder-zinc-500 focus:outline-none w-full"
+
+
+
+              onkeydown="handleInlineTreeKey(event)"
+
+
+
+              onblur="commitInlineTree(this.value)"
+
+
+
+            >
+
+
+
+          `;
+
+
+
+          childrenContainer.appendChild(inlineChildBox);
+
+
+
+        }
+
+
+
+
+
+
+
+        // Add child subsection link if this subsection doesn't have products
+
+
+
+        if (!hasProducts && !isInlineChildTarget) {
+
+
+
+          const addBtn = document.createElement('button');
+
+
+
+          addBtn.type = 'button';
+
+
+
+          addBtn.onclick = () => startInlineCreateChildSubsection(sub.id);
+
+
+
+          addBtn.className = 'w-full text-left py-0.5 px-1.5 text-[10px] text-zinc-500 hover:text-purple-300 transition flex items-center space-x-1 cursor-pointer rounded hover:bg-white/[0.04]';
+
+
+
+          addBtn.innerHTML = `
+
+
+
+            <i data-lucide="folder-plus" class="w-2.5 h-2.5 text-purple-400"></i>
+
+
+
+            <span>Add child subsection...</span>
+
+
+
+          `;
+
+
+
+          childrenContainer.appendChild(addBtn);
+
+
+
+        }
+
+
+
+
+
+
+
+        node.appendChild(childrenContainer);
+
+
+
+      }
+
+
+
+
+
+
+
+      return node;
+
+
+
     }
+
+
+
+
+
+
+
+    // =========================================================
+
+
+
+    // SUBSECTION MUTATION ACTIONS (STRICT HIERARCHY GUARDS)
+
+
+
+    // =========================================================
+
+
+
+    function addTopSubsectionPrompt(cIdx) {
+
+
+
+      startInlineCreateTopSubsection(cIdx);
+
+
+
+    }
+
+
+
+
+
+
+
+    function addChildSubsectionPrompt(parentSubId) {
+
+
+
+      startInlineCreateChildSubsection(parentSubId);
+
+
+
+    }
+
+
+
+
+
+
+
+    function addProductToSub(targetSubId) {
+
+
+
+      const cat = getActiveCategory();
+
+
+
+      if (!cat) return;
+
+
+
+      const targetSub = findSubsection(cat, targetSubId);
+
+
+
+      if (!targetSub) return;
+
+
+
+
+
+
+
+      // RULE: You cannot add products directly to a section that contains child subsections!
+
+
+
+      if (targetSub.subsections && targetSub.subsections.length > 0) {
+
+
+
+        alert(`Cannot add products directly to "${targetSub.name}" because it contains child subsections.\n\nProducts are the final leaf offspring of the tree. Please select one of the child subsections to add products.`);
+
+
+
+        return;
+
+
+
+      }
+
+
+
+
+
+
+
+      if (!Array.isArray(targetSub.items)) targetSub.items = [];
+
+
+
+
+
+
+
+      const newItem = {
+
+
+
+        id: 'prod_' + Math.random().toString(36).substring(2, 9),
+
+
+
+        name: 'New Product',
+
+
+
+        price: 35.00,
+
+
+
+        discountType: 'none',
+
+
+
+        image: '',
+
+
+
+        description: '',
+
+
+
+        size: '',
+
+
+
+        inStock: true
+
+
+
+      };
+
+
+
+
+
+
+
+      targetSub.items.push(newItem);
+
+
+
+      activeSubId = targetSub.id;
+
+
+
+      activeItemId = newItem.id;
+
+
+
+
+
+
+
+      saveAllKnowledge('catalog');
+
+
+
+      renderCatalogTree();
+
+
+
+      renderLargeWorkArea();
+
+
+
+
+
+
+
+      setTimeout(() => {
+
+
+
+        const titleInput = document.getElementById('editor-item-name');
+
+
+
+        if (titleInput) {
+
+
+
+          titleInput.focus();
+
+
+
+          titleInput.select();
+
+
+
+        }
+
+
+
+      }, 60);
+
+
+
+    }
+
+
+
+
+
+
+
+    function deleteSubsectionById(subId) {
+
+
+
+      const cat = getActiveCategory();
+
+
+
+      if (!cat) return;
+
+
+
+      const targetSub = findSubsection(cat, subId);
+
+
+
+      if (!targetSub) return;
+
+
+
+
+
+
+
+      if (confirm(`Delete subsection "${targetSub.name}" and all its contents?`)) {
+
+
+
+        const parent = findParentOfSubsection(cat, subId);
+
+
+
+        if (parent && Array.isArray(parent.subsections)) {
+
+
+
+          const idx = parent.subsections.findIndex(s => s.id === subId);
+
+
+
+          if (idx !== -1) {
+
+
+
+            parent.subsections.splice(idx, 1);
+
+
+
+          }
+
+
+
+        }
+
+
+
+        activeSubId = cat.subsections?.[0]?.id || null;
+
+
+
+        activeItemId = null;
+
+
+
+        saveAllKnowledge('catalog');
+
+
+
+        renderCatalogTree();
+
+
+
+        renderLargeWorkArea();
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function deleteCategoryFromWorkspace(cIdx) {
+
+
+
+      deleteCategory(cIdx);
+
+
+
+      if (catalogCategories.length === 0) {
+
+
+
+        exitCatalogWorkspace();
+
+
+
+      } else {
+
+
+
+        openCatalogWorkspace(0, null, null);
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function quickAddNewProduct() {
+
+
+
+      const currentSub = getActiveSubsection();
+
+
+
+      if (!currentSub) {
+
+
+
+        loadSampleBoutiqueCatalog();
+
+
+
+        return;
+
+
+
+      }
+
+
+
+      addProductToSub(currentSub.id);
+
+
+
+    }
+
+
+
+
+
+
+
+    // =========================================================
+
+
+
+    // LARGE WORK AREA RENDERER: RIGHT PAGE WORKBENCH
+
+
+
+    // All products and subsections are added and edited here
+
+
+
+    // =========================================================
+
+
+
+    function renderLargeWorkArea() {
+
+
+
+      const area = document.getElementById('large-work-area');
+
+
+
+      const breadcrumb = document.getElementById('ws-breadcrumb');
+
+
+
+      const breadcrumbRoot = document.getElementById('ws-breadcrumb-root');
+
+
+
+      const previewChatLink = document.getElementById('ws-preview-chat-link');
+
+
+
+
+
+
+
+      if (!area) return;
+
+
+
+
+
+
+
+      if (breadcrumbRoot) {
+
+
+
+        breadcrumbRoot.textContent = currentAi ? currentAi.name : 'APA';
+
+
+
+      }
+
+
+
+
+
+
+
+      if (previewChatLink && currentAi && currentAi.slug) {
+
+
+
+        previewChatLink.href = `/chat/${currentAi.slug}`;
+
+
+
+      }
+
+
+
+
+
+
+
+      const currentCat = getActiveCategory();
+
+
+
+      if (!currentCat) {
+
+
+
+        area.innerHTML = `
+
+
+
+          <div class="flex-1 flex flex-col items-center justify-center text-center p-12 text-zinc-500 space-y-3">
+
+
+
+            <div class="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-zinc-400">
+
+
+
+              <i data-lucide="layers" class="w-8 h-8"></i>
+
+
+
+            </div>
+
+
+
+            <h3 class="text-white text-base font-bold">No Category Selected</h3>
+
+
+
+            <p class="text-xs text-zinc-400">Create or select a category from the sidebar to begin.</p>
+
+
+
+          </div>
+
+
+
+        `;
+
+
+
+        lucide.createIcons();
+
+
+
+        return;
+
+
+
+      }
+
+
+
+
+
+
+
+      const currentSub = getActiveSubsection();
+
+
+
+      const currentItem = getActiveProduct();
+
+
+
+
+
+
+
+      // Update Top Breadcrumb showing full ancestry chain
+
+
+
+      if (breadcrumb) {
+
+
+
+        let bText = `${currentCat.name}`;
+
+
+
+        if (currentSub) {
+
+
+
+          const path = getSubsectionPath(currentCat, currentSub.id);
+
+
+
+          if (path.length > 0) {
+
+
+
+            bText += ' / ' + path.map(p => p.name).join(' / ');
+
+
+
+          } else {
+
+
+
+            bText += ` / ${currentSub.name}`;
+
+
+
+          }
+
+
+
+        }
+
+
+
+        if (currentItem) bText += ` / ${currentItem.name}`;
+
+
+
+        breadcrumb.textContent = bText;
+
+
+
+      }
+
+
+
+
+
+
+
+      // -------------------------------------------------------------
+
+
+
+      // CASE 1: PRODUCT EDITOR VIEW (When a product is being edited)
+
+
+
+      // -------------------------------------------------------------
+
+
+
+      if (currentItem) {
+
+
+
+        const badge = currentItem.discountType || 'none';
+
+
+
+        const inStock = currentItem.inStock !== false;
+
+
+
+        const img = currentItem.image || '';
+
+
+
+
+
+
+
+        area.innerHTML = `
+
+
+
+          <div class="flex-1 flex flex-col space-y-6 animate-fadeIn pb-12">
+
+
+
+            
+
+
+
+            <!-- Editor Header Bar -->
+
+
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+
+
+
+              <div class="min-w-0">
+
+
+
+                <div class="flex items-center space-x-2 text-xs text-indigo-400 mb-1">
+
+
+
+                  <button type="button" onclick="activeItemId=null; renderCatalogTree(); renderLargeWorkArea();" class="hover:underline flex items-center space-x-1 cursor-pointer">
+
+
+
+                    <i data-lucide="arrow-left" class="w-3 h-3"></i>
+
+
+
+                    <span>Back to ${escapeHtml(currentSub?.name || 'Section')}</span>
+
+
+
+                  </button>
+
+
+
+                </div>
+
+
+
+                <h2 id="editor-item-heading" class="text-2xl sm:text-3xl font-bold tracking-tight text-white truncate">
+
+
+
+                  ${escapeHtml(currentItem.name || 'Untitled Product')}
+
+
+
+                </h2>
+
+
+
+                <div class="flex items-center space-x-3 text-xs text-zinc-400 mt-1 font-mono">
+
+
+
+                  <span>ID: ${escapeHtml(currentItem.id || 'N/A')}</span>
+
+
+
+                  <span class="text-zinc-600">/</span>
+
+
+
+                  <span id="ws-save-status" class="text-emerald-400">Saved</span>
+
+
+
+                </div>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <!-- Top Action Buttons -->
+
+
+
+              <div class="flex items-center space-x-2.5 shrink-0">
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="duplicateActiveProduct()" 
+
+
+
+                  class="social-pill px-3.5 py-2 rounded-full text-xs font-medium text-zinc-300 hover:text-white transition cursor-pointer flex items-center space-x-1.5"
+
+
+
+                  title="Duplicate this product"
+
+
+
+                >
+
+
+
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+
+
+
+                  <span>Duplicate</span>
+
+
+
+                </button>
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="deleteActiveProduct()" 
+
+
+
+                  class="social-pill px-3.5 py-2 rounded-full text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition cursor-pointer flex items-center space-x-1.5"
+
+
+
+                  title="Delete product"
+
+
+
+                >
+
+
+
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+
+
+
+                  <span>Delete</span>
+
+
+
+                </button>
+
+
+
+                <button 
+
+
+
+                  type="button" 
+
+
+
+                  onclick="saveActiveProduct()" 
+
+
+
+                  class="apple-btn-primary px-5 py-2 rounded-full text-xs font-bold cursor-pointer flex items-center space-x-1.5 shadow-md"
+
+
+
+                >
+
+
+
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+
+
+
+                  <span>Save Changes</span>
+
+
+
+                </button>
+
+
+
+              </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Main Editor Body (2 Column Layout) -->
+
+
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+
+
+              
+
+
+
+              <!-- Left Column: Specs & Fields (7 cols) -->
+
+
+
+              <div class="lg:col-span-7 space-y-6">
+
+
+
+                
+
+
+
+                <!-- Product Title & Price -->
+
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+
+
+                  <div class="sm:col-span-2 space-y-2">
+
+
+
+                    <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Product Name</label>
+
+
+
+                    <input 
+
+
+
+                      id="editor-item-name" 
+
+
+
+                      type="text" 
+
+
+
+                      value="${escapeHtml(currentItem.name || '')}" 
+
+
+
+                      placeholder="e.g. Botanical Night Elixir" 
+
+
+
+                      class="apple-input w-full px-4 py-3 rounded-2xl text-sm text-white placeholder-zinc-500 focus:outline-none"
+
+
+
+                      oninput="updateActiveProductPreview()"
+
+
+
+                    >
+
+
+
+                  </div>
+
+
+
+                  <div class="space-y-2">
+
+
+
+                    <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Price (USD)</label>
+
+
+
+                    <div class="relative">
+
+
+
+                      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm font-mono">$</span>
+
+
+
+                      <input 
+
+
+
+                        id="editor-item-price" 
+
+
+
+                        type="number" 
+
+
+
+                        step="0.01" 
+
+
+
+                        value="${Number(currentItem.price || 0).toFixed(2)}" 
+
+
+
+                        class="apple-input w-full pl-8 pr-4 py-3 rounded-2xl text-sm font-mono text-white placeholder-zinc-500 focus:outline-none"
+
+
+
+                        oninput="updateActiveProductPreview()"
+
+
+
+                      >
+
+
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- Picture URL & Media Asset -->
+
+
+
+                <div class="space-y-2">
+
+
+
+                  <div class="flex items-center justify-between">
+
+
+
+                    <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Picture URL</label>
+
+
+
+                    <div class="flex items-center space-x-2">
+
+
+
+                      <button type="button" onclick="loadSampleImage('night_serum')" class="text-[11px] text-zinc-400 hover:text-indigo-300 underline cursor-pointer">Serum Photo</button>
+
+
+
+                      <span class="text-zinc-600">/</span>
+
+
+
+                      <button type="button" onclick="loadSampleImage('glow_cream')" class="text-[11px] text-zinc-400 hover:text-indigo-300 underline cursor-pointer">Cream Photo</button>
+
+
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+                  <div class="relative">
+
+
+
+                    <i data-lucide="image" class="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
+
+
+
+                    <input 
+
+
+
+                      id="editor-item-image" 
+
+
+
+                      type="url" 
+
+
+
+                      value="${escapeHtml(img)}" 
+
+
+
+                      placeholder="https://images.unsplash.com/... or paste image URL" 
+
+
+
+                      class="apple-input w-full pl-11 pr-4 py-3 rounded-2xl text-sm text-white placeholder-zinc-500 focus:outline-none"
+
+
+
+                      oninput="updateActiveProductPreview()"
+
+
+
+                    >
+
+
+
+                  </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- Product Description & Specs -->
+
+
+
+                <div class="space-y-2">
+
+
+
+                  <div class="flex items-center justify-between">
+
+
+
+                    <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Product Description & Specs</label>
+
+
+
+                    <button type="button" onclick="setAiPromptText('Enhance product description with luxury selling points')" class="text-[11px] text-purple-400 hover:text-purple-300 flex items-center space-x-1 cursor-pointer">
+
+
+
+                      <i data-lucide="sparkles" class="w-3 h-3"></i>
+
+
+
+                      <span>AI Enhance Copy</span>
+
+
+
+                    </button>
+
+
+
+                  </div>
+
+
+
+                  <textarea 
+
+
+
+                    id="editor-item-desc" 
+
+
+
+                    rows="4" 
+
+
+
+                    placeholder="Describe key ingredients, application rituals, sizing, and benefits..." 
+
+
+
+                    class="apple-input w-full px-4 py-3 rounded-2xl text-sm text-white placeholder-zinc-500 focus:outline-none leading-relaxed"
+
+
+
+                    oninput="updateActiveProductPreview()"
+
+
+
+                  >${escapeHtml(currentItem.description || '')}</textarea>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- Size / Volume & Badge Selector -->
+
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+
+
+                  <div class="space-y-2">
+
+
+
+                    <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Size / Volume</label>
+
+
+
+                    <input 
+
+
+
+                      id="editor-item-size" 
+
+
+
+                      type="text" 
+
+
+
+                      value="${escapeHtml(currentItem.size || '')}" 
+
+
+
+                      placeholder="e.g. 30ml / 1.0 fl. oz." 
+
+
+
+                      class="apple-input w-full px-4 py-3 rounded-2xl text-sm text-white placeholder-zinc-500 focus:outline-none"
+
+
+
+                    >
+
+
+
+                  </div>
+
+
+
+                  <div class="space-y-2">
+
+
+
+                    <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Inventory Status</label>
+
+
+
+                    <div class="flex items-center space-x-2 pt-1">
+
+
+
+                      <button 
+
+
+
+                        type="button" 
+
+
+
+                        id="stock-btn-in" 
+
+
+
+                        onclick="setProductStock(true)" 
+
+
+
+                        class="${inStock ? 'segment-pill-active' : 'segment-pill-inactive'} px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer"
+
+
+
+                      >
+
+
+
+                        In Stock
+
+
+
+                      </button>
+
+
+
+                      <button 
+
+
+
+                        type="button" 
+
+
+
+                        id="stock-btn-out" 
+
+
+
+                        onclick="setProductStock(false)" 
+
+
+
+                        class="${!inStock ? 'segment-pill-active' : 'segment-pill-inactive'} px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer"
+
+
+
+                      >
+
+
+
+                        ✕ Out of Stock
+
+
+
+                      </button>
+
+
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- Marketing Badges -->
+
+
+
+                <div class="space-y-2">
+
+
+
+                  <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Marketing Badge</label>
+
+
+
+                  <div class="flex flex-wrap gap-2">
+
+
+
+                    ${['none', 'best_seller', 'featured', 'new'].map(b => `
+
+
+
+                      <button 
+
+
+
+                        type="button" 
+
+
+
+                        id="badge-btn-${b}"
+
+
+
+                        onclick="setProductBadge('${b}')"
+
+
+
+                        class="${badge === b ? 'segment-pill-active' : 'segment-pill-inactive'} px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition"
+
+
+
+                      >
+
+
+
+                        ${b === 'none' ? 'None' : b.toUpperCase().replace('_', ' ')}
+
+
+
+                      </button>
+
+
+
+                    `).join('')}
+
+
+
+                  </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <!-- Right Column: Visual Product Picture & Live Shopper Preview (5 cols) -->
+
+
+
+              <div class="lg:col-span-5 space-y-6">
+
+
+
+                
+
+
+
+                <!-- Large Picture Card Display -->
+
+
+
+                <div class="space-y-2">
+
+
+
+                  <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Visual Preview</label>
+
+
+
+                  <div class="w-full aspect-square rounded-3xl overflow-hidden bg-white/[0.02] border border-white/[0.08] relative flex items-center justify-center p-4">
+
+
+
+                    <img 
+
+
+
+                      id="product-image-display" 
+
+
+
+                      src="${escapeHtml(img)}" 
+
+
+
+                      class="w-full h-full object-cover rounded-2xl ${img ? '' : 'hidden'}"
+
+
+
+                      onerror="this.classList.add('hidden'); document.getElementById('product-image-placeholder').classList.remove('hidden');"
+
+
+
+                    >
+
+
+
+                    <div id="product-image-placeholder" class="text-center p-6 text-zinc-500 space-y-2 ${img ? 'hidden' : ''}">
+
+
+
+                      <i data-lucide="image" class="w-10 h-10 mx-auto text-zinc-600"></i>
+
+
+
+                      <p class="text-xs text-zinc-400">No image assigned yet</p>
+
+
+
+                      <p class="text-[11px] text-zinc-600">Paste an image link or click sample photo buttons.</p>
+
+
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- Live Chat Widget Card Preview -->
+
+
+
+                <div class="space-y-2">
+
+
+
+                  <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Customer Live Recommendation</label>
+
+
+
+                  <div class="p-4 rounded-3xl bg-black/60 border border-white/[0.1] backdrop-blur-xl shadow-xl space-y-3">
+
+
+
+                    <div class="flex items-center justify-between text-xs text-zinc-400 pb-2 border-b border-white/[0.06]">
+
+
+
+                      <div class="flex items-center space-x-1.5">
+
+
+
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+
+
+
+                        <span class="font-medium text-white">APA Live Recommendation</span>
+
+
+
+                      </div>
+
+
+
+                      <span id="card-preview-stock" class="font-mono text-[10px] ${inStock ? 'text-emerald-400' : 'text-rose-400'}">
+
+
+
+                        ${inStock ? 'In Stock' : '✕ Out of Stock'}
+
+
+
+                      </span>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    <div class="flex space-x-3.5">
+
+
+
+                      <div class="w-16 h-16 rounded-2xl bg-zinc-800/80 overflow-hidden shrink-0 border border-white/[0.06] flex items-center justify-center">
+
+
+
+                        <img id="card-preview-img" src="${escapeHtml(img)}" class="w-full h-full object-cover ${img ? '' : 'hidden'}">
+
+
+
+                        <i id="card-preview-noimg" data-lucide="package" class="w-6 h-6 text-zinc-600 ${img ? 'hidden' : ''}"></i>
+
+
+
+                      </div>
+
+
+
+                      <div class="flex-1 min-w-0">
+
+
+
+                        <div class="flex items-center space-x-2">
+
+
+
+                          <h4 id="card-preview-title" class="text-sm font-bold text-white truncate">
+
+
+
+                            ${escapeHtml(currentItem.name || 'Product Title')}
+
+
+
+                          </h4>
+
+
+
+                          <span id="card-preview-badge" class="${badge !== 'none' ? '' : 'hidden'} text-[9px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 uppercase">
+
+
+
+                            ${badge.replace('_', ' ')}
+
+
+
+                          </span>
+
+
+
+                        </div>
+
+
+
+                        <p id="card-preview-desc" class="text-xs text-zinc-400 line-clamp-2 mt-1 leading-relaxed font-normal">
+
+
+
+                          ${escapeHtml(currentItem.description || 'Add a description to guide buyer questions.')}
+
+
+
+                        </p>
+
+
+
+                      </div>
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                    <div class="flex items-center justify-between pt-2 border-t border-white/[0.06]">
+
+
+
+                      <span id="card-preview-price" class="text-base font-bold text-white font-mono">
+
+
+
+                        $${Number(currentItem.price || 0).toFixed(2)}
+
+
+
+                      </span>
+
+
+
+                      <button type="button" class="apple-btn-primary px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer flex items-center space-x-1 shadow-sm">
+
+
+
+                        <span>Buy Now</span>
+
+
+
+                        <span id="card-preview-btn-price" class="opacity-90 font-mono">($${Number(currentItem.price || 0).toFixed(2)})</span>
+
+
+
+                      </button>
+
+
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+              </div>
+
+
+
+
+
+
+
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          </div>
+
+
+
+        `;
+
+
+
+      } 
+
+
+
+      // -------------------------------------------------------------
+
+
+
+      // CASE 2: CATEGORY / SUBSECTION WORKBENCH VIEW
+
+
+
+      // Strict rule: Either products (leaf) OR subsections (branch)
+
+
+
+      // -------------------------------------------------------------
+
+
+
+      else {
+
+
+
+        const targetNode = currentSub || currentCat;
+
+
+
+        const subName = currentSub ? currentSub.name : currentCat.name;
+
+
+
+        const directProducts = targetNode ? (targetNode.items || []) : [];
+
+
+
+        const childSubsections = targetNode ? (targetNode.subsections || []) : [];
+
+
+
+        const totalItemsInTree = currentSub ? getAllSubsectionItems(currentSub).length : getAllCategoryItems(currentCat).length;
+
+
+
+        
+
+
+
+        const hasProducts = directProducts.length > 0;
+
+
+
+        const hasSubsections = childSubsections.length > 0;
+
+
+
+        const isEmpty = !hasProducts && !hasSubsections;
+
+
+
+
+
+
+
+        area.innerHTML = `
+
+
+
+          <div class="flex-1 flex flex-col space-y-8 animate-fadeIn pb-12">
+
+
+
+            
+
+
+
+            <!-- Workbench Header Bar -->
+
+
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+
+
+
+              <div>
+
+
+
+                
+
+
+
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">${escapeHtml(subName)}</h2>
+
+
+
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 font-normal">
+
+
+
+                  ${hasProducts 
+
+
+
+                    ? `${directProducts.length} ${directProducts.length === 1 ? 'product' : 'products'}` 
+
+
+
+                    : hasSubsections 
+
+
+
+                      ? `${childSubsections.length} ${childSubsections.length === 1 ? 'child branch' : 'child branches'} / ${totalItemsInTree} total products`
+
+
+
+                      : '0 products / 0 subsections (Empty section)'
+
+
+
+                  }
+
+
+
+                </p>
+
+
+
+              </div>
+
+
+
+
+
+
+
+              <!-- Header Action Buttons (Enforcing Leaf vs Branch rule) -->
+
+
+
+              <div class="flex items-center space-x-2.5">
+
+
+
+
+
+
+
+
+
+
+
+                ${!hasProducts ? `
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="${currentSub ? `startInlineCreateChildSubsection('${currentSub.id}')` : `startInlineCreateTopSubsection(${activeCatIdx})`}" 
+
+
+
+                    class="social-pill px-4 py-2 rounded-full text-xs font-medium text-purple-300 hover:text-white hover:border-purple-400/40 transition cursor-pointer flex items-center space-x-1.5"
+
+
+
+                    title="Add child subsection inside ${escapeHtml(subName)}"
+
+
+
+                  >
+
+
+
+                    <i data-lucide="folder-plus" class="w-3.5 h-3.5 text-purple-400"></i>
+
+
+
+                    <span>Add Subsection</span>
+
+
+
+                  </button>
+
+
+
+                ` : ''}
+
+
+
+
+
+
+
+                ${!hasSubsections ? `
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="${currentSub ? `addProductToSub('${currentSub.id}')` : `quickAddNewProduct()`}" 
+
+
+
+                    class="apple-btn-primary px-5 py-2 rounded-full text-xs font-bold cursor-pointer flex items-center space-x-1.5 shadow-md"
+
+
+
+                    title="Add product to ${escapeHtml(subName)}"
+
+
+
+                  >
+
+
+
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+
+
+
+                    <span>Add Product</span>
+
+
+
+                  </button>
+
+
+
+                ` : ''}
+
+
+
+              </div>
+
+
+
+            </div>
+
+
+
+
+
+
+
+            <!-- STATE A: HAS CHILD SUBSECTIONS (Branch Section) -->
+
+
+
+            ${hasSubsections ? `
+
+
+
+              <div class="space-y-4">
+
+
+
+                <div class="flex items-center justify-between">
+
+
+
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center space-x-1.5">
+
+
+
+                    <i data-lucide="folder-tree" class="w-3.5 h-3.5 text-purple-400"></i>
+
+
+
+                    <span>Child Subsections in ${escapeHtml(subName)} (${childSubsections.length})</span>
+
+
+
+                  </h3>
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="startInlineCreateChildSubsection('${currentSub.id}')"
+
+
+
+                    class="text-xs text-purple-400 hover:text-purple-300 flex items-center space-x-1 font-medium cursor-pointer"
+
+
+
+                  >
+
+
+
+                    <i data-lucide="plus" class="w-3 h-3"></i>
+
+
+
+                    <span>New Child Subsection</span>
+
+
+
+                  </button>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+
+
+                  ${childSubsections.map(child => {
+
+
+
+                    const childTotal = getAllSubsectionItems(child).length;
+
+
+
+                    return `
+
+
+
+                      <div 
+
+
+
+                        onclick="activeSubId='${child.id}'; activeItemId=null; renderCatalogTree(); renderLargeWorkArea();"
+
+
+
+                        class="group cursor-pointer p-4 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] hover:border-purple-400/40 transition-all duration-300 flex flex-col justify-between space-y-3 shadow-sm"
+
+
+
+                      >
+
+
+
+                        <div class="flex items-center justify-between">
+
+
+
+                          <div class="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-300 flex items-center justify-center font-bold">
+
+
+
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+
+
+
+                          </div>
+
+
+
+                          <button 
+
+
+
+                            type="button" 
+
+
+
+                            onclick="event.stopPropagation(); deleteSubsectionById('${child.id}')" 
+
+
+
+                            class="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-rose-500/20 text-zinc-500 hover:text-rose-400 transition"
+
+
+
+                            title="Delete child subsection"
+
+
+
+                          >
+
+
+
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+
+
+
+                          </button>
+
+
+
+                        </div>
+
+
+
+                        <div>
+
+
+
+                          <h4 class="text-sm font-bold text-white group-hover:text-purple-300 transition truncate">${escapeHtml(child.name)}</h4>
+
+
+
+                          <p class="text-xs text-zinc-500 font-mono mt-0.5">
+
+
+
+                            ${childTotal} ${childTotal === 1 ? 'product' : 'products'}
+
+
+
+                          </p>
+
+
+
+                        </div>
+
+
+
+                      </div>
+
+
+
+                    `;
+
+
+
+                  }).join('')}
+
+
+
+
+
+
+
+                  <!-- Add Child Subsection Quick Tile -->
+
+
+
+                  <div 
+
+
+
+                    onclick="startInlineCreateChildSubsection('${currentSub.id}')"
+
+
+
+                    class="group cursor-pointer p-4 rounded-2xl border-2 border-dashed border-white/[0.1] hover:border-purple-400/40 bg-white/[0.01] hover:bg-white/[0.03] transition-all flex flex-col items-center justify-center text-center space-y-1.5 min-h-[90px]"
+
+
+
+                  >
+
+
+
+                    <i data-lucide="folder-plus" class="w-5 h-5 text-zinc-500 group-hover:text-purple-300 transition"></i>
+
+
+
+                    <span class="text-xs font-semibold text-zinc-400 group-hover:text-white transition">+ Add Child Subsection</span>
+
+
+
+                  </div>
+
+
+
+                </div>
+
+
+
+              </div>
+
+
+
+            ` : ''}
+
+
+
+
+
+
+
+            <!-- STATE B: HAS PRODUCTS (Leaf Product Collection) -->
+
+
+
+            ${hasProducts ? `
+
+
+
+              <div class="space-y-4">
+
+
+
+                <div class="flex items-center justify-between">
+
+
+
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center space-x-1.5">
+
+
+
+                    <i data-lucide="package" class="w-3.5 h-3.5 text-indigo-400"></i>
+
+
+
+                    <span>Products in ${escapeHtml(subName)} (${directProducts.length})</span>
+
+
+
+                  </h3>
+
+
+
+                  <button 
+
+
+
+                    type="button" 
+
+
+
+                    onclick="${currentSub ? `addProductToSub('${currentSub.id}')` : `quickAddNewProduct()`}"
+
+
+
+                    class="text-xs text-indigo-400 hover:text-indigo-300 flex items-center space-x-1 font-medium cursor-pointer"
+
+
+
+                  >
+
+
+
+                    <i data-lucide="plus" class="w-3 h-3"></i>
+
+
+
+                    <span>New Product</span>
+
+
+
+                  </button>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+
+
+                  
+
+
+
+                  <!-- Add Product Quick Card -->
+
+
+
+                  <div 
+
+
+
+                    onclick="${currentSub ? `addProductToSub('${currentSub.id}')` : `quickAddNewProduct()`}"
+
+
+
+                    class="group cursor-pointer rounded-3xl p-5 border-2 border-dashed border-white/[0.1] hover:border-white/30 bg-white/[0.01] hover:bg-white/[0.03] transition-all flex flex-col items-center justify-center text-center space-y-3 min-h-[220px]"
+
+
+
+                  >
+
+
+
+                    <div class="w-12 h-12 rounded-2xl bg-white/[0.05] group-hover:bg-white/[0.1] text-zinc-400 group-hover:text-white transition flex items-center justify-center shadow-sm">
+
+
+
+                      <i data-lucide="plus" class="w-5 h-5"></i>
+
+
+
+                    </div>
+
+
+
+                    <div>
+
+
+
+                      <span class="text-sm font-bold text-zinc-200 group-hover:text-white transition block">New Product</span>
+
+
+
+                      <span class="text-xs text-zinc-500 mt-0.5 block">Add to ${escapeHtml(subName)}</span>
+
+
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+
+
+
+
+                  ${directProducts.map(item => `
+
+
+
+                    <div 
+
+
+
+                      onclick="activeItemId='${item.id}'; renderCatalogTree(); renderLargeWorkArea();"
+
+
+
+                      class="group cursor-pointer rounded-3xl p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] hover:border-purple-400/40 transition-all duration-300 flex flex-row items-stretch gap-3 shadow-sm min-h-[220px]"
+
+
+
+                    >
+
+
+
+                      <!-- Product Box / Image (Carries 2/3 of the card, tall portrait) -->
+
+
+
+                      <div class="w-2/3 rounded-2xl overflow-hidden bg-black/60 border border-white/[0.06] relative shrink-0 min-h-[190px]">
+
+
+
+                        ${item.image 
+
+
+
+                          ? `<img src="${escapeHtml(item.image)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+
+
+
+                          : `<div class="w-full h-full min-h-[190px] flex items-center justify-center text-zinc-600"><i data-lucide="package" class="w-8 h-8"></i></div>`
+
+
+
+                        }
+
+
+
+                        ${item.discountType && item.discountType !== 'none' 
+
+
+
+                          ? `<span class="absolute top-2 left-2 text-[9px] font-semibold px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-amber-300 border border-amber-400/30 uppercase">${item.discountType.replace('_', ' ')}</span>` 
+
+
+
+                          : ''
+
+
+
+                        }
+
+
+
+                      </div>
+
+
+
+
+
+
+
+                      <!-- Product Information (Carries 1/3 of the card) -->
+
+
+
+                      <div class="w-1/3 flex flex-col justify-between py-1 min-w-0 space-y-2">
+
+
+
+                        <div class="space-y-1.5 min-w-0">
+
+
+
+                          <div class="min-w-0">
+
+
+
+                            <h4 class="font-bold text-xs sm:text-sm text-white group-hover:text-indigo-300 transition truncate leading-snug" title="${escapeHtml(item.name || 'Untitled')}">
+
+
+
+                              ${escapeHtml(item.name || 'Untitled')}
+
+
+
+                            </h4>
+
+
+
+                            <div class="font-bold text-xs sm:text-sm text-indigo-300 font-mono mt-1">
+
+
+
+                              $${Number(item.price || 0).toFixed(2)}
+
+
+
+                            </div>
+
+
+
+                          </div>
+
+
+
+                          <p class="text-[11px] text-zinc-400 line-clamp-4 leading-relaxed font-normal">
+
+
+
+                            ${escapeHtml(item.description || 'No description provided yet.')}
+
+
+
+                          </p>
+
+
+
+                        </div>
+
+
+
+
+
+
+
+                        <div class="pt-2 border-t border-white/[0.06] flex flex-col space-y-1 text-[10px] sm:text-[11px] font-mono">
+
+
+
+                          <span class="text-zinc-500 truncate">${item.size || 'Standard Size'}</span>
+
+
+
+                          <span class="${item.inStock !== false ? 'text-emerald-400' : 'text-rose-400'} flex items-center space-x-1 truncate">
+
+
+
+                            <span class="inline-block w-1.5 h-1.5 rounded-full ${item.inStock !== false ? 'bg-emerald-400' : 'bg-rose-400'} shrink-0"></span>
+
+
+
+                            <span class="truncate">${item.inStock !== false ? 'In Stock' : 'Out of Stock'}</span>
+
+
+
+                          </span>
+
+
+
+                        </div>
+
+
+
+                      </div>
+
+
+
+                    </div>
+
+
+
+                  `).join('')}
+
+
+
+
+
+
+
+                </div>
+
+
+
+              </div>
+
+
+
+            ` : ''}
+
+
+
+
+
+
+
+            <!-- STATE C: FRESH EMPTY SECTION (Choose Branch vs Leaf) -->
+
+
+
+            ${isEmpty ? `
+
+
+
+              <div class="space-y-4 pt-2">
+
+
+
+                <div class="p-6 rounded-3xl bg-white/[0.02] border border-white/[0.08] space-y-2">
+
+
+
+                  <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+
+
+
+                    <i data-lucide="git-branch" class="w-4 h-4 text-purple-400"></i>
+
+
+
+                    <span>Define structure for "${escapeHtml(subName)}"</span>
+
+
+
+                  </h3>
+
+
+
+                  <p class="text-xs text-zinc-400 leading-relaxed max-w-xl">
+
+
+
+                    Products are the final leaf offspring of the tree. Choose whether you want to branch this section into child subsections first, or directly add products to turn it into a leaf collection.
+
+
+
+                  </p>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
+
+
+
+                  
+
+
+
+                  <!-- Option 1: Create Subsections First -->
+
+
+
+                  <div 
+
+
+
+                    onclick="${currentSub ? `startInlineCreateChildSubsection('${currentSub.id}')` : `startInlineCreateTopSubsection(${activeCatIdx})`}"
+
+
+
+                    class="group cursor-pointer p-6 rounded-3xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] hover:border-purple-400/50 transition-all duration-300 flex flex-col justify-between space-y-5"
+
+
+
+                  >
+
+
+
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-300 flex items-center justify-center">
+
+
+
+                      <i data-lucide="folder-plus" class="w-6 h-6"></i>
+
+
+
+                    </div>
+
+
+
+                    <div>
+
+
+
+                      <h4 class="text-base font-bold text-white group-hover:text-purple-300 transition">Create Child Subsections</h4>
+
+
+
+                      <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+
+
+
+                        Divide into smaller branches (e.g. Day Care, Night Care, Travel Sets). You can add products to those subsections later.
+
+
+
+                      </p>
+
+
+
+                    </div>
+
+
+
+                    <span class="text-xs font-semibold text-purple-400 group-hover:translate-x-1 transition-transform flex items-center space-x-1">
+
+
+
+                      <span>+ Create Subsections</span>
+
+
+
+                      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+
+
+                    </span>
+
+
+
+                  </div>
+
+
+
+
+
+
+
+                  <!-- Option 2: Add Products Directly -->
+
+
+
+                  <div 
+
+
+
+                    onclick="${currentSub ? `addProductToSub('${currentSub.id}')` : `quickAddNewProduct()`}"
+
+
+
+                    class="group cursor-pointer p-6 rounded-3xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] hover:border-indigo-400/50 transition-all duration-300 flex flex-col justify-between space-y-5"
+
+
+
+                  >
+
+
+
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 flex items-center justify-center">
+
+
+
+                      <i data-lucide="package-plus" class="w-6 h-6"></i>
+
+
+
+                    </div>
+
+
+
+                    <div>
+
+
+
+                      <h4 class="text-base font-bold text-white group-hover:text-indigo-300 transition">Add Products Directly</h4>
+
+
+
+                      <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+
+
+
+                        Make this the final product collection. Products will be added directly into this section as the last offspring.
+
+
+
+                      </p>
+
+
+
+                    </div>
+
+
+
+                    <span class="text-xs font-semibold text-indigo-400 group-hover:translate-x-1 transition-transform flex items-center space-x-1">
+
+
+
+                      <span>+ Add Products</span>
+
+
+
+                      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+
+
+                    </span>
+
+
+
+                  </div>
+
+
+
+
+
+
+
+                </div>
+
+
+
+              </div>
+
+
+
+            ` : ''}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          </div>
+
+
+
+        `;
+
+
+
+      }
+
+
+
+
+
+
+
+      lucide.createIcons();
+
+
+
+    }
+
+
+
+
+
+
+
+    function setAiPromptText(text) {
+
+
+
+      const inp = document.getElementById('ag-ai-prompt-input');
+
+
+
+      if (inp) {
+
+
+
+        inp.value = text;
+
+
+
+        inp.focus();
+
+
+
+        executeAgAiPrompt();
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function filterProductsByBadge(badge) {
+
+
+
+      if (!catalogCategories || catalogCategories.length === 0) return;
+
+
+
+
+
+
+
+      if (badge === 'all') {
+
+
+
+        activeCatIdx = 0;
+
+
+
+        activeSubId = catalogCategories[0]?.subsections?.[0]?.id || null;
+
+
+
+        activeItemId = null;
+
+
+
+        renderCatalogTree();
+
+
+
+        renderLargeWorkArea();
+
+
+
+        return;
+
+
+
+      }
+
+
+
+
+
+
+
+      let found = false;
+
+
+
+      for (let cIdx = 0; cIdx < catalogCategories.length; cIdx++) {
+
+
+
+        const cat = normalizeCategory(catalogCategories[cIdx]);
+
+
+
+        function searchSub(sub) {
+
+
+
+          for (const item of (sub.items || [])) {
+
+
+
+            if (badge === 'featured' && (item.discountType === 'featured' || item.discountType === 'best_seller')) {
+
+
+
+              activeCatIdx = cIdx;
+
+
+
+              activeSubId = sub.id;
+
+
+
+              activeItemId = item.id;
+
+
+
+              return true;
+
+
+
+            }
+
+
+
+            if (badge === 'stock' && item.inStock !== false) {
+
+
+
+              activeCatIdx = cIdx;
+
+
+
+              activeSubId = sub.id;
+
+
+
+              activeItemId = item.id;
+
+
+
+              return true;
+
+
+
+            }
+
+
+
+          }
+
+
+
+          if (sub.subsections) {
+
+
+
+            for (const child of sub.subsections) {
+
+
+
+              if (searchSub(child)) return true;
+
+
+
+            }
+
+
+
+          }
+
+
+
+          return false;
+
+
+
+        }
+
+
+
+
+
+
+
+        if (cat.subsections) {
+
+
+
+          for (const sub of cat.subsections) {
+
+
+
+            if (searchSub(sub)) {
+
+
+
+              found = true;
+
+
+
+              break;
+
+
+
+            }
+
+
+
+          }
+
+
+
+        }
+
+
+
+        if (found) break;
+
+
+
+      }
+
+
+
+
+
+
+
+      if (found) {
+
+
+
+        renderCatalogTree();
+
+
+
+        renderLargeWorkArea();
+
+
+
+      } else {
+
+
+
+        const statusText = document.getElementById('ws-status-text');
+
+
+
+        if (statusText) {
+
+
+
+          statusText.textContent = 'No matching items';
+
+
+
+          setTimeout(() => { statusText.textContent = 'Catalog Synced'; }, 2000);
+
+
+
+        }
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function updateActiveProductPreview() {
+
+
+
+      const nameInput = document.getElementById('editor-item-name');
+
+
+
+      const priceInput = document.getElementById('editor-item-price');
+
+
+
+      const descInput = document.getElementById('editor-item-desc');
+
+
+
+      const imageInput = document.getElementById('editor-item-image');
+
+
+
+
+
+
+
+      const name = nameInput ? nameInput.value.trim() : '';
+
+
+
+      const price = priceInput ? parseFloat(priceInput.value) || 0 : 0;
+
+
+
+      const desc = descInput ? descInput.value.trim() : '';
+
+
+
+      const img = imageInput ? imageInput.value.trim() : '';
+
+
+
+
+
+
+
+      // Update Large Header
+
+
+
+      const headerTitle = document.getElementById('editor-item-heading');
+
+
+
+      if (headerTitle) headerTitle.textContent = name || 'Untitled Product';
+
+
+
+
+
+
+
+      // Update Picture Display
+
+
+
+      const imgDisplay = document.getElementById('product-image-display');
+
+
+
+      const imgPlaceholder = document.getElementById('product-image-placeholder');
+
+
+
+      if (imgDisplay && imgPlaceholder) {
+
+
+
+        if (img) {
+
+
+
+          imgDisplay.src = img;
+
+
+
+          imgDisplay.classList.remove('hidden');
+
+
+
+          imgPlaceholder.classList.add('hidden');
+
+
+
+        } else {
+
+
+
+          imgDisplay.classList.add('hidden');
+
+
+
+          imgPlaceholder.classList.remove('hidden');
+
+
+
+        }
+
+
+
+      }
+
+
+
+
+
+
+
+      // Update Mini Live Card
+
+
+
+      const cardTitle = document.getElementById('card-preview-title');
+
+
+
+      const cardPrice = document.getElementById('card-preview-price');
+
+
+
+      const cardBtnPrice = document.getElementById('card-preview-btn-price');
+
+
+
+      const cardDesc = document.getElementById('card-preview-desc');
+
+
+
+      const cardImg = document.getElementById('card-preview-img');
+
+
+
+      const cardNoImg = document.getElementById('card-preview-noimg');
+
+
+
+
+
+
+
+      if (cardTitle) cardTitle.textContent = name || 'Product Title';
+
+
+
+      if (cardPrice) cardPrice.textContent = `$${price.toFixed(2)}`;
+
+
+
+      if (cardBtnPrice) cardBtnPrice.textContent = `$${price.toFixed(2)}`;
+
+
+
+      if (cardDesc) cardDesc.textContent = desc || 'Add a description to guide buyer questions.';
+
+
+
+
+
+
+
+      if (cardImg && cardNoImg) {
+
+
+
+        if (img) {
+
+
+
+          cardImg.src = img;
+
+
+
+          cardImg.classList.remove('hidden');
+
+
+
+          cardNoImg.classList.add('hidden');
+
+
+
+        } else {
+
+
+
+          cardImg.classList.add('hidden');
+
+
+
+          cardNoImg.classList.remove('hidden');
+
+
+
+        }
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function setProductBadge(badge) {
+
+
+
+      const currentItem = getActiveProduct();
+
+
+
+      if (currentItem) {
+
+
+
+        currentItem.discountType = badge;
+
+
+
+        ['none', 'best_seller', 'featured', 'new'].forEach(b => {
+
+
+
+          const btn = document.getElementById(`badge-btn-${b}`);
+
+
+
+          if (btn) btn.className = (b === badge ? 'segment-pill-active' : 'segment-pill-inactive') + ' px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition';
+
+
+
+        });
+
+
+
+        const cardBadge = document.getElementById('card-preview-badge');
+
+
+
+        if (cardBadge) {
+
+
+
+          if (badge === 'none') {
+
+
+
+            cardBadge.classList.add('hidden');
+
+
+
+          } else {
+
+
+
+            cardBadge.classList.remove('hidden');
+
+
+
+            cardBadge.textContent = badge.toUpperCase().replace('_', ' ');
+
+
+
+          }
+
+
+
+        }
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function setProductStock(inStock) {
+
+
+
+      const currentItem = getActiveProduct();
+
+
+
+      if (currentItem) {
+
+
+
+        currentItem.inStock = inStock;
+
+
+
+        const btnIn = document.getElementById('stock-btn-in');
+
+
+
+        const btnOut = document.getElementById('stock-btn-out');
+
+
+
+        if (btnIn && btnOut) {
+
+
+
+          btnIn.className = (inStock ? 'segment-pill-active' : 'segment-pill-inactive') + ' px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer';
+
+
+
+          btnOut.className = (!inStock ? 'segment-pill-active' : 'segment-pill-inactive') + ' px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer';
+
+
+
+        }
+
+
+
+        const cardStock = document.getElementById('card-preview-stock');
+
+
+
+        if (cardStock) {
+
+
+
+          cardStock.className = `text-[10px] font-mono ${inStock ? 'text-emerald-400' : 'text-rose-400'}`;
+
+
+
+          cardStock.textContent = inStock ? 'In Stock' : '✕ Out of Stock';
+
+
+
+        }
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function loadSampleImage(type) {
+
+
+
+      const imgInput = document.getElementById('editor-item-image');
+
+
+
+      if (!imgInput) return;
+
+
+
+      if (type === 'night_serum') {
+
+
+
+        imgInput.value = 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80';
+
+
+
+      } else if (type === 'glow_cream') {
+
+
+
+        imgInput.value = 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80';
+
+
+
+      }
+
+
+
+      updateActiveProductPreview();
+
+
+
+    }
+
+
+
+
+
+
+
+    function saveActiveProduct() {
+
+
+
+      const currentItem = getActiveProduct();
+
+
+
+      if (!currentItem) return;
+
+
+
+
+
+
+
+      const nameInput = document.getElementById('editor-item-name');
+
+
+
+      const priceInput = document.getElementById('editor-item-price');
+
+
+
+      const descInput = document.getElementById('editor-item-desc');
+
+
+
+      const imageInput = document.getElementById('editor-item-image');
+
+
+
+      const sizeInput = document.getElementById('editor-item-size');
+
+
+
+
+
+
+
+      if (nameInput) currentItem.name = nameInput.value.trim() || 'Untitled Product';
+
+
+
+      if (priceInput) currentItem.price = parseFloat(priceInput.value) || 0;
+
+
+
+      if (descInput) currentItem.description = descInput.value.trim();
+
+
+
+      if (imageInput) currentItem.image = imageInput.value.trim();
+
+
+
+      if (sizeInput) currentItem.size = sizeInput.value.trim();
+
+
+
+
+
+
+
+      saveAllKnowledge('catalog');
+
+
+
+      renderCatalogTree();
+
+
+
+
+
+
+
+      const wsStatus = document.getElementById('ws-save-status');
+
+
+
+      if (wsStatus) {
+
+
+
+        wsStatus.textContent = '✓ Product Saved';
+
+
+
+        wsStatus.className = 'text-xs font-mono text-emerald-400';
+
+
+
+        setTimeout(() => { wsStatus.textContent = 'Saved'; }, 2200);
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function duplicateActiveProduct() {
+
+
+
+      const currentSub = getActiveSubsection();
+
+
+
+      const currentItem = getActiveProduct();
+
+
+
+      if (!currentSub || !currentItem) return;
+
+
+
+
+
+
+
+      const clone = JSON.parse(JSON.stringify(currentItem));
+
+
+
+      clone.id = 'prod_' + Math.random().toString(36).substring(2, 9);
+
+
+
+      clone.name = clone.name + ' (Copy)';
+
+
+
+
+
+
+
+      currentSub.items.push(clone);
+
+
+
+      activeItemId = clone.id;
+
+
+
+
+
+
+
+      saveAllKnowledge('catalog');
+
+
+
+      renderCatalogTree();
+
+
+
+      renderLargeWorkArea();
+
+
+
+    }
+
+
+
+
+
+
+
+    function deleteActiveProduct() {
+
+
+
+      const currentSub = getActiveSubsection();
+
+
+
+      if (!currentSub || !activeItemId) return;
+
+
+
+
+
+
+
+      const idx = currentSub.items.findIndex(it => it.id === activeItemId);
+
+
+
+      if (idx === -1) return;
+
+
+
+
+
+
+
+      const item = currentSub.items[idx];
+
+
+
+      if (confirm(`Delete product "${item?.name}"?`)) {
+
+
+
+        currentSub.items.splice(idx, 1);
+
+
+
+        activeItemId = currentSub.items.length > 0 ? currentSub.items[0].id : null;
+
+
+
+        saveAllKnowledge('catalog');
+
+
+
+        renderCatalogTree();
+
+
+
+        renderLargeWorkArea();
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function toggleCatalogSidebar() {
+
+
+
+      const sb = document.getElementById('ag-left-sidebar');
+
+
+
+      if (sb) sb.classList.toggle('hidden');
+
+
+
+    }
+
+
+
+
+
+
+
+    function historyBack() {
+
+
+
+      const currentSub = getActiveSubsection();
+
+
+
+      if (currentSub && currentSub.items) {
+
+
+
+        const idx = currentSub.items.findIndex(it => it.id === activeItemId);
+
+
+
+        if (idx > 0) {
+
+
+
+          activeItemId = currentSub.items[idx - 1].id;
+
+
+
+          renderCatalogTree();
+
+
+
+          renderLargeWorkArea();
+
+
+
+        }
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function historyForward() {
+
+
+
+      const currentSub = getActiveSubsection();
+
+
+
+      if (currentSub && currentSub.items) {
+
+
+
+        const idx = currentSub.items.findIndex(it => it.id === activeItemId);
+
+
+
+        if (idx >= 0 && idx < currentSub.items.length - 1) {
+
+
+
+          activeItemId = currentSub.items[idx + 1].id;
+
+
+
+          renderCatalogTree();
+
+
+
+          renderLargeWorkArea();
+
+
+
+        }
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function focusSearchPrompt() {
+
+
+
+      const inp = document.getElementById('ag-ai-prompt-input');
+
+
+
+      if (inp) {
+
+
+
+        inp.focus();
+
+
+
+        inp.placeholder = 'Search catalog or ask APA to optimize...';
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function showCatalogActionsMenu() {
+
+
+
+      const opt = prompt("Catalog Studio Quick Actions:\n1. Add Category\n2. Add Product\n3. Export JSON\n\nEnter number (1-3):");
+
+
+
+      if (opt === '1') startInlineCreateCategory();
+
+
+
+      else if (opt === '2') quickAddNewProduct();
+
+
+
+      else if (opt === '3') alert(JSON.stringify(catalogCategories, null, 2));
+
+
+
+    }
+
+
+
+
+
+
+
+    function executeAgAiPrompt() {
+
+
+
+      const inp = document.getElementById('ag-ai-prompt-input');
+
+
+
+      if (!inp) return;
+
+
+
+      const val = inp.value.trim();
+
+
+
+      if (!val) return;
+
+
+
+
+
+
+
+      const statusText = document.getElementById('ws-status-text');
+
+
+
+      if (statusText) statusText.textContent = 'Gemini 3.8 Processing...';
+
+
+
+
+
+
+
+      const currentItem = getActiveProduct();
+
+
+
+      const currentSub = getActiveSubsection();
+
+
+
+
+
+
+
+      setTimeout(() => {
+
+
+
+        const lower = val.toLowerCase();
+
+
+
+        if (currentItem) {
+
+
+
+          if (lower.includes('price') || lower.includes('cost')) {
+
+
+
+            currentItem.price = Math.round((currentItem.price || 48) * 1.12);
+
+
+
+            currentItem.discountType = 'featured';
+
+
+
+          } else if (lower.includes('best seller') || lower.includes('badge')) {
+
+
+
+            currentItem.discountType = 'best_seller';
+
+
+
+          } else if (lower.includes('stock')) {
+
+
+
+            currentItem.inStock = true;
+
+
+
+          } else {
+
+
+
+            currentItem.description = `${currentItem.description ? currentItem.description + ' ' : ''}Clinically infused with bioactive botanical extracts for maximum rejuvenation, barrier longevity, and radiant finish.`;
+
+
+
+          }
+
+
+
+          saveAllKnowledge('catalog');
+
+
+
+          renderLargeWorkArea();
+
+
+
+        } else if (currentSub && (!currentSub.subsections || currentSub.subsections.length === 0)) {
+
+
+
+          const newProd = {
+
+
+
+            id: 'prod_' + Date.now(),
+
+
+
+            name: val.length < 25 ? val : 'Bio-Active Radiance Elixir',
+
+
+
+            price: 54.00,
+
+
+
+            discountType: 'new',
+
+
+
+            image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80',
+
+
+
+            description: 'Intense cellular hydration formulated with botanical peptides and squalane.',
+
+
+
+            size: '50ml',
+
+
+
+            inStock: true
+
+
+
+          };
+
+
+
+          currentSub.items.push(newProd);
+
+
+
+          activeItemId = newProd.id;
+
+
+
+          saveAllKnowledge('catalog');
+
+
+
+          renderCatalogTree();
+
+
+
+          renderLargeWorkArea();
+
+
+
+        }
+
+
+
+
+
+
+
+        if (statusText) {
+
+
+
+          statusText.textContent = 'APA Optimized ✓';
+
+
+
+          setTimeout(() => { statusText.textContent = 'Catalog Synced'; }, 2200);
+
+
+
+        }
+
+
+
+        inp.value = '';
+
+
+
+      }, 350);
+
+
+
+    }
+
+
+
+    function initSampleCatalogData(forceWorkspace = false) {
+
+
+
+      if (!catalogCategories || catalogCategories.length === 0) {
+
+
+
+        catalogCategories = [
+
+
+
+          {
+
+
+
+            name: "Skincare",
+
+
+
+            subsections: [
+
+
+
+              {
+
+
+
+                id: "sub_serums",
+
+
+
+                name: "Nocturnal Serums & Elixirs",
+
+
+
+                items: [
+
+
+
+                  {
+
+
+
+                    id: "p1",
+
+
+
+                    name: "Botanical Night Elixir",
+
+
+
+                    price: 52.00,
+
+
+
+                    discountType: "best_seller",
+
+
+
+                    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80",
+
+
+
+                    description: "Concentrated bioactive peptides with organic rosehip and squalane for intense barrier renewal.",
+
+
+
+                    size: "30ml",
+
+
+
+                    inStock: true,
+
+
+
+                    timeAgo: "now"
+
+
+
+                  }
+
+
+
+                ],
+
+
+
+                subsections: [
+
+
+
+                  {
+
+
+
+                    id: "sub_peptides",
+
+
+
+                    name: "Targeted Peptides",
+
+
+
+                    items: [
+
+
+
+                      {
+
+
+
+                        id: "p2",
+
+
+
+                        name: "Radiant Peptide Droplets",
+
+
+
+                        price: 44.00,
+
+
+
+                        discountType: "featured",
+
+
+
+                        image: "https://images.unsplash.com/photo-1608248597359-597525f0e34c?w=800&q=80",
+
+
+
+                        description: "Lightweight daytime brightening formula enriched with Vitamin C and Japanese white tea.",
+
+
+
+                        size: "50ml",
+
+
+
+                        inStock: true,
+
+
+
+                        timeAgo: "2m"
+
+
+
+                      }
+
+
+
+                    ],
+
+
+
+                    subsections: []
+
+
+
+                  }
+
+
+
+                ]
+
+
+
+              },
+
+
+
+              {
+
+
+
+                name: "Daily Creams & Moisture",
+
+
+
+                subsections: [],
+
+
+
+                items: [
+
+
+
+                  {
+
+
+
+                    id: "p3",
+
+
+
+                    name: "Velvet Hydra Cloud Cream",
+
+
+
+                    price: 46.00,
+
+
+
+                    discountType: "new",
+
+
+
+                    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80",
+
+
+
+                    description: "Whipped barrier cream with multi-molecular hyaluronic acid and ceramides.",
+
+
+
+                    size: "60ml",
+
+
+
+                    inStock: true,
+
+
+
+                    timeAgo: "6d"
+
+
+
+                  }
+
+
+
+                ]
+
+
+
+              }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            name: "Aromatherapy & Body",
+
+
+
+            subsections: [
+
+
+
+              {
+
+
+
+                name: "Artisanal Body Oils",
+
+
+
+                subsections: [],
+
+
+
+                items: [
+
+
+
+                  {
+
+
+
+                    id: "p4",
+
+
+
+                    name: "Amber Sandalwood Body Glaze",
+
+
+
+                    price: 38.00,
+
+
+
+                    discountType: "best_seller",
+
+
+
+                    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=80",
+
+
+
+                    description: "Cold-pressed golden jojoba oil infused with warm sandalwood and vanilla amber.",
+
+
+
+                    size: "100ml",
+
+
+
+                    inStock: true,
+
+
+
+                    timeAgo: "1mo"
+
+
+
+                  }
+
+
+
+                ]
+
+
+
+              }
+
+
+
+            ]
+
+
+
+          },
+
+
+
+          {
+
+
+
+            name: "Fragrances & Mists",
+
+
+
+            subsections: [
+
+
+
+              {
+
+
+
+                name: "Eau De Parfum & Elixirs",
+
+
+
+                subsections: [],
+
+
+
+                items: [
+
+
+
+                  {
+
+
+
+                    id: "p5",
+
+
+
+                    name: "Rose Damascena Eau De Parfum",
+
+
+
+                    price: 78.00,
+
+
+
+                    discountType: "featured",
+
+
+
+                    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=800&q=80",
+
+
+
+                    description: "Sensual Turkish rose blended with organic pink peppercorn and Moroccan amber.",
+
+
+
+                    size: "50ml",
+
+
+
+                    inStock: true,
+
+
+
+                    timeAgo: "3w"
+
+
+
+                  }
+
+
+
+                ]
+
+
+
+              }
+
+
+
+            ]
+
+
+
+          }
+
+
+
+        ];
+
+
+
+        saveAllKnowledge('catalog');
+
+
+
+      }
+
+
+
+      renderCatalog();
+
+
+
+      if (forceWorkspace) {
+
+
+
+        openCatalogWorkspace(0, 0, 0);
+
+
+
+      }
+
+
+
+    }
+
+
+
+
+
+
+
+    function loadSampleBoutiqueCatalog() {
+
+
+
+      catalogCategories = [];
+
+
+
+      initSampleCatalogData(true);
+
+
+
+    }
+
+
+
+
+
+
 
     // FAQs Rendering & Manipulation
+
+
+
     function renderFaqs() {
+
+
+
       const list = document.getElementById('faqs-list');
+
+
+
       const empty = document.getElementById('empty-faqs');
+
+
+
       list.innerHTML = '';
 
+
+
+
+
+
+
       if (customFaqs.length === 0) {
+
+
+
         empty.classList.remove('hidden');
-        list.appendChild(empty);
+
+
+
         return;
+
+
+
       }
+
+
+
       empty.classList.add('hidden');
 
+
+
+
+
+
+
       customFaqs.forEach((faq, idx) => {
+
+
+
         const item = document.createElement('div');
-        item.className = 'p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-1.5 flex items-start justify-between';
+
+
+
+        item.className = 'py-3.5 flex items-start justify-between gap-4';
+
+
+
         item.innerHTML = `
-          <div>
-            <h4 class="text-xs font-bold text-white">${escapeHtml(faq.title)}</h4>
-            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">${escapeHtml(faq.content)}</p>
+
+
+
+          <div class="space-y-1">
+
+
+
+            <h4 class="text-sm font-bold text-white">${escapeHtml(faq.title)}</h4>
+
+
+
+            <p class="text-xs text-zinc-400 leading-relaxed font-normal">${escapeHtml(faq.content)}</p>
+
+
+
           </div>
-          <button onclick="deleteFaq(${idx})" class="text-zinc-500 hover:text-rose-400 p-1 ml-4 shrink-0">
+
+
+
+          <button onclick="deleteFaq(${idx})" class="text-zinc-500 hover:text-rose-400 p-1 cursor-pointer shrink-0">
+
+
+
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+
+
+
           </button>
+
+
+
         `;
+
+
+
         list.appendChild(item);
+
+
+
       });
+
+
+
       lucide.createIcons();
+
+
+
     }
 
-    function openFaqModal() {
-      document.getElementById('faq-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
 
-    function closeFaqModal() {
-      document.getElementById('faq-modal').classList.add('hidden');
+
+
+
+
+
+    function openFaqForm() {
+
+
+
       document.getElementById('faq-title').value = '';
+
+
+
       document.getElementById('faq-content').value = '';
+
+
+
+      document.getElementById('faq-list-view').classList.add('hidden');
+
+
+
+      const formView = document.getElementById('faq-form-view');
+
+
+
+      formView.classList.remove('hidden');
+
+
+
+      formView.classList.remove('form-pop-in');
+
+
+
+      void formView.offsetWidth;
+
+
+
+      formView.classList.add('form-pop-in');
+
+
+
+      lucide.createIcons();
+
+
+
+      document.getElementById('faq-title').focus();
+
+
+
     }
 
-    async function submitFaqForm() {
-      const title = document.getElementById('faq-title').value;
-      const content = document.getElementById('faq-content').value;
-      customFaqs.push({ title, content, category: 'faq', ai_id: aiId });
-      closeFaqModal();
-      renderFaqs();
+
+
+
+
+
+
+    function closeFaqForm() {
+
+
+
+      const formView = document.getElementById('faq-form-view');
+
+
+
+      const listView = document.getElementById('faq-list-view');
+
+
+
+      if (formView) formView.classList.add('hidden');
+
+
+
+      if (listView) listView.classList.remove('hidden');
+
+
+
+      lucide.createIcons();
+
+
+
     }
+
+
+
+
+
+
+
+    function openFaqModal() { openFaqForm(); }
+
+
+
+    function closeFaqModal() { closeFaqForm(); }
+
+
+
+
+
+
+
+    function submitFaqForm() {
+
+
+
+      const title = document.getElementById('faq-title').value.trim();
+
+
+
+      const content = document.getElementById('faq-content').value.trim();
+
+
+
+      if (!title || !content) return;
+
+
+
+
+
+
+
+      customFaqs.push({ title, content, category: 'faq', ai_id: aiId });
+
+
+
+      closeFaqForm();
+
+
+
+      renderFaqs();
+
+
+
+      saveAllKnowledge('faqs');
+
+
+
+    }
+
+
+
+
+
+
 
     function deleteFaq(idx) {
+
+
+
       customFaqs.splice(idx, 1);
+
+
+
       renderFaqs();
+
+
+
     }
 
-    // Save All Knowledge to Supabase
-    async function saveAllKnowledge() {
-      const saveBtn = document.getElementById('save-btn');
-      const statusText = document.getElementById('save-status');
-      saveBtn.disabled = true;
-      statusText.textContent = 'Saving changes...';
-      statusText.classList.remove('hidden');
+
+
+
+
+
+
+    // Save All Knowledge
+
+
+
+    async function saveAllKnowledge(source) {
+
+
+
+      const statusEl = document.getElementById(`save-status-${source}`);
+
+
+
+      if (statusEl) {
+
+
+
+        statusEl.textContent = 'Saving...';
+
+
+
+        statusEl.className = 'text-xs font-mono text-zinc-400';
+
+
+
+      }
+
+
+
+
+
+
 
       try {
+
+
+
         const companyInfo = [];
+
+
+
         const about = document.getElementById('info-about').value.trim();
+
+
+
         if (about) companyInfo.push({ title: 'About Us', content: about });
 
+
+
+
+
+
+
         const hours = document.getElementById('info-hours').value.trim();
+
+
+
         if (hours) companyInfo.push({ title: 'Opening Hours', content: hours });
 
+
+
+
+
+
+
         const contact = document.getElementById('info-contact').value.trim();
+
+
+
         if (contact) companyInfo.push({ title: 'Contact & Socials', content: contact });
 
+
+
+
+
+
+
         const policy = document.getElementById('info-policy').value.trim();
+
+
+
         if (policy) companyInfo.push({ title: 'Refund Policy', content: policy });
+
+
+
+
+
+
 
         const currency = document.getElementById('info-currency').value;
 
+
+
+
+
+
+
         const profilePayload = {
+
+
+
           company_info: companyInfo,
+
+
+
           goods_services: catalogCategories,
+
+
+
           currency: currency
+
+
+
         };
 
-        // 1. Delete existing profile source for this AI
-        await window.supabaseClient
-          .from('business_sources')
-          .delete()
-          .eq('ai_id', aiId)
-          .eq('category', 'business_profile');
 
-        // 2. Insert new profile source
-        await window.supabaseClient
-          .from('business_sources')
-          .insert({
-            ai_id: aiId,
-            title: 'Business Profile & Catalog',
-            category: 'business_profile',
-            content: JSON.stringify(profilePayload)
-          });
 
-        statusText.textContent = '✓ Saved successfully!';
-        statusText.classList.add('text-emerald-400');
-        setTimeout(() => {
-          statusText.textContent = 'All changes saved';
-          statusText.classList.remove('text-emerald-400');
-        }, 3000);
+
+
+
+
+        // Cache in localStorage
+
+
+
+        if (aiId) {
+
+
+
+          localStorage.setItem('bult_knowledge_' + aiId, JSON.stringify({
+
+
+
+            profile: profilePayload,
+
+
+
+            faqs: customFaqs
+
+
+
+          }));
+
+
+
+        }
+
+
+
+
+
+
+
+        // Save to Supabase if connected
+
+
+
+        if (window.supabaseClient && aiId) {
+
+
+
+          await window.supabaseClient
+
+
+
+            .from('business_sources')
+
+
+
+            .delete()
+
+
+
+            .eq('ai_id', aiId)
+
+
+
+            .eq('category', 'business_profile');
+
+
+
+
+
+
+
+          await window.supabaseClient
+
+
+
+            .from('business_sources')
+
+
+
+            .insert({
+
+
+
+              ai_id: aiId,
+
+
+
+              title: 'Business Profile & Catalog',
+
+
+
+              category: 'business_profile',
+
+
+
+              content: JSON.stringify(profilePayload)
+
+
+
+            });
+
+
+
+        }
+
+
+
+
+
+
+
+        if (statusEl) {
+
+
+
+          statusEl.textContent = '✓ Saved successfully!';
+
+
+
+          statusEl.className = 'text-xs font-mono text-emerald-400';
+
+
+
+          setTimeout(() => {
+
+
+
+            statusEl.textContent = '';
+
+
+
+          }, 2500);
+
+
+
+        }
+
+
+
       } catch (err) {
-        alert('Failed to save: ' + err.message);
-        statusText.textContent = 'Save failed';
-        statusText.classList.add('text-rose-400');
-      } finally {
-        saveBtn.disabled = false;
+
+
+
+        console.warn('Save notice:', err);
+
+
+
+        if (statusEl) {
+
+
+
+          statusEl.textContent = '✓ Saved locally';
+
+
+
+          statusEl.className = 'text-xs font-mono text-emerald-400';
+
+
+
+        }
+
+
+
       }
+
+
+
     }
+
+
+
+
+
+
 
     function escapeHtml(str) {
+
+
+
       if (!str) return '';
+
+
+
       const div = document.createElement('div');
+
+
+
       div.innerText = str;
+
+
+
       return div.innerHTML;
+
+
+
     }
+
+
+
+
+
+
+
+    // ESC Key Support
+
+
+
+    document.addEventListener('keydown', (e) => {
+
+
+
+      if (e.key === 'Escape') {
+
+
+
+        const wsView = document.getElementById('catalog-workspace-view');
+
+
+
+        if (wsView && !wsView.classList.contains('hidden')) {
+
+
+
+          exitCatalogWorkspace();
+
+
+
+          return;
+
+
+
+        }
+
+
+
+        const faqForm = document.getElementById('faq-form-view');
+
+
+
+        if (faqForm && !faqForm.classList.contains('hidden')) {
+
+
+
+          closeFaqForm();
+
+
+
+          return;
+
+
+
+        }
+
+
+
+        if (activeSection !== null) {
+
+
+
+          deactivateSection();
+
+
+
+        }
+
+
+
+      }
+
+
+
+    });
+
+
+
+
+
+
+
+    loadAiKnowledge();
+
+
+
   </script>
+
+
+
 </body>
+
+
+
 </html>
+
+
+
