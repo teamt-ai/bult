@@ -145,55 +145,55 @@
       </div>
     </div>
 
-    <!-- Outer Container -->
-    <div class="w-full bg-zinc-950 rounded-3xl border border-zinc-800 shadow-2xl p-6 lg:p-8 flex flex-col gap-6 box-border overflow-hidden">
+    <!-- Layered Overlay Container: 3 Small Boxes in front (left), Big Box behind (right) -->
+    <div class="relative w-full flex flex-col lg:block gap-6">
       
-      <!-- TOP: The 3 Small Boxes side-by-side on top of the big box -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full">
+      <!-- FOREGROUND OVERLAY: 3 Small Boxes stacked on the left, in front of the big box -->
+      <div class="relative z-20 lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2 w-full lg:w-[350px] flex flex-col gap-4">
         <!-- Box 1: About Us -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-sm hover:border-zinc-700/60 transition flex flex-col justify-between">
-          <div class="flex items-center space-x-2 text-indigo-400 mb-2">
+        <div class="p-5 rounded-2xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-indigo-500/50 transition">
+          <div class="flex items-center space-x-2 text-indigo-400 mb-1.5">
             <i data-lucide="store" class="w-4 h-4"></i>
             <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">About Us</span>
           </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Bult Brew Cafe</h3>
-          <p class="text-sm font-medium mt-1 text-zinc-300 leading-relaxed">
+          <h3 class="text-base font-bold text-white">Bult Brew Cafe</h3>
+          <p class="text-xs sm:text-sm font-medium mt-1 text-zinc-300 leading-relaxed">
             A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.
           </p>
         </div>
 
         <!-- Box 2: Opening Hours -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-sm hover:border-zinc-700/60 transition flex flex-col justify-between">
-          <div class="flex items-center space-x-2 text-emerald-400 mb-2">
+        <div class="p-5 rounded-2xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-emerald-500/50 transition">
+          <div class="flex items-center space-x-2 text-emerald-400 mb-1.5">
             <i data-lucide="clock" class="w-4 h-4"></i>
             <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Opening Hours</span>
           </div>
           <div class="space-y-1">
-            <p class="text-sm font-medium text-zinc-300">
+            <p class="text-xs sm:text-sm font-medium text-zinc-300">
               Monday – Friday: <span class="text-white font-semibold">7 AM – 6 PM</span>
             </p>
-            <p class="text-sm font-medium text-zinc-300">
+            <p class="text-xs sm:text-sm font-medium text-zinc-300">
               Saturday – Sunday: <span class="text-white font-semibold">8 AM – 4 PM</span>
             </p>
           </div>
         </div>
 
         <!-- Box 3: Menu Specialties -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-sm hover:border-zinc-700/60 transition flex flex-col justify-between">
-          <div class="flex items-center space-x-2 text-purple-400 mb-2">
+        <div class="p-5 rounded-2xl bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-purple-500/50 transition">
+          <div class="flex items-center space-x-2 text-purple-400 mb-1.5">
             <i data-lucide="coffee" class="w-4 h-4"></i>
             <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Menu Specialties</span>
           </div>
-          <p class="text-sm font-medium text-zinc-300 leading-relaxed">
+          <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
             <span class="text-white font-semibold">Signature Lavender Latte</span> ($5.50), <span class="text-white font-semibold">Pistachio Croissant</span> ($4.70), and <span class="text-white font-semibold">Cold Brew Float</span> ($6.00).
           </p>
         </div>
       </div>
 
-      <!-- BOTTOM: The Big Box (Interactive Chatbox) underneath the 3 small boxes -->
-      <div class="flex flex-col h-[460px] bg-zinc-900/60 rounded-2xl border border-zinc-800 overflow-hidden shadow-inner w-full min-w-0 box-border">
+      <!-- BACKGROUND: The Big Box (Interactive Chatbox) sitting behind the 3 small boxes -->
+      <div class="relative z-10 w-full lg:w-[78%] lg:ml-auto flex flex-col h-[540px] bg-zinc-950 rounded-3xl border border-zinc-800 overflow-hidden shadow-2xl box-border">
         <!-- Header -->
-        <div class="px-5 py-4 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between shrink-0">
+        <div class="px-5 py-4 lg:pl-[140px] bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between shrink-0">
           <div class="flex items-center space-x-2.5">
             <div class="h-3 w-3 rounded-full bg-emerald-500 animate-pulse"></div>
             <span class="text-sm font-bold text-white tracking-wide">Bult Brew Cafe Bot</span>
@@ -202,7 +202,7 @@
         </div>
 
         <!-- Messages Area -->
-        <div id="sandbox-messages" class="flex-1 p-5 overflow-y-auto space-y-3 min-w-0">
+        <div id="sandbox-messages" class="flex-1 p-5 lg:pl-[140px] overflow-y-auto space-y-3 min-w-0">
           <div class="flex justify-start">
             <div class="max-w-[85%] rounded-2xl p-3.5 text-sm leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none break-words shadow-sm">
               Welcome to Bult Brew Cafe! Ask me anything about our menu, hours, or services.
@@ -211,7 +211,7 @@
         </div>
 
         <!-- Preset prompts -->
-        <div class="p-3 border-t border-zinc-800 bg-zinc-900/90 flex flex-wrap gap-2 w-full min-w-0 shrink-0">
+        <div class="p-3 lg:pl-[140px] border-t border-zinc-800 bg-zinc-900/90 flex flex-wrap gap-2 w-full min-w-0 shrink-0">
           <button onclick="sendSandboxMessage('What is your signature coffee?')" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 transition font-medium text-zinc-300">
             What is your signature coffee?
           </button>
@@ -224,7 +224,7 @@
         </div>
 
         <!-- Input field -->
-        <form id="sandbox-form" onsubmit="event.preventDefault(); handleSandboxSubmit();" class="p-3.5 bg-zinc-900 border-t border-zinc-800 flex space-x-2 w-full min-w-0 shrink-0 box-border">
+        <form id="sandbox-form" onsubmit="event.preventDefault(); handleSandboxSubmit();" class="p-3.5 lg:pl-[140px] bg-zinc-900 border-t border-zinc-800 flex space-x-2 w-full min-w-0 shrink-0 box-border">
           <input
             id="sandbox-input"
             type="text"
