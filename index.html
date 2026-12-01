@@ -65,6 +65,17 @@
     .card-gradient {
       background: linear-gradient(180deg, rgba(24, 24, 27, 0.8) 0%, rgba(18, 18, 20, 0.95) 100%);
     }
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .knowledge-card {
+      transition: opacity 0.18s ease-out, transform 0.18s ease-out, border-color 0.2s ease;
+      will-change: opacity, transform;
+    }
   </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen grid-bg font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden w-full max-w-full">
@@ -148,52 +159,172 @@
     <!-- Layered Overlay Container: 3 Small Boxes in front (left), Big Box behind touching right screen edge -->
     <div class="relative w-full px-4 sm:px-6 lg:px-0 flex flex-col lg:block gap-6 box-border">
       
-      <!-- FOREGROUND OVERLAY: 3 Small Boxes stacked on the left, in front of the big box -->
-      <div class="relative z-20 lg:absolute lg:left-[max(2rem,calc((100%-72rem)/2+2rem))] lg:top-1/2 lg:-translate-y-1/2 w-full lg:w-[350px] flex flex-col gap-4">
-        <!-- Box 1: About Us -->
-        <div class="p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-indigo-500/50 transition">
-          <div class="flex items-center space-x-2 text-indigo-400 mb-1.5">
-            <i data-lucide="store" class="w-4 h-4"></i>
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">About Us</span>
+      <!-- FOREGROUND OVERLAY: Scrollable 3-Box Viewport on the left, in front of the big box -->
+      <div class="relative z-20 lg:absolute lg:left-[max(2rem,calc((100%-72rem)/2+2rem))] lg:top-1/2 lg:-translate-y-1/2 w-full lg:w-[376px] flex items-center gap-3">
+        <!-- Vertical Scroll Rail & Controls -->
+        <div class="hidden sm:flex flex-col items-center justify-between h-[436px] py-2 select-none shrink-0">
+          <button type="button" onclick="stepKnowledgeFeed(-1)" aria-label="Scroll knowledge up" class="p-1.5 bg-zinc-900/90 border border-zinc-700/80 text-zinc-400 hover:text-white hover:border-indigo-500/60 transition">
+            <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+          </button>
+          <div id="knowledge-dots" class="flex flex-col items-center gap-1.5 my-auto">
+            <!-- Populated by JS -->
           </div>
-          <h3 class="text-base font-bold text-white">Bult Brew Cafe</h3>
-          <p class="text-xs sm:text-sm font-medium mt-1 text-zinc-300 leading-relaxed">
-            A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.
-          </p>
+          <button type="button" onclick="stepKnowledgeFeed(1)" aria-label="Scroll knowledge down" class="p-1.5 bg-zinc-900/90 border border-zinc-700/80 text-zinc-400 hover:text-white hover:border-indigo-500/60 transition">
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
 
-        <!-- Box 2: Opening Hours -->
-        <div class="p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-emerald-500/50 transition">
-          <div class="flex items-center space-x-2 text-emerald-400 mb-1.5">
-            <i data-lucide="clock" class="w-4 h-4"></i>
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Opening Hours</span>
-          </div>
-          <div class="space-y-1">
-            <p class="text-xs sm:text-sm font-medium text-zinc-300">
-              Monday – Friday: <span class="text-white font-semibold">7 AM – 6 PM</span>
-            </p>
-            <p class="text-xs sm:text-sm font-medium text-zinc-300">
-              Saturday – Sunday: <span class="text-white font-semibold">8 AM – 4 PM</span>
-            </p>
-          </div>
-        </div>
+        <!-- 3-Card Clipped Scroll Viewport (always shows 3 boxes) -->
+        <div class="relative flex-1 min-w-0">
+          <div id="knowledge-feed" class="h-[436px] overflow-y-auto snap-y snap-mandatory no-scrollbar flex flex-col gap-[14px] scroll-smooth">
+            <!-- 1. About Us -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-indigo-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-indigo-400">
+                  <i data-lucide="store" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">About Us</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">01 / 09</span>
+              </div>
+              <h3 class="text-base font-bold text-white">Bult Brew Cafe</h3>
+              <p class="text-xs sm:text-sm font-medium mt-1 text-zinc-300 leading-relaxed line-clamp-2">
+                A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.
+              </p>
+            </div>
 
-        <!-- Box 3: Menu Specialties -->
-        <div class="p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-purple-500/50 transition">
-          <div class="flex items-center space-x-2 text-purple-400 mb-1.5">
-            <i data-lucide="coffee" class="w-4 h-4"></i>
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Menu Specialties</span>
+            <!-- 2. Opening Hours -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-emerald-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-emerald-400">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Opening Hours</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">02 / 09</span>
+              </div>
+              <div class="space-y-1">
+                <p class="text-xs sm:text-sm font-medium text-zinc-300">
+                  Monday – Friday: <span class="text-white font-semibold">7 AM – 6 PM</span>
+                </p>
+                <p class="text-xs sm:text-sm font-medium text-zinc-300">
+                  Saturday – Sunday: <span class="text-white font-semibold">8 AM – 4 PM</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- 3. Menu Specialties -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-purple-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-purple-400">
+                  <i data-lucide="coffee" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Menu Specialties</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">03 / 09</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
+                <span class="text-white font-semibold">Signature Lavender Latte</span> ($5.50), <span class="text-white font-semibold">Pistachio Croissant</span> ($4.70), and <span class="text-white font-semibold">Cold Brew Float</span> ($6.00).
+              </p>
+            </div>
+
+            <!-- 4. Dietary & Allergens -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-lime-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-lime-400">
+                  <i data-lucide="leaf" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Dietary & Allergens</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">04 / 09</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
+                Oat, almond &amp; soy milk available at <span class="text-white font-semibold">no extra charge</span>. Gluten-free &amp; vegan pastries baked fresh daily.
+              </p>
+            </div>
+
+            <!-- 5. Order & Pickup -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-sky-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-sky-400">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Order & Pickup</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">05 / 09</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
+                Order ahead for <span class="text-white font-semibold">10-minute express pickup</span> or local delivery within a 5-mile radius.
+              </p>
+            </div>
+
+            <!-- 6. Refund Guarantee -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-amber-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-amber-400">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Satisfaction Guarantee</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">06 / 09</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
+                Not happy with your drink? We remake it <span class="text-white font-semibold">immediately on the spot</span> or issue a full 24-hour refund.
+              </p>
+            </div>
+
+            <!-- 7. Catering & Events -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-pink-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-pink-400">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Catering & Events</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">07 / 09</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
+                Mobile espresso bars &amp; pastry boxes for <span class="text-white font-semibold">15–150 guests</span> with 48-hour advance notice.
+              </p>
+            </div>
+
+            <!-- 8. Loyalty Rewards -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-yellow-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-yellow-400">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Loyalty Rewards</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">08 / 09</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
+                Earn <span class="text-white font-semibold">10 beans per $1</span> spent. Redeem 100 beans for any complimentary handcrafted beverage.
+              </p>
+            </div>
+
+            <!-- 9. Location & Wi-Fi -->
+            <div class="knowledge-card h-[136px] shrink-0 snap-start p-5 rounded-none bg-zinc-900/95 backdrop-blur-xl border border-zinc-700/80 shadow-2xl shadow-black/80 hover:border-cyan-500/50 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center space-x-2 text-cyan-400">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Location & Wi-Fi</span>
+                </div>
+                <span class="text-[10px] font-mono text-zinc-500">09 / 09</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
+                <span class="text-white font-semibold">420 Artisan Way, Suite B</span>. Gigabit Wi-Fi &amp; power outlets available at every table.
+              </p>
+            </div>
           </div>
-          <p class="text-xs sm:text-sm font-medium text-zinc-300 leading-relaxed">
-            <span class="text-white font-semibold">Signature Lavender Latte</span> ($5.50), <span class="text-white font-semibold">Pistachio Croissant</span> ($4.70), and <span class="text-white font-semibold">Cold Brew Float</span> ($6.00).
-          </p>
+
+          <!-- Subtle bottom scroll cue -->
+          <div class="mt-2.5 flex items-center justify-between px-1 text-[11px] font-medium text-zinc-500">
+            <span class="flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 bg-indigo-500 animate-pulse"></span>
+              Scroll cards to feed AI context
+            </span>
+            <span id="knowledge-range-label" class="font-mono text-zinc-400">Showing 1–3 of 9</span>
+          </div>
         </div>
       </div>
 
       <!-- BACKGROUND: The Big Box (Interactive Chatbox) sitting behind and touching the right edge of the screen -->
-      <div class="relative z-10 w-full lg:w-auto lg:ml-[calc(max(2rem,calc((100%-72rem)/2+2rem))+230px)] flex flex-col h-[540px] bg-zinc-950 rounded-none border border-zinc-800 lg:border-r-0 overflow-hidden shadow-2xl box-border">
+      <div class="relative z-10 w-full lg:w-auto lg:ml-[calc(max(2rem,calc((100%-72rem)/2+2rem))+250px)] flex flex-col h-[540px] bg-zinc-950 rounded-none border border-zinc-800 lg:border-r-0 overflow-hidden shadow-2xl box-border">
         <!-- Header -->
-        <div class="px-5 py-4 lg:pl-[145px] lg:pr-8 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between shrink-0">
+        <div class="px-5 py-4 lg:pl-[155px] lg:pr-8 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between shrink-0">
           <div class="flex items-center space-x-2.5">
             <div class="h-3 w-3 rounded-full bg-emerald-500 animate-pulse"></div>
             <span class="text-sm font-bold text-white tracking-wide">Bult Brew Cafe Bot</span>
@@ -202,7 +333,7 @@
         </div>
 
         <!-- Messages Area -->
-        <div id="sandbox-messages" class="flex-1 p-5 lg:pl-[145px] lg:pr-8 overflow-y-auto space-y-3 min-w-0">
+        <div id="sandbox-messages" class="flex-1 p-5 lg:pl-[155px] lg:pr-8 overflow-y-auto space-y-3 min-w-0">
           <div class="flex justify-start">
             <div class="max-w-[85%] rounded-2xl p-3.5 text-sm leading-relaxed bg-zinc-800 text-zinc-200 border border-zinc-700/60 rounded-tl-none break-words shadow-sm">
               Welcome to Bult Brew Cafe! Ask me anything about our menu, hours, or services.
@@ -211,7 +342,7 @@
         </div>
 
         <!-- Preset prompts -->
-        <div class="p-3 lg:pl-[145px] lg:pr-8 border-t border-zinc-800 bg-zinc-900/90 flex flex-wrap gap-2 w-full min-w-0 shrink-0">
+        <div class="p-3 lg:pl-[155px] lg:pr-8 border-t border-zinc-800 bg-zinc-900/90 flex flex-wrap gap-2 w-full min-w-0 shrink-0">
           <button onclick="sendSandboxMessage('What is your signature coffee?')" class="text-xs px-3 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 transition font-medium text-zinc-300">
             What is your signature coffee?
           </button>
@@ -224,7 +355,7 @@
         </div>
 
         <!-- Input field -->
-        <form id="sandbox-form" onsubmit="event.preventDefault(); handleSandboxSubmit();" class="p-3.5 lg:pl-[145px] lg:pr-8 bg-zinc-900 border-t border-zinc-800 flex space-x-2 w-full min-w-0 shrink-0 box-border">
+        <form id="sandbox-form" onsubmit="event.preventDefault(); handleSandboxSubmit();" class="p-3.5 lg:pl-[155px] lg:pr-8 bg-zinc-900 border-t border-zinc-800 flex space-x-2 w-full min-w-0 shrink-0 box-border">
           <input
             id="sandbox-input"
             type="text"
@@ -387,6 +518,86 @@
       checkNavAuth();
     });
 
+    // Knowledge Feed Scroll Logic (Always shows 3 cards, top fades out as new card enters at bottom)
+    const knowledgeFeed = document.getElementById('knowledge-feed');
+    const knowledgeCards = Array.from(document.querySelectorAll('#knowledge-feed .knowledge-card'));
+    const knowledgeDotsContainer = document.getElementById('knowledge-dots');
+    const knowledgeRangeLabel = document.getElementById('knowledge-range-label');
+    const STEP_PX = 150; // 136px card height + 14px gap
+    const MAX_INDEX = Math.max(0, knowledgeCards.length - 3);
+
+    function buildKnowledgeDots() {
+      if (!knowledgeDotsContainer) return;
+      knowledgeDotsContainer.innerHTML = '';
+      for (let i = 0; i <= MAX_INDEX; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Show knowledge items ${i + 1} to ${i + 3}`);
+        dot.className = 'w-1.5 transition-all duration-200 ' + (i === 0 ? 'h-5 bg-indigo-500' : 'h-1.5 bg-zinc-700 hover:bg-zinc-500');
+        dot.onclick = () => scrollToKnowledgeIndex(i);
+        knowledgeDotsContainer.appendChild(dot);
+      }
+    }
+
+    function scrollToKnowledgeIndex(index) {
+      if (!knowledgeFeed) return;
+      const clamped = Math.max(0, Math.min(MAX_INDEX, index));
+      knowledgeFeed.scrollTo({ top: clamped * STEP_PX, behavior: 'smooth' });
+    }
+
+    function stepKnowledgeFeed(delta) {
+      if (!knowledgeFeed) return;
+      const currentIdx = Math.round(knowledgeFeed.scrollTop / STEP_PX);
+      scrollToKnowledgeIndex(currentIdx + delta);
+    }
+
+    function updateKnowledgeFeedVisuals() {
+      if (!knowledgeFeed) return;
+      const scrollTop = knowledgeFeed.scrollTop;
+      const viewHeight = knowledgeFeed.clientHeight;
+      const cardHeight = 136;
+
+      knowledgeCards.forEach((card, idx) => {
+        const cardTop = idx * STEP_PX;
+        const relTop = cardTop - scrollTop;
+
+        let opacity = 1;
+        let scale = 1;
+
+        if (relTop < 0) {
+          // Top card disappearing out
+          const progress = Math.min(1, Math.abs(relTop) / (cardHeight * 0.85));
+          opacity = Math.max(0, 1 - progress);
+          scale = 1 - progress * 0.04;
+        } else if (relTop + cardHeight > viewHeight) {
+          // Bottom card entering in
+          const overflow = (relTop + cardHeight) - viewHeight;
+          const progress = Math.min(1, overflow / (cardHeight * 0.85));
+          opacity = Math.max(0, 1 - progress);
+          scale = 1 - progress * 0.04;
+        }
+
+        card.style.opacity = opacity.toFixed(3);
+        card.style.transform = `scale(${scale.toFixed(3)})`;
+      });
+
+      const activeIdx = Math.max(0, Math.min(MAX_INDEX, Math.round(scrollTop / STEP_PX)));
+      if (knowledgeRangeLabel) {
+        knowledgeRangeLabel.textContent = `Showing ${activeIdx + 1}–${activeIdx + 3} of ${knowledgeCards.length}`;
+      }
+      if (knowledgeDotsContainer) {
+        Array.from(knowledgeDotsContainer.children).forEach((dot, idx) => {
+          dot.className = 'w-1.5 transition-all duration-200 ' + (idx === activeIdx ? 'h-5 bg-indigo-500' : 'h-1.5 bg-zinc-700 hover:bg-zinc-500');
+        });
+      }
+    }
+
+    if (knowledgeFeed) {
+      buildKnowledgeDots();
+      knowledgeFeed.addEventListener('scroll', () => requestAnimationFrame(updateKnowledgeFeedVisuals), { passive: true });
+      updateKnowledgeFeedVisuals();
+    }
+
     // Sandbox Chatbot Logic
     const sandboxMessages = document.getElementById('sandbox-messages');
     const sandboxInput = document.getElementById('sandbox-input');
@@ -395,7 +606,13 @@
       name: "Bult Brew Cafe",
       about: "A premium artisanal cafe serving hand-drip single-origin coffees and freshly baked pastries.",
       hours: "Monday - Friday: 7 AM - 6 PM. Saturday - Sunday: 8 AM - 4 PM.",
-      specialties: "Signature Lavender Latte ($5.50), Pistachio Croissant ($4.70), and Cold Brew Float ($6.00)."
+      specialties: "Signature Lavender Latte ($5.50), Pistachio Croissant ($4.70), and Cold Brew Float ($6.00).",
+      dietary: "Oat, almond, and soy milk are available at no extra charge, alongside daily gluten-free & vegan pastries.",
+      pickup: "We offer 10-minute express pickup and local delivery within a 5-mile radius.",
+      refund: "Every drink comes with a 100% satisfaction guarantee—remade on the spot or refunded within 24 hours.",
+      catering: "We provide mobile espresso bars and pastry boxes for 15–150 guests with 48-hour advance notice.",
+      loyalty: "Earn 10 beans per $1 spent, and redeem 100 beans for any complimentary handcrafted beverage.",
+      location: "We are located at 420 Artisan Way, Suite B, with complimentary gigabit Wi-Fi and power outlets."
     };
 
     function sendSandboxMessage(text) {
@@ -430,6 +647,18 @@
           reply = `Our specialty items are: ${MOCK_INFO.specialties}`;
         } else if (q.includes('open') || q.includes('sunday') || q.includes('hours') || q.includes('time') || q.includes('saturday')) {
           reply = `Here are our opening hours: ${MOCK_INFO.hours}`;
+        } else if (q.includes('oat') || q.includes('milk') || q.includes('vegan') || q.includes('gluten') || q.includes('allergen') || q.includes('diet')) {
+          reply = MOCK_INFO.dietary;
+        } else if (q.includes('pickup') || q.includes('delivery') || q.includes('order')) {
+          reply = MOCK_INFO.pickup;
+        } else if (q.includes('refund') || q.includes('return') || q.includes('guarantee')) {
+          reply = MOCK_INFO.refund;
+        } else if (q.includes('catering') || q.includes('event') || q.includes('party')) {
+          reply = MOCK_INFO.catering;
+        } else if (q.includes('loyalty') || q.includes('reward') || q.includes('bean') || q.includes('point')) {
+          reply = MOCK_INFO.loyalty;
+        } else if (q.includes('where') || q.includes('location') || q.includes('address') || q.includes('wifi') || q.includes('wi-fi')) {
+          reply = MOCK_INFO.location;
         } else if (q.includes('about') || q.includes('what is') || q.includes('bult brew')) {
           reply = `${MOCK_INFO.name}: ${MOCK_INFO.about}`;
         } else {
