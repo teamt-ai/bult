@@ -499,7 +499,7 @@
     </div>
 
     <!-- Feature Box 3: Flush to left edge of screen -->
-    <div class="w-full px-4 sm:px-6 lg:px-0 lg:pr-[max(2rem,calc((100%-64rem)/2+2rem))] mt-24 md:mt-36 box-border">
+    <div id="feature-box-3" class="w-full px-4 sm:px-6 lg:px-0 lg:pr-[max(2rem,calc((100%-64rem)/2+2rem))] mt-24 md:mt-36 box-border">
       <div class="w-full rounded-3xl lg:rounded-l-none border border-zinc-800 lg:border-l-0 bg-gradient-to-b from-zinc-900 to-zinc-950 p-8 md:p-16 lg:pl-20 text-center relative overflow-hidden min-h-[90vh] flex flex-col justify-center items-center box-border">
         <div class="absolute -right-20 -top-20 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="p-4 bg-purple-500/10 text-purple-400 w-fit rounded-2xl mb-6 border border-purple-500/20">
@@ -529,6 +529,26 @@
       </div>
     </div>
   </section>
+
+  <!-- Apple-Style Fullscreen CTA Interlude Runway (after 4/5 of Custom Brand Identity) -->
+  <div id="cta-runway" class="relative w-full h-[90vh] pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Apple-Style Fullscreen CTA Interlude Overlay -->
+  <div id="cta-interlude-overlay" class="fixed inset-0 z-30 flex items-center justify-center px-6 pointer-events-none select-none opacity-0 invisible bg-zinc-950/90 backdrop-blur-md">
+    <div class="absolute w-[640px] h-[340px] bg-purple-500/15 rounded-full blur-[130px] pointer-events-none"></div>
+    <div id="cta-interlude-content" class="relative text-center max-w-4xl mx-auto">
+      <span class="block text-xs sm:text-sm uppercase tracking-[0.28em] font-bold text-indigo-400 mb-5">Ready to Launch</span>
+      <h2 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.08] text-white">
+        Click this button to <span class="gradient-text">create your own AI</span>
+      </h2>
+      <div class="mt-10 flex justify-center">
+        <a href="dashboard.html" class="inline-flex items-center space-x-2.5 px-9 py-4 rounded-full font-bold gradient-btn text-base sm:text-lg shadow-2xl shadow-indigo-500/30">
+          <span>Create Your AI Now</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- ROI / Profit Section -->
   <section id="roi" class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:pt-16 md:pb-32 scroll-mt-20 box-border">
@@ -797,14 +817,30 @@
       return div.innerHTML;
     }
 
-    // Apple-Style Fullscreen Interlude Scroll Controller
-    (function initAppleInterlude() {
-      const sandboxEl = document.getElementById('sandbox');
-      const runwayEl = document.getElementById('engineered-runway');
-      const overlayEl = document.getElementById('apple-interlude-overlay');
-      const contentEl = document.getElementById('apple-interlude-content');
-      if (!sandboxEl || !runwayEl || !overlayEl || !contentEl) return;
+    // Apple-Style Fullscreen Interludes Scroll Controller
+    (function initAppleInterludes() {
+      const interludes = [
+        {
+          trigger: document.getElementById('sandbox'),
+          runway: document.getElementById('engineered-runway'),
+          overlay: document.getElementById('apple-interlude-overlay'),
+          content: document.getElementById('apple-interlude-content'),
+          enterStartRatio: 0.54,
+          enterEndRatio: 0.18,
+          interactive: false
+        },
+        {
+          trigger: document.getElementById('feature-box-3'),
+          runway: document.getElementById('cta-runway'),
+          overlay: document.getElementById('cta-interlude-overlay'),
+          content: document.getElementById('cta-interlude-content'),
+          enterStartRatio: 0.34,
+          enterEndRatio: 0.12,
+          interactive: true
+        }
+      ].filter(item => item.trigger && item.runway && item.overlay && item.content);
 
+      if (!interludes.length) return;
       let ticking = false;
 
       function clamp01(v) {
@@ -819,19 +855,15 @@
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
 
-      function updateInterlude() {
-        ticking = false;
-        const vh = window.innerHeight || 800;
-        const sandboxRect = sandboxEl.getBoundingClientRect();
-        const runwayRect = runwayEl.getBoundingClientRect();
+      function updateItem(item, vh) {
+        const triggerRect = item.trigger.getBoundingClientRect();
+        const runwayRect = item.runway.getBoundingClientRect();
 
-        // Trigger fade-in when ~1/3 of sandbox remains (bottom crosses 52% down to 18% of viewport)
-        const enterStart = vh * 0.54;
-        const enterEnd = vh * 0.18;
-        const enterRaw = clamp01((enterStart - sandboxRect.bottom) / (enterStart - enterEnd));
+        const enterStart = vh * item.enterStartRatio;
+        const enterEnd = vh * item.enterEndRatio;
+        const enterRaw = clamp01((enterStart - triggerRect.bottom) / (enterStart - enterEnd));
         const enter = easeOutCubic(enterRaw);
 
-        // Fade-out as user scrolls past the runway toward #features
         const exitStart = vh * 0.90;
         const exitEnd = vh * 0.36;
         const exitRaw = clamp01((exitStart - runwayRect.bottom) / (exitStart - exitEnd));
@@ -840,33 +872,42 @@
         const opacity = enter * (1 - exit);
 
         if (opacity <= 0.005) {
-          overlayEl.style.opacity = '0';
-          overlayEl.style.visibility = 'hidden';
+          item.overlay.style.opacity = '0';
+          item.overlay.style.visibility = 'hidden';
+          item.overlay.style.pointerEvents = 'none';
           return;
         }
 
-        overlayEl.style.visibility = 'visible';
-        overlayEl.style.opacity = opacity.toFixed(3);
+        item.overlay.style.visibility = 'visible';
+        item.overlay.style.opacity = opacity.toFixed(3);
+        item.overlay.style.pointerEvents = (item.interactive && opacity > 0.35) ? 'auto' : 'none';
 
-        // Apple-style subtle rise on enter + gentle push-forward on exit
         const translateY = (1 - enter) * 32 - exit * 26;
         const scale = 0.94 + enter * 0.06 + exit * 0.06;
         const blurPx = (1 - enter) * 8 + exit * 10;
 
-        contentEl.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-        contentEl.style.filter = `blur(${blurPx.toFixed(1)}px)`;
+        item.content.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        item.content.style.filter = `blur(${blurPx.toFixed(1)}px)`;
+      }
+
+      function updateAll() {
+        ticking = false;
+        const vh = window.innerHeight || 800;
+        for (const item of interludes) {
+          updateItem(item, vh);
+        }
       }
 
       function onScroll() {
         if (!ticking) {
           ticking = true;
-          requestAnimationFrame(updateInterlude);
+          requestAnimationFrame(updateAll);
         }
       }
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
-      updateInterlude();
+      updateAll();
     })();
   </script>
 </body>
