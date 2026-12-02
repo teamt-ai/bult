@@ -35,7 +35,7 @@
       box-sizing: border-box;
     }
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100vw;
       width: 100%;
       margin: 0;
@@ -412,6 +412,20 @@
     </div>
   </section>
 
+  <!-- Apple-Style Fullscreen Scroll Interlude Runway -->
+  <div id="engineered-runway" class="relative w-full h-[90vh] pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Apple-Style Fullscreen Interlude Overlay -->
+  <div id="apple-interlude-overlay" class="fixed inset-0 z-30 flex items-center justify-center px-6 pointer-events-none select-none opacity-0 invisible bg-zinc-950/85 backdrop-blur-md">
+    <div class="absolute w-[620px] h-[320px] bg-indigo-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+    <div id="apple-interlude-content" class="relative text-center max-w-5xl mx-auto">
+      <span class="block text-xs sm:text-sm uppercase tracking-[0.28em] font-bold text-indigo-400 mb-5">Engineered Excellence</span>
+      <h2 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.05] text-white">
+        Engineered for <span class="gradient-text">world class</span> businesses
+      </h2>
+    </div>
+  </div>
+
   <!-- Features Section -->
   <section id="features" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-20 box-border">
     <div class="text-center max-w-3xl mx-auto mb-16">
@@ -727,6 +741,78 @@
       div.innerText = str;
       return div.innerHTML;
     }
+
+    // Apple-Style Fullscreen Interlude Scroll Controller
+    (function initAppleInterlude() {
+      const sandboxEl = document.getElementById('sandbox');
+      const runwayEl = document.getElementById('engineered-runway');
+      const overlayEl = document.getElementById('apple-interlude-overlay');
+      const contentEl = document.getElementById('apple-interlude-content');
+      if (!sandboxEl || !runwayEl || !overlayEl || !contentEl) return;
+
+      let ticking = false;
+
+      function clamp01(v) {
+        return Math.max(0, Math.min(1, v));
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function updateInterlude() {
+        ticking = false;
+        const vh = window.innerHeight || 800;
+        const sandboxRect = sandboxEl.getBoundingClientRect();
+        const runwayRect = runwayEl.getBoundingClientRect();
+
+        // Trigger fade-in when ~1/3 of sandbox remains (bottom crosses 52% down to 18% of viewport)
+        const enterStart = vh * 0.54;
+        const enterEnd = vh * 0.18;
+        const enterRaw = clamp01((enterStart - sandboxRect.bottom) / (enterStart - enterEnd));
+        const enter = easeOutCubic(enterRaw);
+
+        // Fade-out as user scrolls past the runway toward #features
+        const exitStart = vh * 0.90;
+        const exitEnd = vh * 0.36;
+        const exitRaw = clamp01((exitStart - runwayRect.bottom) / (exitStart - exitEnd));
+        const exit = easeInOutCubic(exitRaw);
+
+        const opacity = enter * (1 - exit);
+
+        if (opacity <= 0.005) {
+          overlayEl.style.opacity = '0';
+          overlayEl.style.visibility = 'hidden';
+          return;
+        }
+
+        overlayEl.style.visibility = 'visible';
+        overlayEl.style.opacity = opacity.toFixed(3);
+
+        // Apple-style subtle rise on enter + gentle push-forward on exit
+        const translateY = (1 - enter) * 32 - exit * 26;
+        const scale = 0.94 + enter * 0.06 + exit * 0.06;
+        const blurPx = (1 - enter) * 8 + exit * 10;
+
+        contentEl.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        contentEl.style.filter = `blur(${blurPx.toFixed(1)}px)`;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateInterlude);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateInterlude();
+    })();
   </script>
 </body>
 </html>
