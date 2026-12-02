@@ -536,7 +536,6 @@
   <div id="cta-interlude-overlay" class="fixed inset-0 z-30 flex items-center justify-center px-6 pointer-events-none select-none opacity-0 invisible bg-zinc-950/90 backdrop-blur-md">
     <div class="absolute w-[640px] h-[340px] bg-purple-500/15 rounded-full blur-[130px] pointer-events-none"></div>
     <div id="cta-interlude-content" class="relative text-center max-w-4xl mx-auto">
-      <span class="block text-xs sm:text-sm uppercase tracking-[0.28em] font-bold text-indigo-400 mb-5">Ready to Launch</span>
       <h2 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.08] text-white">
         Click this button to <span class="gradient-text">create your own AI</span>
       </h2>
@@ -555,14 +554,14 @@
       <div class="flex justify-center items-center font-bold text-sm text-zinc-200">
         <span>Bul<span class="gradient-text">t</span></span>
       </div>
-      <p>© <span id="year"></span> Bult. Built with Google Gemini 3.5 Flash, Supabase & HTML/JS.</p>
     </div>
   </footer>
 
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     // Check Auth State on Landing Page Navbar
     async function checkNavAuth() {
