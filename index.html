@@ -427,7 +427,7 @@
   </div>
 
   <!-- Features Section -->
-  <section id="features" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-20 box-border">
+  <section id="features" class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-20 box-border">
     <div class="text-center max-w-3xl mx-auto mb-16">
       <span class="text-xs uppercase tracking-wider font-extrabold text-indigo-400">Engineered Excellence</span>
       <h2 class="text-4xl font-extrabold mt-2">Engineered for <span class="gradient-text">world class</span> businesses</h2>
@@ -436,40 +436,91 @@
       </p>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="p-8 rounded-3xl border border-zinc-800 card-gradient flex flex-col justify-between">
-        <div class="p-3 bg-blue-500/10 text-blue-400 w-fit rounded-2xl mb-6">
-          <i data-lucide="database" class="w-6 h-6"></i>
+    <div class="flex flex-col gap-10">
+      <!-- Feature Box 1 -->
+      <div class="rounded-3xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950 p-8 md:p-14 text-center relative overflow-hidden min-h-[380px] flex flex-col justify-center items-center">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="p-4 bg-blue-500/10 text-blue-400 w-fit rounded-2xl mb-6 border border-blue-500/20">
+          <i data-lucide="database" class="w-7 h-7"></i>
         </div>
-        <div>
-          <h3 class="text-xl font-bold mb-2 text-white">Visual Business Builder</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Add products, services, opening hours, return policies, and FAQs. Model your business visually using a hierarchical catalog category tree.
-          </p>
+        <h3 class="text-3xl md:text-5xl font-black text-white">Visual Business Builder</h3>
+        <p class="text-zinc-400 max-w-2xl mx-auto mt-4 text-base leading-relaxed">
+          Add products, services, opening hours, return policies, and FAQs. Model your business visually using a hierarchical catalog category tree.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-6 mt-10 w-full text-left">
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Catalog Tree</div>
+            <div class="text-lg font-extrabold text-white mt-1">Structured Categories</div>
+            <div class="text-xs text-zinc-400 mt-1">Organize products &amp; services cleanly</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Instant Updates</div>
+            <div class="text-lg font-extrabold text-blue-400 mt-1">Real-Time Sync</div>
+            <div class="text-xs text-zinc-400 mt-1">Edit pricing, hours &amp; FAQs anytime</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Accuracy</div>
+            <div class="text-lg font-extrabold text-emerald-400 mt-1">Zero Hallucination</div>
+            <div class="text-xs text-zinc-400 mt-1">Strictly grounded in your business data</div>
+          </div>
         </div>
       </div>
 
-      <div class="p-8 rounded-3xl border border-zinc-800 card-gradient flex flex-col justify-between">
-        <div class="p-3 bg-indigo-500/10 text-indigo-400 w-fit rounded-2xl mb-6">
-          <i data-lucide="cpu" class="w-6 h-6"></i>
+      <!-- Feature Box 2 -->
+      <div class="rounded-3xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950 p-8 md:p-14 text-center relative overflow-hidden min-h-[380px] flex flex-col justify-center items-center">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="p-4 bg-indigo-500/10 text-indigo-400 w-fit rounded-2xl mb-6 border border-indigo-500/20">
+          <i data-lucide="cpu" class="w-7 h-7"></i>
         </div>
-        <div>
-          <h3 class="text-xl font-bold mb-2 text-white">World-Class AI Salesperson</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Create a highly persuasive, intelligent digital representative that knows your business catalog inside out. Recommend niche matches, cross-sell products, and convert visitors to buyers.
-          </p>
+        <h3 class="text-3xl md:text-5xl font-black text-white">World-Class AI Salesperson</h3>
+        <p class="text-zinc-400 max-w-2xl mx-auto mt-4 text-base leading-relaxed">
+          Create a highly persuasive, intelligent digital representative that knows your business catalog inside out. Recommend niche matches, cross-sell products, and convert visitors to buyers.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-6 mt-10 w-full text-left">
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Intelligence</div>
+            <div class="text-lg font-extrabold text-white mt-1">Deep Catalog Recall</div>
+            <div class="text-xs text-zinc-400 mt-1">Knows every SKU, spec &amp; policy</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Revenue</div>
+            <div class="text-lg font-extrabold text-indigo-400 mt-1">Smart Cross-Selling</div>
+            <div class="text-xs text-zinc-400 mt-1">Recommends tailored add-ons</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Availability</div>
+            <div class="text-lg font-extrabold text-emerald-400 mt-1">24/7 Instant Reply</div>
+            <div class="text-xs text-zinc-400 mt-1">Converts visitors around the clock</div>
+          </div>
         </div>
       </div>
 
-      <div class="p-8 rounded-3xl border border-zinc-800 card-gradient flex flex-col justify-between">
-        <div class="p-3 bg-purple-500/10 text-purple-400 w-fit rounded-2xl mb-6">
-          <i data-lucide="palette" class="w-6 h-6"></i>
+      <!-- Feature Box 3 -->
+      <div class="rounded-3xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950 p-8 md:p-14 text-center relative overflow-hidden min-h-[380px] flex flex-col justify-center items-center">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="p-4 bg-purple-500/10 text-purple-400 w-fit rounded-2xl mb-6 border border-purple-500/20">
+          <i data-lucide="palette" class="w-7 h-7"></i>
         </div>
-        <div>
-          <h3 class="text-xl font-bold mb-2 text-white">Custom Brand Identity</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">
-            Make the assistant uniquely yours. Fully customize your chatbot's background theme, chat bubble styles, avatars, and welcome messages to present a unified brand experience.
-          </p>
+        <h3 class="text-3xl md:text-5xl font-black text-white">Custom Brand Identity</h3>
+        <p class="text-zinc-400 max-w-2xl mx-auto mt-4 text-base leading-relaxed">
+          Make the assistant uniquely yours. Fully customize your chatbot's background theme, chat bubble styles, avatars, and welcome messages to present a unified brand experience.
+        </p>
+        <div class="grid sm:grid-cols-3 gap-6 mt-10 w-full text-left">
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Visuals</div>
+            <div class="text-lg font-extrabold text-white mt-1">Custom Themes</div>
+            <div class="text-xs text-zinc-400 mt-1">Match your brand colors &amp; bubbles</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Voice</div>
+            <div class="text-lg font-extrabold text-purple-400 mt-1">Tailored Persona</div>
+            <div class="text-xs text-zinc-400 mt-1">Set custom greetings &amp; tone</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <div class="text-xs font-bold text-zinc-500 uppercase">Sharing</div>
+            <div class="text-lg font-extrabold text-emerald-400 mt-1">One-Click Link</div>
+            <div class="text-xs text-zinc-400 mt-1">Deploy anywhere in seconds</div>
+          </div>
         </div>
       </div>
     </div>
