@@ -108,9 +108,8 @@
 
   <!-- Minimal Transparent Header (No Boxes) -->
   <header class="w-full max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
-    <a href="index.html" class="flex items-center space-x-2.5 text-zinc-400 hover:text-white transition group">
+    <a href="index.html" aria-label="Back to Bult" class="flex items-center text-zinc-400 hover:text-white transition group">
       <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
-      <span class="text-xs font-mono tracking-widest uppercase">Back to Bult</span>
     </a>
 
     <!-- Quick Google Auth Button in Header -->
@@ -221,9 +220,8 @@
               type="button" 
               onclick="toggleMode()" 
               id="top-switch-btn"
-              class="inline-flex items-center space-x-2 text-xs font-mono tracking-wider text-indigo-400 hover:text-indigo-300 transition cursor-pointer mb-3 group"
+              class="inline-flex items-center text-xs font-mono tracking-wider text-indigo-400 hover:text-indigo-300 transition cursor-pointer mb-3 group"
             >
-              <span id="top-switch-dot" class="w-1.5 h-1.5 rounded-full bg-indigo-400 group-hover:scale-125 transition-transform"></span>
               <span id="top-switch-text" class="group-hover:underline underline-offset-4 font-medium">Sign in instead →</span>
             </button>
             <h1 id="headline-text" class="text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.1]">
@@ -251,7 +249,7 @@
             <!-- Optional Name Field for Sign Up -->
             <div id="field-name" class="hidden space-y-2">
               <label class="block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">
-                00 // YOUR NAME
+                YOUR NAME
               </label>
               <input 
                 id="input-name" 
@@ -265,7 +263,7 @@
             <!-- Email Field -->
             <div class="space-y-2">
               <label class="block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">
-                01 // BUSINESS EMAIL
+                BUSINESS EMAIL
               </label>
               <input 
                 id="input-email" 
@@ -280,7 +278,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <label class="block text-[10px] font-mono tracking-[0.25em] text-zinc-500 uppercase">
-                  02 // PASSWORD
+                  PASSWORD
                 </label>
                 <button 
                   type="button" 
@@ -347,7 +345,6 @@
       const svgSignIn = document.getElementById('svg-signin-container');
 
       const topSwitchBtn = document.getElementById('top-switch-btn');
-      const topSwitchDot = document.getElementById('top-switch-dot');
       const topSwitchText = document.getElementById('top-switch-text');
       const headline = document.getElementById('headline-text');
       const subhead = document.getElementById('subhead-text');
@@ -365,8 +362,7 @@
         svgSignUp.classList.remove('hidden');
         svgSignIn.classList.add('hidden');
 
-        topSwitchBtn.className = 'inline-flex items-center space-x-2 text-xs font-mono tracking-wider text-indigo-400 hover:text-indigo-300 transition cursor-pointer mb-3 group';
-        topSwitchDot.className = 'w-1.5 h-1.5 rounded-full bg-indigo-400 group-hover:scale-125 transition-transform';
+        topSwitchBtn.className = 'inline-flex items-center text-xs font-mono tracking-wider text-indigo-400 hover:text-indigo-300 transition cursor-pointer mb-3 group';
         topSwitchText.textContent = 'Sign in instead →';
 
         headline.textContent = 'Create account.';
@@ -384,8 +380,7 @@
         svgSignUp.classList.add('hidden');
         svgSignIn.classList.remove('hidden');
 
-        topSwitchBtn.className = 'inline-flex items-center space-x-2 text-xs font-mono tracking-wider text-emerald-400 hover:text-emerald-300 transition cursor-pointer mb-3 group';
-        topSwitchDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover:scale-125 transition-transform';
+        topSwitchBtn.className = 'inline-flex items-center text-xs font-mono tracking-wider text-emerald-400 hover:text-emerald-300 transition cursor-pointer mb-3 group';
         topSwitchText.textContent = 'Create an account instead →';
 
         headline.textContent = 'Welcome back.';
