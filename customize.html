@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Theme & Persona — APA AI</title>
+  <title>Theme & Persona — Bult</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -285,7 +285,7 @@
               <input 
                 id="theme-bot-name" 
                 type="text" 
-                placeholder="e.g. Purery (pure beauty APA(artificial personal assistant))" 
+                placeholder="e.g. Purery (pure beauty AI Assistant)" 
                 oninput="updateLivePreview()" 
                 class="w-full hairline-input pb-2.5 text-base sm:text-lg text-white font-medium"
               >
@@ -307,7 +307,7 @@
               <textarea 
                 id="theme-greeting" 
                 rows="3" 
-                placeholder="Welcome to Pure Beauty. I am your APA (Artificial Personal Assistant), here to personally assist you with recommendations, formulas, and inquiries." 
+                placeholder="Welcome to Pure Beauty. I am your Bult AI Assistant, here to personally assist you with recommendations, formulas, and inquiries." 
                 oninput="updateLivePreview()" 
                 class="w-full hairline-input pb-2.5 text-sm sm:text-base text-zinc-200 resize-none leading-relaxed"
               ></textarea>
@@ -538,7 +538,7 @@
                     </div>
                     <div class="flex items-center space-x-1.5 mt-0.5">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                      <span id="preview-business-name" class="text-[10px] text-zinc-400">pure beauty APA(artificial personal assistant)</span>
+                      <span id="preview-business-name" class="text-[10px] text-zinc-400">pure beauty AI Assistant</span>
                     </div>
                   </div>
                 </div>
@@ -664,7 +664,7 @@
   <!-- Minimalist Quiet Footer -->
   <footer class="w-full max-w-7xl mx-auto px-6 sm:px-10 py-8 flex items-center justify-between text-xs text-zinc-600 border-t border-white/[0.06] mt-12">
     <div>
-      <span>© APA AI</span>
+      <span>© Bult</span>
     </div>
     <div class="text-[11px] font-mono text-zinc-600">
       <span>AI SALES AUTOMATION</span>
@@ -693,10 +693,10 @@
     ];
 
     const personaGreetings = {
-      luxury: "Welcome to {name}. I am your APA (Artificial Personal Assistant), delighted to assist you with our curated collection, formulations, and bespoke recommendations.",
-      warm: "Hi there! So glad you stopped by {name}! As your APA (Artificial Personal Assistant), what can I help you find or recommend for you today?",
-      closer: "Welcome to {name}! I am your APA (Artificial Personal Assistant) ready to help you find exactly what you need with instant checkout. What are you looking for?",
-      advisor: "Hello. I am the APA (Artificial Personal Assistant) for {name}. Ask me about specifications, comparisons, or recommendations."
+      luxury: "Welcome to {name}. I am your Bult AI Assistant, delighted to assist you with our curated collection, formulations, and bespoke recommendations.",
+      warm: "Hi there! So glad you stopped by {name}! As your Bult AI Assistant, what can I help you find or recommend for you today?",
+      closer: "Welcome to {name}! I am your Bult AI Assistant ready to help you find exactly what you need with instant checkout. What are you looking for?",
+      advisor: "Hello. I am the Bult AI Assistant for {name}. Ask me about specifications, comparisons, or recommendations."
     };
 
     document.addEventListener('DOMContentLoaded', async () => {
@@ -924,7 +924,7 @@
       }
 
       if (currentAi) {
-        document.getElementById('preview-business-name').textContent = `${currentAi.name} APA(artificial personal assistant)`;
+        document.getElementById('preview-business-name').textContent = `${currentAi.name} AI Assistant`;
       }
 
       // Update Avatar

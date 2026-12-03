@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Account — APA AI</title>
+  <title>Account — Bult</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -110,7 +110,7 @@
   <header class="w-full max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
     <a href="index.html" class="flex items-center space-x-2.5 text-zinc-400 hover:text-white transition group">
       <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
-      <span class="text-xs font-mono tracking-widest uppercase">Back to APA</span>
+      <span class="text-xs font-mono tracking-widest uppercase">Back to Bult</span>
     </a>
 
     <!-- Quick Google Auth Button in Header -->
@@ -327,7 +327,7 @@
       <span>ZERO-KNOWLEDGE AUTH</span>
     </div>
     <div>
-      <span>© APA AI / ZERO HALLUCINATIONS GUARANTEED</span>
+      <span>© Bult / ZERO HALLUCINATIONS GUARANTEED</span>
     </div>
   </footer>
 
@@ -443,7 +443,7 @@
       const nameInput = document.getElementById('input-name');
       const submitBtn = document.getElementById('submit-btn');
 
-      const email = (emailInput?.value || '').trim() || 'owner@apa.ai';
+      const email = (emailInput?.value || '').trim() || 'owner@bult.ai';
       const password = pwdInput?.value || 'APASecure2026!';
       const name = (nameInput?.value || '').trim() || 'Business Owner';
 
@@ -515,7 +515,7 @@
     async function handleOAuth(provider) {
       localStorage.setItem('bult_user', JSON.stringify({
         id: 'usr_oauth_' + Math.random().toString(36).substring(2, 10),
-        email: 'google.user@apa.ai',
+        email: 'google.user@bult.ai',
         user_metadata: { full_name: 'Google User' }
       }));
 

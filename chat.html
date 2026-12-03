@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Chat — APA AI</title>
+  <title>Chat — Bult</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -226,9 +226,9 @@
     }
 
     function applyTheme(ai) {
-      const botName = ai.ai_name || `${ai.name} APA`;
+      const botName = ai.ai_name || `${ai.name} AI`;
       document.getElementById('header-bot-name').textContent = botName;
-      document.getElementById('header-business-name').textContent = `${ai.name} APA(artificial personal assistant)`;
+      document.getElementById('header-business-name').textContent = `${ai.name} AI Assistant`;
       document.title = `${botName} — ${ai.name}`;
 
       const avatarEl = document.getElementById('header-avatar');
