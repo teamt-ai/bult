@@ -129,21 +129,7 @@
       </div>
 
       <div id="user-nav" class="hidden flex items-center space-x-4 sm:space-x-5">
-        <!-- Gemini Free API Status Pill -->
-        <button 
-          id="gemini-status-pill" 
-          type="button"
-          onclick="openGeminiModal()" 
-          class="social-pill px-3 py-1.5 rounded-full text-xs font-mono flex items-center space-x-2 text-zinc-300 hover:text-white cursor-pointer transition border border-emerald-500/30 bg-emerald-500/5 hover:border-emerald-500/60"
-          title="Click to view Gemini Free API status"
-        >
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Gemini Free API</span>
-          <span class="text-emerald-400 text-[10px] font-semibold uppercase tracking-wider">Active</span>
-        </button>
-
-        <div class="flex items-center space-x-2 text-xs text-zinc-400">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <div class="flex items-center text-xs text-zinc-400">
           <span id="user-email-display" class="text-zinc-200"></span>
         </div>
         <button 
@@ -572,26 +558,10 @@
                 <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight">
                   ${escapeHtml(ai.name)}
                 </h3>
-                <span class="text-[11px] px-2 py-0.5 rounded-full social-pill text-emerald-400 flex items-center space-x-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>Active</span>
-                </span>
                 ${ai.ai_name ? `<span class="text-xs text-zinc-400">${escapeHtml(ai.ai_name)}</span>` : ''}
               </div>
 
               ${ai.description ? `<p class="text-xs sm:text-sm text-zinc-400 leading-relaxed font-normal">${escapeHtml(ai.description)}</p>` : ''}
-
-              <!-- Link -->
-              <div class="flex items-center space-x-2 text-xs font-mono text-zinc-400 pt-1">
-                <span class="text-zinc-300">/chat/${escapeHtml(ai.slug)}</span>
-                
-                <button 
-                  onclick="copyChatLink('${escapeHtml(ai.slug)}', this)" 
-                  class="text-zinc-400 hover:text-white transition cursor-pointer text-xs"
-                >
-                  Copy Link
-                </button>
-              </div>
             </div>
 
             <!-- Right Action Controls -->
