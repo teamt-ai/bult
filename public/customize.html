@@ -155,8 +155,7 @@
     </a>
 
     <div class="flex items-center space-x-3 sm:space-x-5 self-end sm:self-auto">
-      <div class="flex items-center space-x-2 text-xs font-mono text-zinc-500">
-        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+      <div class="flex items-center text-xs font-mono text-zinc-500">
         <span id="header-ai-name" class="tracking-widest uppercase text-zinc-400">THEME & PERSONA</span>
       </div>
 
@@ -214,7 +213,6 @@
         <!-- SECTION 1: SALES PERSONA & TONE -->
         <section class="space-y-6">
           <div>
-            <div class="text-[11px] font-mono tracking-widest uppercase text-indigo-400 mb-1">Demeanor</div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Sales Persona & Tone</h2>
             <p class="text-xs sm:text-sm text-zinc-400 mt-1 font-normal">
               How your AI addresses customers, articulates pricing, and guides buying decisions.
@@ -271,7 +269,6 @@
         <!-- SECTION 2: IDENTITY & GREETINGS -->
         <section class="space-y-6">
           <div>
-            <div class="text-[11px] font-mono tracking-widest uppercase text-indigo-400 mb-1">Identity</div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Representative Identity</h2>
             <p class="text-xs sm:text-sm text-zinc-400 mt-1 font-normal">
               The name, brand avatar, and opening hook visible to every shopper.
@@ -333,7 +330,6 @@
         <!-- SECTION 3: CONVERSATION STARTERS -->
         <section class="space-y-6">
           <div>
-            <div class="text-[11px] font-mono tracking-widest uppercase text-indigo-400 mb-1">Engagement</div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Starter Prompt Chips</h2>
             <p class="text-xs sm:text-sm text-zinc-400 mt-1 font-normal">
               Clickable quick chips shown to visitors to spark instant buying conversations.
@@ -370,7 +366,6 @@
         <!-- SECTION 4: VISUAL AURA & ACCENT COLOR -->
         <section class="space-y-6 pb-8">
           <div>
-            <div class="text-[11px] font-mono tracking-widest uppercase text-indigo-400 mb-1">Aesthetic</div>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Visual Aura & Accent</h2>
             <p class="text-xs sm:text-sm text-zinc-400 mt-1 font-normal">
               Luminous accent tones that brand the customer's chat interface.
@@ -488,9 +483,8 @@
         
         <!-- Preview Perspective Switcher -->
         <div class="flex items-center justify-between px-1">
-          <div class="flex items-center space-x-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-[11px] font-mono tracking-widest uppercase text-zinc-400">Live Customer View</span>
+          <div class="flex items-center">
+            <span class="text-[11px] font-mono tracking-widest uppercase text-zinc-400">Preview</span>
           </div>
 
           <div class="flex items-center space-x-1.5">
@@ -536,15 +530,10 @@
                       <h4 id="preview-bot-name" class="text-xs sm:text-sm font-bold text-white">Purery</h4>
                       <i data-lucide="badge-check" class="w-3.5 h-3.5 text-indigo-400"></i>
                     </div>
-                    <div class="flex items-center space-x-1.5 mt-0.5">
-                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <div class="flex items-center mt-0.5">
                       <span id="preview-business-name" class="text-[10px] text-zinc-400">pure beauty AI Assistant</span>
                     </div>
                   </div>
-                </div>
-
-                <div class="flex items-center space-x-1.5 text-zinc-500">
-                  <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
                 </div>
               </div>
 
@@ -651,25 +640,11 @@
           </div>
         </div>
 
-        <p class="text-center text-[11px] font-mono text-zinc-500">
-          Instant sync / All changes reflect on live chat immediately
-        </p>
-
       </div>
 
     </div>
 
   </main>
-
-  <!-- Minimalist Quiet Footer -->
-  <footer class="w-full max-w-7xl mx-auto px-6 sm:px-10 py-8 flex items-center justify-between text-xs text-zinc-600 border-t border-white/[0.06] mt-12">
-    <div>
-      <span>© Bult</span>
-    </div>
-    <div class="text-[11px] font-mono text-zinc-600">
-      <span>AI SALES AUTOMATION</span>
-    </div>
-  </footer>
 
   <!-- Toast Notification -->
   <div id="copy-toast" class="fixed bottom-8 right-8 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
@@ -746,7 +721,7 @@
     }
 
     function populateUi(ai) {
-      document.getElementById('header-ai-name').textContent = `${ai.name} // PERSONA & THEME`;
+      document.getElementById('header-ai-name').textContent = ai.name;
       document.getElementById('theme-bot-name').value = ai.ai_name || `${ai.name} Assistant`;
       
       // Wire top quick links
