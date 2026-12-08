@@ -170,7 +170,7 @@
     let primaryBrandColor = '#6366f1';
 
     document.addEventListener('DOMContentLoaded', async () => {
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       if (!slug || slug === 'chat.html') {
         showNotFound();
         return;
@@ -178,25 +178,46 @@
       await initChat();
     });
 
+    function withTimeout(promise, ms = 3500) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Request timed out')), ms))
+      ]);
+    }
+
     async function initChat() {
       try {
         let ai = null;
         if (window.supabaseClient) {
           try {
-            const { data, error } = await window.supabaseClient
-              .from('business_ais')
-              .select('*')
-              .eq('slug', slug)
-              .single();
-            if (!error && data) ai = data;
-          } catch(e) {}
+            const { data, error } = await withTimeout(
+              window.supabaseClient
+                .from('business_ais')
+                .select('*')
+                .eq('slug', slug)
+                .single(),
+              4000
+            );
+            if (!error && data) {
+              ai = data;
+              try { localStorage.setItem(`bult_ai_cache_${slug}`, JSON.stringify(data)); } catch (e) {}
+            }
+          } catch(e) {
+            console.warn('Supabase AI fetch timed out or failed, checking local fallback:', e.message);
+          }
         }
 
-        // Fallback to localStorage
+        // Fallback to localStorage (bult_local_ais or cached AI)
         if (!ai) {
           try {
             const localAis = JSON.parse(localStorage.getItem('bult_local_ais') || '[]');
             ai = localAis.find(a => a.slug === slug);
+          } catch(e) {}
+        }
+        if (!ai) {
+          try {
+            const cached = localStorage.getItem(`bult_ai_cache_${slug}`);
+            if (cached) ai = JSON.parse(cached);
           } catch(e) {}
         }
 
@@ -211,7 +232,7 @@
 
         document.getElementById('loading-state').classList.add('hidden');
         document.getElementById('chat-app').classList.remove('hidden');
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
 
       } catch (err) {
         console.error('Chat initialization failed:', err);
@@ -280,19 +301,24 @@
 
       if (window.supabaseClient) {
         try {
-          const { data: existingSession } = await window.supabaseClient
-            .from('chat_sessions')
-            .select('id')
-            .eq('visitor_session_id', sessionId)
-            .single();
+          const { data: existingSession } = await withTimeout(
+            window.supabaseClient
+              .from('chat_sessions')
+              .select('id')
+              .eq('visitor_session_id', sessionId)
+              .single(),
+            2500
+          );
 
           if (!existingSession) {
-            await window.supabaseClient
+            // Non-blocking session insert
+            window.supabaseClient
               .from('chat_sessions')
               .insert({
                 ai_id: ai.id,
                 visitor_session_id: sessionId
-              });
+              })
+              .then(() => {}).catch(() => {});
           }
         } catch(e) {}
       }
@@ -306,18 +332,24 @@
 
       if (window.supabaseClient) {
         try {
-          const { data: sessionRow } = await window.supabaseClient
-            .from('chat_sessions')
-            .select('id')
-            .eq('visitor_session_id', sessionId)
-            .single();
+          const { data: sessionRow } = await withTimeout(
+            window.supabaseClient
+              .from('chat_sessions')
+              .select('id')
+              .eq('visitor_session_id', sessionId)
+              .single(),
+            2500
+          );
 
           if (sessionRow) {
-            const { data: msgs } = await window.supabaseClient
-              .from('chat_messages')
-              .select('*')
-              .eq('session_id', sessionRow.id)
-              .order('created_at', { ascending: true });
+            const { data: msgs } = await withTimeout(
+              window.supabaseClient
+                .from('chat_messages')
+                .select('*')
+                .eq('session_id', sessionRow.id)
+                .order('created_at', { ascending: true }),
+              2500
+            );
 
             if (msgs && msgs.length > 0) {
               msgs.forEach(m => {
