@@ -457,7 +457,7 @@
           appendMessage('bot', data.reply);
           conversationHistory.push({ role: 'model', content: data.reply });
           try {
-            localStorage.setItem(ult_history_, JSON.stringify(conversationHistory));
+            localStorage.setItem('bult_history_' + currentSessionId, JSON.stringify(conversationHistory));
           } catch(e) {}
         } else {
           appendMessage('bot', data.error || 'Unable to generate response.');
