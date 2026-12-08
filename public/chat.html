@@ -77,6 +77,36 @@
     .apple-btn-send:active {
       transform: scale(0.95);
     }
+
+    /* Alexa / ChatGPT Voice Orb */
+    @keyframes orbPulseRing {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes orbSpeakWave {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(52, 211, 153, 0.45); }
+      50% { transform: scale(1.08); box-shadow: 0 0 46px rgba(99, 102, 241, 0.65); }
+    }
+    .voice-orb {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .voice-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .voice-listening .voice-ring {
+      border: 2px solid rgba(244, 63, 94, 0.7);
+      animation: orbPulseRing 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .voice-listening .voice-ring-delay {
+      animation-delay: 0.7s;
+    }
+    .voice-speaking .voice-orb-core {
+      animation: orbSpeakWave 1.1s ease-in-out infinite;
+    }
   </style>
 </head>
 <body id="page-body" class="bg-black text-zinc-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
@@ -119,7 +149,10 @@
       </div>
 
       <div class="flex items-center space-x-2">
-        <button onclick="resetSession()" title="Start New Conversation" class="p-2 rounded-full border border-white/[0.08] hover:bg-zinc-900 text-zinc-400 hover:text-white transition text-xs flex items-center space-x-1">
+        <button id="voice-mute-btn" onclick="toggleVoiceMute()" title="Mute / Unmute Voice" class="p-2 rounded-full border border-white/[0.08] hover:bg-zinc-900 text-zinc-300 hover:text-white transition text-xs flex items-center space-x-1 cursor-pointer">
+          <i id="voice-mute-icon" data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+        </button>
+        <button onclick="resetSession()" title="Start New Conversation" class="p-2 rounded-full border border-white/[0.08] hover:bg-zinc-900 text-zinc-400 hover:text-white transition text-xs flex items-center space-x-1 cursor-pointer">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline text-[11px] font-medium pr-1">Reset</span>
         </button>
@@ -132,29 +165,73 @@
     <!-- Suggested Starter Chips -->
     <div id="chips-container" class="hidden px-4 py-2 border-t border-white/[0.06] bg-zinc-950/80 flex flex-wrap gap-2"></div>
 
-    <!-- Input Form Footer -->
-    <footer id="chat-footer" class="p-3 sm:p-4 apple-glass-footer">
-      <form onsubmit="event.preventDefault(); handleSendMessage();" class="flex items-center space-x-2">
-        <div class="flex-1 flex items-center bg-zinc-900/90 border border-white/[0.1] rounded-full px-4 py-1.5 focus-within:border-indigo-500 transition">
-          <input
-            id="chat-input"
-            type="text"
-            placeholder="Ask about products, pricing, or recommendations..."
-            autocomplete="off"
-            class="flex-1 bg-transparent py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none"
-          />
+    <!-- Voice-First Footer + Optional Text Pill -->
+    <footer id="chat-footer" class="p-4 sm:p-5 apple-glass-footer">
+      <!-- Primary Voice Dock (Alexa / ChatGPT Voice Mode) -->
+      <div id="voice-dock" class="flex flex-col items-center space-y-3">
+        <p id="voice-status-text" class="text-xs text-zinc-400 font-medium text-center min-h-[18px] max-w-md truncate px-2">
+          Tap the mic to speak
+        </p>
+
+        <div class="relative w-full flex items-center justify-center">
+          <!-- Centered Voice Orb -->
+          <div id="voice-orb-wrapper" class="relative flex items-center justify-center">
+            <span class="voice-ring"></span>
+            <span class="voice-ring voice-ring-delay"></span>
+            <button
+              id="voice-orb-btn"
+              type="button"
+              onclick="handleVoiceOrbClick()"
+              aria-label="Speak to assistant"
+              class="voice-orb voice-orb-core relative z-10 w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-[0_0_28px_rgba(99,102,241,0.45)] border border-white/20 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <i id="voice-orb-icon" data-lucide="mic" class="w-6 h-6"></i>
+            </button>
+          </div>
+
+          <!-- Professional Switch to Text Button -->
+          <button
+            id="switch-to-text-btn"
+            type="button"
+            onclick="setInputMode('text')"
+            title="Switch to typing"
+            class="absolute right-0 sm:right-2 px-3.5 py-2 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-white/[0.1] text-zinc-300 hover:text-white text-xs font-medium flex items-center space-x-1.5 transition cursor-pointer"
+          >
+            <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+            <span>Type</span>
+          </button>
         </div>
-        <button
-          id="send-btn"
-          type="submit"
-          class="w-9 h-9 rounded-full apple-btn-send flex items-center justify-center shadow-md shrink-0"
-        >
-          <i data-lucide="arrow-up" class="w-4 h-4"></i>
-        </button>
-      </form>
-      <div class="text-center mt-2 flex items-center justify-center space-x-1.5 text-[10px] text-zinc-500">
-        <i data-lucide="shield-check" class="w-3 h-3 text-emerald-400"></i>
-        <span>100% Verified Grounding / Gemini 3.8 Intelligence</span>
+      </div>
+
+      <!-- Optional Text Pill (Appears when user clicks Type) -->
+      <div id="text-dock" class="hidden space-y-2">
+        <form onsubmit="event.preventDefault(); handleSendMessage();" class="flex items-center space-x-2">
+          <button
+            type="button"
+            onclick="setInputMode('voice')"
+            title="Switch to Voice Mode"
+            class="px-3 py-2 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-white/[0.1] text-zinc-300 hover:text-white text-xs font-medium flex items-center space-x-1.5 shrink-0 transition cursor-pointer"
+          >
+            <i data-lucide="mic" class="w-3.5 h-3.5 text-indigo-400"></i>
+            <span class="hidden sm:inline">Voice</span>
+          </button>
+          <div class="flex-1 flex items-center bg-zinc-900/90 border border-white/[0.1] rounded-full px-4 py-1.5 focus-within:border-indigo-500 transition">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ask about products, pricing, or recommendations..."
+              autocomplete="off"
+              class="flex-1 bg-transparent py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none"
+            />
+          </div>
+          <button
+            id="send-btn"
+            type="submit"
+            class="w-9 h-9 rounded-full apple-btn-send flex items-center justify-center shadow-md shrink-0 cursor-pointer"
+          >
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          </button>
+        </form>
       </div>
     </footer>
 
@@ -266,13 +343,19 @@
 
       if (settings.primaryColor) {
         primaryBrandColor = settings.primaryColor;
+        const orbBtn = document.getElementById('voice-orb-btn');
+        if (orbBtn) {
+          orbBtn.style.backgroundColor = primaryBrandColor;
+          orbBtn.style.boxShadow = `0 0 28px ${primaryBrandColor}75`;
+        }
       }
 
       // Render Suggested Chips if provided
       if (settings.starterPrompts && Array.isArray(settings.starterPrompts) && settings.starterPrompts.length > 0) {
         const chipsContainer = document.getElementById('chips-container');
+        chipsContainer.classList.remove('hidden');
         chipsContainer.innerHTML = settings.starterPrompts.map(p => `
-          <button onclick="handleChipClick('${escapeQuotes(p)}')" class="text-[11px] px-3 py-1 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/[0.08] text-zinc-300 hover:text-white transition">
+          <button onclick="handleChipClick('${escapeQuotes(p)}')" class="text-[11px] px-3 py-1 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/[0.08] text-zinc-300 hover:text-white transition cursor-pointer">
             ${escapeHtml(p)}
           </button>
         `).join('');
@@ -284,8 +367,7 @@
     }
 
     function handleChipClick(text) {
-      document.getElementById('chat-input').value = text;
-      handleSendMessage();
+      handleSendMessage(text);
     }
 
     async function setupChatSession(ai) {
@@ -428,15 +510,262 @@
       if (el) el.remove();
     }
 
-    async function handleSendMessage() {
+    let inputMode = 'voice'; // 'voice' is primary by default
+    let isListening = false;
+    let isSpeaking = false;
+    let isMuted = false;
+    let recognition = null;
+
+    function setInputMode(mode) {
+      inputMode = mode;
+      const voiceDock = document.getElementById('voice-dock');
+      const textDock = document.getElementById('text-dock');
+      if (mode === 'text') {
+        stopVoiceRecognition();
+        voiceDock.classList.add('hidden');
+        textDock.classList.remove('hidden');
+        const inputEl = document.getElementById('chat-input');
+        if (inputEl) inputEl.focus();
+      } else {
+        textDock.classList.add('hidden');
+        voiceDock.classList.remove('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleVoiceMute() {
+      isMuted = !isMuted;
+      const iconEl = document.getElementById('voice-mute-icon');
+      const btnEl = document.getElementById('voice-mute-btn');
+      if (isMuted) {
+        stopSpeaking();
+        if (iconEl) iconEl.setAttribute('data-lucide', 'volume-x');
+        if (btnEl) btnEl.classList.add('text-zinc-500');
+      } else {
+        if (iconEl) iconEl.setAttribute('data-lucide', 'volume-2');
+        if (btnEl) btnEl.classList.remove('text-zinc-500');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setVoiceUIState(state, message) {
+      const wrapper = document.getElementById('voice-orb-wrapper');
+      const btn = document.getElementById('voice-orb-btn');
+      const icon = document.getElementById('voice-orb-icon');
+      const statusText = document.getElementById('voice-status-text');
+      if (!wrapper || !btn || !statusText) return;
+
+      wrapper.classList.remove('voice-listening', 'voice-speaking');
+
+      if (state === 'listening') {
+        wrapper.classList.add('voice-listening');
+        btn.style.backgroundColor = '#e11d48';
+        btn.style.boxShadow = '0 0 32px rgba(244, 63, 94, 0.55)';
+        if (icon) icon.setAttribute('data-lucide', 'mic');
+        statusText.textContent = message || 'Listening... speak now';
+        statusText.className = 'text-xs text-rose-300 font-medium text-center min-h-[18px] max-w-md truncate px-2';
+      } else if (state === 'thinking') {
+        btn.style.backgroundColor = primaryBrandColor;
+        btn.style.boxShadow = `0 0 28px ${primaryBrandColor}75`;
+        if (icon) icon.setAttribute('data-lucide', 'loader-2');
+        statusText.textContent = message || 'Thinking...';
+        statusText.className = 'text-xs text-indigo-300 font-medium text-center min-h-[18px] max-w-md truncate px-2';
+      } else if (state === 'speaking') {
+        wrapper.classList.add('voice-speaking');
+        btn.style.backgroundColor = '#10b981';
+        btn.style.boxShadow = '0 0 32px rgba(16, 185, 129, 0.55)';
+        if (icon) icon.setAttribute('data-lucide', 'square');
+        statusText.textContent = message || 'Speaking · Tap orb to stop';
+        statusText.className = 'text-xs text-emerald-300 font-medium text-center min-h-[18px] max-w-md truncate px-2';
+      } else {
+        btn.style.backgroundColor = primaryBrandColor;
+        btn.style.boxShadow = `0 0 28px ${primaryBrandColor}75`;
+        if (icon) icon.setAttribute('data-lucide', 'mic');
+        statusText.textContent = message || 'Tap the mic to speak';
+        statusText.className = 'text-xs text-zinc-400 font-medium text-center min-h-[18px] max-w-md truncate px-2';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleVoiceOrbClick() {
+      if (isSpeaking) {
+        stopSpeaking();
+        return;
+      }
+      if (isListening) {
+        stopVoiceRecognition();
+        return;
+      }
+      startVoiceRecognition();
+    }
+
+    function startVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        setVoiceUIState('idle', 'Voice input not supported in this browser — switched to text');
+        setTimeout(() => setInputMode('text'), 1200);
+        return;
+      }
+
+      stopSpeaking();
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = 'en-US';
+        recognition.interimResults = true;
+        recognition.continuous = false;
+        recognition.maxAlternatives = 1;
+
+        let finalTranscript = '';
+
+        recognition.onstart = () => {
+          isListening = true;
+          setVoiceUIState('listening', 'Listening... speak now');
+        };
+
+        recognition.onresult = (event) => {
+          let interim = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalTranscript += transcript;
+            } else {
+              interim += transcript;
+            }
+          }
+          const preview = (finalTranscript || interim).trim();
+          if (preview) {
+            setVoiceUIState('listening', `"${preview}"`);
+          }
+        };
+
+        recognition.onerror = (event) => {
+          isListening = false;
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            setVoiceUIState('idle', 'Microphone permission denied — you can type instead');
+          } else if (event.error === 'no-speech') {
+            setVoiceUIState('idle', 'No speech detected — tap the mic to try again');
+          } else {
+            setVoiceUIState('idle', 'Tap the mic to speak');
+          }
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          const spoken = finalTranscript.trim();
+          if (spoken) {
+            handleSendMessage(spoken);
+          } else {
+            setVoiceUIState('idle', 'Tap the mic to speak');
+          }
+        };
+
+        recognition.start();
+      } catch (e) {
+        isListening = false;
+        setVoiceUIState('idle', 'Could not start microphone — tap to retry');
+      }
+    }
+
+    function stopVoiceRecognition() {
+      if (recognition && isListening) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      isListening = false;
+    }
+
+    function cleanTextForSpeech(markdownText) {
+      return (markdownText || '')
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, '') // remove markdown images
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // keep link label
+        .replace(/https?:\/\/\S+/g, '') // remove bare URLs
+        .replace(/[*_`#>~-]/g, ' ') // strip markdown symbols
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function speakText(rawText) {
+      if (isMuted || !('speechSynthesis' in window)) return;
+      const clean = cleanTextForSpeech(rawText);
+      if (!clean) return;
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(clean);
+        utterance.rate = 1.03;
+        utterance.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v => /en/i.test(v.lang) && /natural|google|samantha|daniel|aria|jenny/i.test(v.name))
+          || voices.find(v => /^en/i.test(v.lang));
+        if (preferred) utterance.voice = preferred;
+
+        utterance.onstart = () => {
+          isSpeaking = true;
+          if (inputMode === 'voice') setVoiceUIState('speaking');
+        };
+        utterance.onend = () => {
+          isSpeaking = false;
+          if (inputMode === 'voice') setVoiceUIState('idle');
+        };
+        utterance.onerror = () => {
+          isSpeaking = false;
+          if (inputMode === 'voice') setVoiceUIState('idle');
+        };
+
+        isSpeaking = true;
+        if (inputMode === 'voice') setVoiceUIState('speaking');
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        isSpeaking = false;
+      }
+    }
+
+    function stopSpeaking() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      isSpeaking = false;
+      if (!isListening && inputMode === 'voice') {
+        setVoiceUIState('idle');
+      }
+    }
+
+    function streamBotMessage(fullText) {
+      const container = document.getElementById('chat-messages');
+      const row = document.createElement('div');
+      row.className = 'flex justify-start';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'max-w-[85%] rounded-2xl p-3.5 text-xs sm:text-sm leading-relaxed chat-bubble bg-zinc-900/95 text-zinc-100 border border-white/[0.08] rounded-tl-sm shadow-sm space-y-2';
+      row.appendChild(bubble);
+      container.appendChild(row);
+
+      const words = fullText.split(/(\s+)/);
+      let idx = 0;
+      const chunkSize = Math.max(1, Math.ceil(words.length / 45));
+
+      function step() {
+        idx = Math.min(words.length, idx + chunkSize);
+        const partial = words.slice(0, idx).join('');
+        bubble.innerHTML = formatMarkdown(partial);
+        container.scrollTop = container.scrollHeight;
+        if (idx < words.length) {
+          requestAnimationFrame(() => setTimeout(step, 24));
+        }
+      }
+      step();
+    }
+
+    async function handleSendMessage(overrideText) {
       const input = document.getElementById('chat-input');
-      const text = input.value.trim();
+      const text = (typeof overrideText === 'string' ? overrideText : (input ? input.value : '')).trim();
       if (!text || !currentAi) return;
 
-      input.value = '';
+      if (input && typeof overrideText !== 'string') input.value = '';
       appendMessage('user', text);
       conversationHistory.push({ role: 'user', content: text });
       showTypingIndicator();
+      if (inputMode === 'voice') setVoiceUIState('thinking', 'Finding the best answer...');
 
       try {
         const response = await fetch('/api/chat', {
@@ -454,22 +783,28 @@
         removeTypingIndicator();
 
         if (data.reply) {
-          appendMessage('bot', data.reply);
+          streamBotMessage(data.reply);
+          speakText(data.reply);
           conversationHistory.push({ role: 'model', content: data.reply });
           try {
             localStorage.setItem('bult_history_' + currentSessionId, JSON.stringify(conversationHistory));
           } catch(e) {}
         } else {
-          appendMessage('bot', data.error || 'Unable to generate response.');
+          const errMsg = data.error || 'Unable to generate response.';
+          appendMessage('bot', errMsg);
+          if (inputMode === 'voice' && !isSpeaking) setVoiceUIState('idle');
         }
       } catch (err) {
         removeTypingIndicator();
         appendMessage('bot', 'Network error. Please try again.');
+        if (inputMode === 'voice') setVoiceUIState('idle');
       }
     }
 
     function resetSession() {
       if (confirm('Start a fresh conversation? Past messages will be cleared from this screen.')) {
+        stopSpeaking();
+        stopVoiceRecognition();
         localStorage.removeItem(`bult_session_${currentAi.id}`);
         location.reload();
       }
